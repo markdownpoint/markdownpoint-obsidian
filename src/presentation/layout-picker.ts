@@ -20,7 +20,7 @@ import { Menu, Modal, Notice } from 'obsidian';
 import type { App } from 'obsidian';
 import type { EmbeddedTheme } from '../format/embedded-theme.ts';
 import { layoutName, orderedLayouts } from '../format/new-slide.ts';
-import { slideStructure } from '../format/structure.ts';
+import { placeRecord, slideStructure } from '../format/structure.ts';
 import { renderThumbnail } from '../outline/thumbnail.ts';
 import { LAYOUT_DIGITS, layoutDigit } from '../settings/layout-shortcuts.ts';
 import type { LayoutAssignments } from '../settings/layout-shortcuts.ts';
@@ -53,7 +53,10 @@ export class LayoutPicker extends Modal {
                 cls: 'markdownpoint-layout-choice',
                 attr: { type: 'button', 'data-layout': key, 'aria-label': name }
             });
-            renderThumbnail(button.createSpan({ cls: 'markdownpoint-thumbnail' }), slideStructure({ layout: key }, this.theme));
+            renderThumbnail(
+                button.createSpan({ cls: 'markdownpoint-thumbnail' }),
+                slideStructure(placeRecord({ layout: key }, this.theme))
+            );
             const caption = button.createSpan({ cls: 'markdownpoint-layout-caption' });
             caption.createSpan({ cls: 'markdownpoint-layout-name', text: name });
             caption.createEl('kbd', { cls: 'markdownpoint-layout-shortcut', attr: { 'aria-hidden': 'true' } });

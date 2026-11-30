@@ -77,8 +77,8 @@ test('an autolink to a copied slide follows it wherever MarkdownPoint reads it a
     assert.equal(rewrite('\\[A](<slide:tw&#111;>)'), '\\[A](<slide:tw&#111;>)');
 });
 
-test("a table past MarkdownPoint's 25,000-cell drawing budget relinks the links of every cell, as the app reads them", () => {
-    const rows = Array.from({ length: 12_600 }, (_, row) => `| ${row} | x |`);
+test("a table past MarkdownPoint's 62,700-cell drawing budget relinks the links of every cell, as the app reads them", () => {
+    const rows = Array.from({ length: 31_400 }, (_, row) => `| ${row} | x |`);
     rows[rows.length - 1] = '| last | [Go](slide:two) and <slide:one> |';
     const table = `| A | B |\n| --- | --- |\n${rows.join('\n')}\n`;
     assert.equal(

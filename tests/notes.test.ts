@@ -52,7 +52,8 @@ test('creating notes preserves existing source and leaves a writable insertion c
             assert.equal(markdown.slice(change.from + change.insert.length), original.slice(change.from));
             assert.ok(!change.insert.includes('Notes'));
             assert.equal(change.cursor, change.from + change.insert.length);
-            assert.ok(change.cursor === markdown.length || markdown[change.cursor] === '\n');
+            // Before the next marker or at the end of the file, a line break the words end with follows the caret
+            assert.ok(suffix ? markdown[change.cursor] === '\n' : change.cursor === markdown.length);
             const document = indexPresentation(markdown, 0)!;
             const note = slideNotes(markdown, document, 'Notes')[0]!.field!;
             assert.equal(note.populated, false);

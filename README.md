@@ -19,7 +19,7 @@ Continuous draft. Drag-and-drop outline. Presenter notes. Layout shortcuts. 21 l
 
 ## 2 Your first presentation
 
-Open the command palette and run **MarkdownPoint: New presentation**. Enter a name, choose a folder, and pick **Basic** or a theme from another presentation in your vault. Select **Create**, and the presentation opens with one empty slide and the cursor ready in its first text area.
+Open the command palette and run **MarkdownPoint: New presentation…**. Enter a name, choose a folder, and pick **Basic** or a theme from another presentation in your vault. Select **Create**, and the presentation opens with one empty slide and the cursor ready in its first text area.
 
 Already have a presentation? Put its whole folder in your vault and open `slides.md`:
 
@@ -80,7 +80,7 @@ Obsidian’s **Undo** and **Redo** cover slide actions too, also while the outli
 
 ![The layout picker with number shortcuts](https://raw.githubusercontent.com/markdownpoint/markdownpoint-obsidian/main/images/layout-picker-light.png)
 
-Click **+** above the outline or run **MarkdownPoint: Add slide**, then choose a layout. The new slide goes below the current one.
+Click **+** above the outline or run **MarkdownPoint: Add slide…**, then choose a layout. The new slide goes below the current one.
 
 Give your favorite layouts a number: right-click a layout in the picker and choose **Shortcut**, then a number from 1 to 9. Next time, open the picker and press that number. The number shows next to the layout’s name, and giving it to another layout moves it there. **None** removes it.
 
@@ -102,8 +102,8 @@ The plugin sets no hotkeys, so assign your own under **Settings → Hotkeys**:
 
 | Command               | What it does                                       |
 | --------------------- | -------------------------------------------------- |
-| New presentation      | Create a presentation in the vault.                |
-| Add slide             | Open the layout picker.                            |
+| New presentation…     | Create a presentation in the vault.                |
+| Add slide…            | Open the layout picker.                            |
 | Focus outline         | Reveal and focus the slide outline.                |
 | Focus editor          | Return to the writing area.                        |
 | Move slide up         | Move the outline selection up.                     |

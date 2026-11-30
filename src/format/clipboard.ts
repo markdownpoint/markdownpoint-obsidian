@@ -23,7 +23,7 @@ import { isThemeKey } from './file-paths.ts';
 import { readJsonObject } from './json.ts';
 import { isRecord, isStableId, isUuid } from './recognition.ts';
 import { blockField, copyTextSchemas } from './text-schemas.ts';
-import type { EmbeddedTheme } from './embedded-theme.ts';
+import type { ThemeDocuments } from './embedded-theme.ts';
 import type { PartTextSchemas } from './text-schemas.ts';
 
 export const SLIDE_CLIPBOARD_MIME = 'web application/x-markdownpoint-obsidian-slides+json';
@@ -41,7 +41,7 @@ export interface SlideClipboard {
     readonly token: string;
     readonly origin: ClipboardOrigin;
     readonly captured: readonly CapturedPart[];
-    readonly theme: EmbeddedTheme;
+    readonly theme: ThemeDocuments;
     readonly schemas: ReadonlyMap<string, PartTextSchemas>;
 }
 
@@ -50,7 +50,7 @@ export function encodeSlideClipboard(
     token: string,
     origin: ClipboardOrigin,
     captured: readonly CapturedPart[],
-    theme: EmbeddedTheme
+    theme: ThemeDocuments
 ): string | null {
     const source = JSON.stringify({
         version: 5,
@@ -98,7 +98,7 @@ export function decodeSlideClipboard(source: string): SlideClipboard | null {
     const paths = embeddedThemePaths(origin.path, { theme: value.theme.key }, layouts.keys());
     const master = themeDocument(value.theme.master, 'master');
     if (!paths || !master || master.id !== value.theme.id) return null;
-    const theme: EmbeddedTheme = {
+    const theme: ThemeDocuments = {
         key: paths.key,
         id: value.theme.id,
         root: paths.root,

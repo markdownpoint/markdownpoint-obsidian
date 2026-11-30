@@ -72,7 +72,7 @@ export const nl: Translations = {
         openFailed:
             'MarkdownPoint heeft de presentatie aangemaakt, maar kon deze niet openen. Open slides.md in de map van de presentatie.',
         openChanged: 'De presentatie is gewijzigd voordat MarkdownPoint deze kon openen. Probeer het opnieuw.',
-        handoffFailed: 'Kon de presentatie niet opslaan en openen.',
+        handoffFailed: 'Kon de presentatie niet opslaan en in MarkdownPoint openen. Probeer het opnieuw.',
         themeChanged: 'Kon geen presentatie aanmaken op basis van het gekozen thema. Open dit venster opnieuw en kies het thema nogmaals.',
         newerFormat: ({ version }: { version: string }) =>
             `Deze presentatie gebruikt een nieuwere MarkdownPoint-indeling, versie ${version}. Werk de MarkdownPoint-plug-in bij om deze als presentatie te openen.`,
@@ -89,7 +89,9 @@ export const nl: Translations = {
             'Druk op de sneltoets van een lay-out om die te kiezen. Klik met de rechtermuisknop op een lay-out om een sneltoets toe te wijzen.',
         shortcutFailed: 'Kon de sneltoets niet opslaan.',
         layoutShortcutLabel: ({ name, digit }: { name: string; digit: string | null }) => (digit ? `${name}, sneltoets ${digit}` : name),
-        layoutsUnavailable: 'Er zijn geen lay-outs beschikbaar in deze presentatie.',
+        layoutsUnavailable:
+            'MarkdownPoint kon de lay-outs van deze presentatie niet lezen. Open de presentatie in de MarkdownPoint-app om te zien wat er hersteld moet worden.',
+        noLayouts: 'Het thema van deze presentatie heeft geen lay-outs. Voeg er een toe met “Edit theme” in de MarkdownPoint-app.',
         layoutChanged: 'De lay-out is gewijzigd voordat MarkdownPoint de dia kon toevoegen. Probeer het opnieuw.',
         newFailed: 'De presentatie is gewijzigd voordat MarkdownPoint de dia kon toevoegen. Probeer het opnieuw.',
         actions: 'Dia-acties',
@@ -100,28 +102,30 @@ export const nl: Translations = {
         cutFailed: 'Kon de dia’s niet knippen. Ze staan op het klembord en nog in de presentatie.',
         paste: 'Dia plakken',
         pasteEmpty: 'Kopieer eerst een dia in Obsidian.',
-        pasteDestination: 'Het thema van deze presentatie past niet bij deze dia’s. Kopieer en plak ze in de MarkdownPoint-app.',
+        pasteDestination: 'Deze dia’s gebruiken een ander thema. Kopieer en plak ze in de MarkdownPoint-app.',
         pasteVault: 'Deze dia’s komen uit een andere kluis. Kopieer en plak ze in de MarkdownPoint-app.',
         pasteArtwork:
             'De thema’s van de twee presentaties hebben verschillende afbeeldingen. Kopieer en plak de dia’s in de MarkdownPoint-app.',
         pasteChanged: 'De presentatie is gewijzigd voordat MarkdownPoint de dia’s kon plakken. Probeer het opnieuw.',
         pasteFailed: 'Kon de dia’s niet plakken.',
         copyFailed: 'Kon de dia’s niet kopiëren.',
-        copyUnavailable: 'Kon de presentatie of de themabestanden niet lezen.',
+        copyUnavailable:
+            'MarkdownPoint kon de bestanden van deze presentatie niet lezen. Open de presentatie in de MarkdownPoint-app om te zien wat er hersteld moet worden.',
         copyChanged: 'De presentatie is gewijzigd voordat MarkdownPoint de dia’s kon kopiëren. Probeer het opnieuw.',
         copyNewer:
             'Deze presentatie gebruikt een nieuwere MarkdownPoint-indeling. Werk de MarkdownPoint-plug-in bij om de dia’s te kopiëren of te knippen.',
         delete: 'Dia verwijderen',
         deleteFailed: 'Kon de dia’s niet verwijderen.',
-        recoveryUnavailable: 'Kon de herstelkopieën op dit apparaat niet lezen.',
-        saveFailed: 'Kon de presentatiegegevens niet opslaan.',
+        recoveryUnavailable:
+            'MarkdownPoint kan geen dia’s toevoegen of verwijderen, omdat het de kopieën niet kon lezen die het op dit apparaat opslaat om wijzigingen ongedaan te maken. Start Obsidian opnieuw en probeer het nog eens.',
+        saveFailed: 'Kon de presentatie niet opslaan.',
         retry: 'Opnieuw proberen',
         empty: 'Geen dia’s'
     },
     commands: {
-        newPresentation: 'Nieuwe presentatie',
+        newPresentation: 'Nieuwe presentatie…',
         openInMarkdownPoint: 'Openen in MarkdownPoint',
-        newSlide: 'Dia toevoegen',
+        newSlide: 'Dia toevoegen…',
         focusOutline: 'Focus op het overzicht',
         focusEditor: 'Focus op de editor',
         moveSlidesUp: 'Dia omhoog verplaatsen',
@@ -137,7 +141,6 @@ export const nl: Translations = {
         close: 'Sluiten',
         section: 'Releasenotes',
         setting: ({ version }: { version: string }) => `Nieuw in MarkdownPoint ${version}`,
-        settingDescription: 'Bekijk wat er in recente versies is veranderd.',
         view: 'Releasenotes bekijken',
         showOnUpdate: 'Releasenotes tonen na een update'
     }

@@ -18,37 +18,25 @@
 
 import assert from 'node:assert/strict';
 import { test } from 'vitest';
-import { prepareNewSlide, orderedLayouts, layoutName, layoutTextPlaceholders, slideTextPlaceholders } from '../src/format/new-slide.ts';
+import { prepareNewSlide, orderedLayouts, layoutName } from '../src/format/new-slide.ts';
+import { placeRecord } from '../src/format/structure.ts';
+import type { EmbeddedTheme } from '../src/format/embedded-theme.ts';
 import { indexPresentation } from '../src/format/document.ts';
 import { planSlideInsertion } from '../src/format/insert.ts';
-import type { EmbeddedTheme } from '../src/format/embedded-theme.ts';
+import { themeWith } from './support/theme.ts';
 
-function theme(value: Record<string, unknown>): EmbeddedTheme {
-    return {
-        key: 'basic',
-        id: 'theme',
-        root: 'deck/themes/basic',
-        master: {
-            path: 'master.json',
-            source: '{}',
-            value: { objects: [{ id: 'footer', type: 'text' }], 'layout-order': ['title', 'missing', 'title'] }
-        },
-        layouts: new Map([
-            ['title', { path: 'title.json', source: JSON.stringify(value), value }],
-            ['blank', { path: 'blank.json', source: '{}', value: {} }]
-        ])
-    };
-}
-const layouts = theme({
-    objects: [
-        { id: 'body', type: 'text', placeholder: true, frame: { x: 80, y: 300, width: 600, height: 240 } },
-        { id: 'title', type: 'text', placeholder: true, frame: { x: 80, y: 150, width: 600, height: 100 } },
-        { id: 'eyebrow', type: 'text', placeholder: true, frame: { x: 80, y: 60, width: 600, height: 60 } },
-        { id: 'picture', type: 'image', placeholder: true },
-        { id: 'footer', type: 'text', placeholder: true },
-        { id: 'branding', type: 'text' }
+/** The text placeholders `record` keeps on `theme`, as MarkdownPoint places it: none where it refuses the slide. */
+const placeholders = (record: unknown, theme: EmbeddedTheme | null) => placeRecord(record, theme)?.placeholders ?? [];
+const field = (id: string, frame: Record<string, number>) => ({ id, type: 'text', placeholder: true, frame });
+const layouts = themeWith({
+    title: [
+        field('body', { x: 80, y: 300, width: 600, height: 240 }),
+        field('title', { x: 80, y: 150, width: 600, height: 100 }),
+        field('eyebrow', { x: 80, y: 60, width: 600, height: 60 }),
+        { id: 'picture', type: 'image', placeholder: true, frame: { x: 800, y: 60, width: 400, height: 400 } },
+        { id: 'branding', type: 'text', frame: { x: 80, y: 900, width: 600, height: 60 } }
     ],
-    text: { title: 'Do not save sample words', branding: 'Fixed artwork' }
+    blank: []
 });
 
 test("a new slide is its marker and its first placeholder's, the layout giving the other empty placeholders without samples or images", () => {
@@ -59,14 +47,28 @@ test("a new slide is its marker and its first placeholder's, the layout giving t
         indexPresentation(part.markdown, 0)!.slides[0]!.blocks.map(block => [block.kind, block.id]),
         [['text', 'eyebrow']]
     );
-    assert.deepEqual(layoutTextPlaceholders(layouts, 'title'), ['eyebrow', 'title', 'body']);
-    assert.deepEqual(layoutTextPlaceholders(layouts, 'blank'), []);
-    assert.deepEqual(slideTextPlaceholders({ layout: 'title', overrides: { eyebrow: null, title: { frame: {} } } }, layouts), [
-        'title',
-        'body'
-    ]);
-    assert.deepEqual(slideTextPlaceholders({ layout: 'missing' }, layouts), []);
-    assert.deepEqual(slideTextPlaceholders({ layout: 'title' }, null), []);
+    assert.deepEqual(placeholders({ layout: 'title' }, layouts), ['eyebrow', 'title', 'body']);
+    assert.deepEqual(placeholders({ layout: 'blank' }, layouts), []);
+    assert.deepEqual(placeholders({ layout: 'title', overrides: { eyebrow: null, title: { frame: {} } } }, layouts), ['title', 'body']);
+    assert.deepEqual(placeholders({ layout: 'missing' }, layouts), []);
+    assert.deepEqual(placeholders({ layout: 'title' }, null), []);
+});
+
+test("a slide's empty placeholders follow the order the slide shows them, one it moves and one in a group included", () => {
+    assert.deepEqual(
+        placeholders({ layout: 'title', overrides: { body: { frame: { y: 0, height: 40 } } } }, layouts),
+        ['body', 'eyebrow', 'title'],
+        'one the slide moves above the others'
+    );
+    const grouped = themeWith({
+        title: [
+            field('title', { x: 80, y: 60, width: 1200, height: 100 }),
+            { id: 'card', type: 'group' },
+            { ...field('caption', { x: 80, y: 200, width: 600, height: 100 }), parent: 'card' },
+            field('notes', { x: 80, y: 700, width: 1200, height: 100 })
+        ]
+    });
+    assert.deepEqual(placeholders({ layout: 'title' }, grouped), ['title', 'caption', 'notes'], 'one in a group');
 });
 
 test('a blank layout creates a valid slide without persisting an empty notes marker', () => {
@@ -96,6 +98,7 @@ test('layout inventory preserves declared order and rejects unsafe or duplicate 
     // The layouts `layout-order` leaves out follow by key, not in the order the vault lists their files.
     const unlisted = {
         ...layouts,
+        master: { ...layouts.master, value: { ...layouts.master.value, 'layout-order': ['title'] } },
         layouts: new Map([
             ['content-with-header', layouts.layouts.get('blank')!],
             ['quote', layouts.layouts.get('blank')!],
@@ -109,57 +112,6 @@ test('layout inventory preserves declared order and rejects unsafe or duplicate 
     assert.equal(layoutName('internal', { name: ' Two ideas ' }), ' Two ideas ', 'as the file spells it');
     assert.equal(prepareNewSlide(layouts, 'missing', 'new'), null);
     assert.equal(prepareNewSlide(layouts, 'title', 'bad -->'), null);
-    assert.equal(
-        prepareNewSlide(
-            theme({
-                objects: [
-                    { id: 'same', type: 'text', placeholder: true },
-                    { id: 'same', type: 'text', placeholder: true }
-                ]
-            }),
-            'title',
-            'new'
-        ),
-        null
-    );
-});
-
-test('multicolumn writing reads down each column under a spanning title', () => {
-    const field = (id: string, x: number, y: number, width: number, height: number) => ({
-        id,
-        type: 'text',
-        placeholder: true,
-        frame: { x, y, width, height }
-    });
-    const columns = theme({
-        objects: [
-            field('right-body', 520, 260, 420, 320),
-            field('title', 40, 40, 900, 90),
-            field('left-body', 40, 250, 400, 350),
-            field('right-heading', 520, 150, 420, 90),
-            field('left-heading', 40, 160, 400, 80)
-        ]
-    });
-    assert.deepEqual(layoutTextPlaceholders(columns, 'title'), ['title', 'left-heading', 'left-body', 'right-heading', 'right-body']);
-});
-
-test('a placeholder whose newer auto-size word may grow a side its frame leaves out is passed over, as MarkdownPoint passes it over', () => {
-    const newer = theme({
-        objects: [
-            { id: 'title', type: 'text', placeholder: true, frame: { x: 80, y: 150, width: 600, height: 100 } },
-            { id: 'body', type: 'text', placeholder: true, 'auto-size': 'fit', frame: { x: 80, y: 300, width: 600 } },
-            { id: 'caption', type: 'text', placeholder: true, 'auto-size': 'fit', frame: { x: 80, y: 600, width: 600, height: 60 } }
-        ]
-    });
-    assert.deepEqual(layoutTextPlaceholders(newer, 'title'), ['title', 'caption'], 'a full frame reads, whatever the word');
-});
-
-test('a title that grows to its words, holding no height, still reads before the body under it', () => {
-    const growing = theme({
-        objects: [
-            { id: 'body', type: 'text', placeholder: true, frame: { x: 80, y: 300, width: 600, height: 240 } },
-            { id: 'title', type: 'text', placeholder: true, 'auto-size': 'height', frame: { x: 80, y: 150, width: 600 } }
-        ]
-    });
-    assert.deepEqual(layoutTextPlaceholders(growing, 'title'), ['title', 'body']);
+    const same = field('same', { x: 80, y: 60, width: 600, height: 60 });
+    assert.equal(prepareNewSlide(themeWith({ title: [same, same] }), 'title', 'new'), null);
 });

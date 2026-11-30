@@ -44,9 +44,12 @@ export async function openPresentationInDesktop(app: App, input: Handoff, data: 
         if (!current()) return;
         if (input.view) await input.view.save();
         if (data && !(await data.settled(path, input.presentationId))) {
-            // The desktop app would open stale slide data; the save failure's own notice may already be dismissed
-            if (current()) new Notice(uiText.slides.saveFailed);
-            return;
+            // The desktop app would open stale slide data. A failed write waits for a retry, and this request is one, since
+            // the save failure's own notice may already be dismissed
+            if (!data.retry(path, input.presentationId) || !(await data.settled(path, input.presentationId))) {
+                if (current()) new Notice(uiText.presentations.handoffFailed);
+                return;
+            }
         }
         if (!current()) return;
         const pair = presentationFiles(app.vault, path);

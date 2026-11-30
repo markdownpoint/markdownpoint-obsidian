@@ -72,7 +72,7 @@ export const fa: Translations = {
         failed: 'ارائه ساخته نشد. دوباره تلاش کنید.',
         openFailed: 'MarkdownPoint ارائه را ساخت اما نتوانست آن را باز کند. پروندهٔ slides.md را در پوشهٔ آن باز کنید.',
         openChanged: 'ارائه پیش از آنکه MarkdownPoint بتواند آن را باز کند تغییر کرد. دوباره تلاش کنید.',
-        handoffFailed: 'ذخیره و باز کردن ارائه انجام نشد.',
+        handoffFailed: 'ذخیره کردن ارائه و باز کردن آن در MarkdownPoint انجام نشد. دوباره تلاش کنید.',
         themeChanged: 'ارائه از طرح زمینهٔ انتخاب‌شده ساخته نشد. این پنجره را دوباره باز کنید و طرح زمینه را از نو انتخاب کنید.',
         newerFormat: ({ version }: { version: string }) =>
             `این ارائه از قالب جدیدتری از MarkdownPoint، نسخهٔ ${version}، استفاده می‌کند. برای باز کردن آن به‌صورت ارائه، افزونهٔ MarkdownPoint را به‌روز کنید.`,
@@ -88,7 +88,9 @@ export const fa: Translations = {
         shortcutHint: 'برای انتخاب یک طرح‌بندی، میانبر آن را بزنید. برای تعیین میانبر، روی طرح‌بندی راست‌کلیک کنید.',
         shortcutFailed: 'میانبر ذخیره نشد.',
         layoutShortcutLabel: ({ name, digit }: { name: string; digit: string | null }) => (digit ? `${name}، میانبر ${digit}` : name),
-        layoutsUnavailable: 'این ارائه هیچ طرح‌بندی‌ای ندارد.',
+        layoutsUnavailable:
+            'MarkdownPoint نتوانست طرح‌بندی‌های این ارائه را بخواند. ارائه را در برنامهٔ MarkdownPoint باز کنید تا ببینید چه چیزی را باید اصلاح کنید.',
+        noLayouts: 'طرح زمینهٔ این ارائه هیچ طرح‌بندی‌ای ندارد. با «Edit theme» در برنامهٔ MarkdownPoint یکی اضافه کنید.',
         layoutChanged: 'طرح‌بندی پیش از آنکه MarkdownPoint بتواند اسلاید را اضافه کند تغییر کرد. دوباره تلاش کنید.',
         newFailed: 'ارائه پیش از آنکه MarkdownPoint بتواند اسلاید را اضافه کند تغییر کرد. دوباره تلاش کنید.',
         actions: 'عملیات اسلاید',
@@ -99,27 +101,29 @@ export const fa: Translations = {
         cutFailed: 'برش اسلایدها انجام نشد. اسلایدها در کلیپ‌بورد هستند و هنوز در ارائه باقی‌اند.',
         paste: 'جاگذاری اسلاید',
         pasteEmpty: 'ابتدا یک اسلاید را در Obsidian کپی کنید.',
-        pasteDestination: 'طرح زمینهٔ این ارائه با این اسلایدها مطابقت ندارد. آن‌ها را در برنامهٔ MarkdownPoint کپی و جاگذاری کنید.',
+        pasteDestination: 'این اسلایدها از طرح زمینهٔ دیگری استفاده می‌کنند. آن‌ها را در برنامهٔ MarkdownPoint کپی و جاگذاری کنید.',
         pasteVault: 'این اسلایدها از خزانهٔ دیگری هستند. آن‌ها را در برنامهٔ MarkdownPoint کپی و جاگذاری کنید.',
         pasteArtwork: 'طرح‌های زمینهٔ این دو ارائه گرافیک متفاوتی دارند. اسلایدها را در برنامهٔ MarkdownPoint کپی و جاگذاری کنید.',
         pasteChanged: 'ارائه پیش از آنکه MarkdownPoint بتواند اسلایدها را جاگذاری کند تغییر کرد. دوباره تلاش کنید.',
         pasteFailed: 'اسلایدها جاگذاری نشدند.',
         copyFailed: 'اسلایدها کپی نشدند.',
-        copyUnavailable: 'ارائه یا پرونده‌های طرح زمینهٔ آن خوانده نشد.',
+        copyUnavailable:
+            'MarkdownPoint نتوانست فایل‌های این ارائه را بخواند. ارائه را در برنامهٔ MarkdownPoint باز کنید تا ببینید چه چیزی را باید اصلاح کنید.',
         copyChanged: 'ارائه پیش از آنکه MarkdownPoint بتواند اسلایدها را کپی کند تغییر کرد. دوباره تلاش کنید.',
         copyNewer:
             'این ارائه از قالب جدیدتری از MarkdownPoint استفاده می‌کند. برای کپی یا برش اسلایدهای آن، افزونهٔ MarkdownPoint را به‌روز کنید.',
         delete: 'حذف اسلاید',
         deleteFailed: 'اسلایدها حذف نشدند.',
-        recoveryUnavailable: 'نسخه‌های بازیابی در این دستگاه خوانده نشدند.',
-        saveFailed: 'داده‌های ارائه ذخیره نشد.',
+        recoveryUnavailable:
+            'MarkdownPoint نمی‌تواند اسلاید اضافه یا حذف کند، چون نتوانست نسخه‌هایی را که برای واگرد در این دستگاه ذخیره می‌کند بخواند. Obsidian را از نو راه‌اندازی کنید و دوباره تلاش کنید.',
+        saveFailed: 'ارائه ذخیره نشد.',
         retry: 'تلاش مجدد',
         empty: 'اسلایدی وجود ندارد'
     },
     commands: {
-        newPresentation: 'ارائهٔ جدید',
+        newPresentation: 'ارائهٔ جدید…',
         openInMarkdownPoint: 'باز کردن در MarkdownPoint',
-        newSlide: 'افزودن اسلاید',
+        newSlide: 'افزودن اسلاید…',
         focusOutline: 'تمرکز بر نمای کلی',
         focusEditor: 'تمرکز بر ویرایشگر',
         moveSlidesUp: 'بالا بردن اسلاید',
@@ -135,7 +139,6 @@ export const fa: Translations = {
         close: 'بستن',
         section: 'یادداشت‌های انتشار',
         setting: ({ version }: { version: string }) => `تازه‌های MarkdownPoint ${version}`,
-        settingDescription: 'تغییرات نسخه‌های اخیر را ببینید.',
         view: 'دیدن یادداشت‌های انتشار',
         showOnUpdate: 'نمایش یادداشت‌های انتشار پس از به‌روزرسانی'
     }

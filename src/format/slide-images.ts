@@ -16,7 +16,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type { EmbeddedTheme } from './embedded-theme.ts';
+import type { ThemeDocuments } from './embedded-theme.ts';
 import { isAuthoredFilePath, isPresentationFilePath, isThemeFilePath } from './file-paths.ts';
 import { isRecord, ownEntry, presentationCompanionPath } from './recognition.ts';
 
@@ -47,7 +47,7 @@ export function assignedSlideImages(
     markdownPath: string,
     companion: unknown,
     slideId: string,
-    theme: EmbeddedTheme | null
+    theme: ThemeDocuments | null
 ): readonly SlideImageReference[] {
     if (!presentationCompanionPath(markdownPath) || !isRecord(companion) || !isRecord(companion.slides)) return [];
     const slide = companion.slides[slideId];

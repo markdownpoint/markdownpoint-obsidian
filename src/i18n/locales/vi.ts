@@ -71,7 +71,7 @@ export const vi: Translations = {
         failed: 'Không thể tạo bài thuyết trình. Hãy thử lại.',
         openFailed: 'MarkdownPoint đã tạo bài thuyết trình nhưng không thể mở. Hãy mở slides.md trong thư mục của bài thuyết trình.',
         openChanged: 'Bài thuyết trình đã thay đổi trước khi MarkdownPoint kịp mở. Hãy thử lại.',
-        handoffFailed: 'Không thể lưu và mở bài thuyết trình.',
+        handoffFailed: 'Không thể lưu bài thuyết trình và mở nó trong MarkdownPoint. Hãy thử lại.',
         themeChanged: 'Không thể tạo bài thuyết trình từ chủ đề đã chọn. Hãy mở lại hộp thoại này và chọn lại chủ đề.',
         newerFormat: ({ version }: { version: string }) =>
             `Bài thuyết trình này dùng định dạng MarkdownPoint mới hơn, phiên bản ${version}. Hãy cập nhật plugin MarkdownPoint để mở dưới dạng bài thuyết trình.`,
@@ -87,7 +87,10 @@ export const vi: Translations = {
         shortcutHint: 'Nhấn phím tắt của một bố cục để chọn bố cục đó. Nhấp chuột phải vào bố cục để gán phím tắt.',
         shortcutFailed: 'Không thể lưu phím tắt.',
         layoutShortcutLabel: ({ name, digit }: { name: string; digit: string | null }) => (digit ? `${name}, phím tắt ${digit}` : name),
-        layoutsUnavailable: 'Bài thuyết trình này không có bố cục nào.',
+        layoutsUnavailable:
+            'MarkdownPoint không thể đọc bố cục của bài thuyết trình này. Hãy mở bài thuyết trình trong ứng dụng MarkdownPoint để xem cần sửa gì.',
+        noLayouts:
+            'Chủ đề của bài thuyết trình này không có bố cục nào. Hãy thêm một bố cục bằng “Edit theme” trong ứng dụng MarkdownPoint.',
         layoutChanged: 'Bố cục đã thay đổi trước khi MarkdownPoint kịp thêm trang chiếu. Hãy thử lại.',
         newFailed: 'Bài thuyết trình đã thay đổi trước khi MarkdownPoint kịp thêm trang chiếu. Hãy thử lại.',
         actions: 'Thao tác trang chiếu',
@@ -98,28 +101,29 @@ export const vi: Translations = {
         cutFailed: 'Không thể cắt trang chiếu. Các trang chiếu đã ở trong bảng nhớ tạm và vẫn còn trong bài thuyết trình.',
         paste: 'Dán trang chiếu',
         pasteEmpty: 'Hãy sao chép một trang chiếu trong Obsidian trước.',
-        pasteDestination:
-            'Chủ đề của bài thuyết trình này không khớp với các trang chiếu. Hãy sao chép và dán chúng trong ứng dụng MarkdownPoint.',
+        pasteDestination: 'Các trang chiếu này dùng một chủ đề khác. Hãy sao chép và dán chúng trong ứng dụng MarkdownPoint.',
         pasteVault: 'Các trang chiếu này đến từ một kho khác. Hãy sao chép và dán chúng trong ứng dụng MarkdownPoint.',
         pasteArtwork: 'Chủ đề của hai bài thuyết trình có đồ họa khác nhau. Hãy sao chép và dán trang chiếu trong ứng dụng MarkdownPoint.',
         pasteChanged: 'Bài thuyết trình đã thay đổi trước khi MarkdownPoint kịp dán trang chiếu. Hãy thử lại.',
         pasteFailed: 'Không thể dán trang chiếu.',
         copyFailed: 'Không thể sao chép trang chiếu.',
-        copyUnavailable: 'Không thể đọc bài thuyết trình hoặc các tệp chủ đề của nó.',
+        copyUnavailable:
+            'MarkdownPoint không thể đọc các tệp của bài thuyết trình này. Hãy mở bài thuyết trình trong ứng dụng MarkdownPoint để xem cần sửa gì.',
         copyChanged: 'Bài thuyết trình đã thay đổi trước khi MarkdownPoint kịp sao chép trang chiếu. Hãy thử lại.',
         copyNewer:
             'Bài thuyết trình này dùng định dạng MarkdownPoint mới hơn. Hãy cập nhật plugin MarkdownPoint để sao chép hoặc cắt các trang chiếu trong đó.',
         delete: 'Xóa trang chiếu',
         deleteFailed: 'Không thể xóa trang chiếu.',
-        recoveryUnavailable: 'Không thể đọc các bản sao khôi phục trên thiết bị này.',
-        saveFailed: 'Không thể lưu dữ liệu bài thuyết trình.',
+        recoveryUnavailable:
+            'MarkdownPoint không thể thêm hoặc xóa trang chiếu vì không đọc được các bản sao mà nó lưu trên thiết bị này để hoàn tác. Hãy khởi động lại Obsidian rồi thử lại.',
+        saveFailed: 'Không thể lưu bài thuyết trình.',
         retry: 'Thử lại',
         empty: 'Không có trang chiếu'
     },
     commands: {
-        newPresentation: 'Bài thuyết trình mới',
+        newPresentation: 'Bài thuyết trình mới…',
         openInMarkdownPoint: 'Mở trong MarkdownPoint',
-        newSlide: 'Thêm trang chiếu',
+        newSlide: 'Thêm trang chiếu…',
         focusOutline: 'Chuyển tới đề cương',
         focusEditor: 'Chuyển tới trình soạn thảo',
         moveSlidesUp: 'Di chuyển trang chiếu lên',
@@ -135,7 +139,6 @@ export const vi: Translations = {
         close: 'Đóng',
         section: 'Ghi chú phát hành',
         setting: ({ version }: { version: string }) => `Có gì mới trong MarkdownPoint ${version}`,
-        settingDescription: 'Xem những thay đổi trong các bản phát hành gần đây.',
         view: 'Xem ghi chú phát hành',
         showOnUpdate: 'Hiển thị ghi chú phát hành sau khi cập nhật'
     }

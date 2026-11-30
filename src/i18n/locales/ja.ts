@@ -71,7 +71,7 @@ export const ja: Translations = {
         failed: 'プレゼンテーションを作成できませんでした。もう一度お試しください。',
         openFailed: 'MarkdownPointはプレゼンテーションを作成しましたが、開けませんでした。そのフォルダのslides.mdを開いてください。',
         openChanged: 'MarkdownPointが開く前にプレゼンテーションが変更されました。もう一度お試しください。',
-        handoffFailed: 'プレゼンテーションを保存して開くことができませんでした。',
+        handoffFailed: 'プレゼンテーションを保存してMarkdownPointで開くことができませんでした。もう一度お試しください。',
         themeChanged:
             '選んだテーマからプレゼンテーションを作成できませんでした。このダイアログを開き直して、もう一度テーマを選んでください。',
         newerFormat: ({ version }: { version: string }) =>
@@ -89,7 +89,10 @@ export const ja: Translations = {
         shortcutFailed: 'ショートカットを保存できませんでした。',
         layoutShortcutLabel: ({ name, digit }: { name: string; digit: string | null }) =>
             digit ? `${name}、ショートカット${digit}` : name,
-        layoutsUnavailable: 'このプレゼンテーションで使えるレイアウトはありません。',
+        layoutsUnavailable:
+            'MarkdownPointはこのプレゼンテーションのレイアウトを読み込めませんでした。修正が必要な箇所を確認するには、MarkdownPointアプリで開いてください。',
+        noLayouts:
+            'このプレゼンテーションのテーマにはレイアウトがありません。MarkdownPointアプリの“テーマを編集”でレイアウトを追加してください。',
         layoutChanged: 'MarkdownPointがスライドを追加する前にレイアウトが変更されました。もう一度お試しください。',
         newFailed: 'MarkdownPointがスライドを追加する前にプレゼンテーションが変更されました。もう一度お試しください。',
         actions: 'スライドの操作',
@@ -100,29 +103,30 @@ export const ja: Translations = {
         cutFailed: 'スライドをカットできませんでした。スライドはクリップボードにあり、プレゼンテーションにも残っています。',
         paste: 'スライドをペースト',
         pasteEmpty: '先にObsidianでスライドをコピーしてください。',
-        pasteDestination:
-            'このプレゼンテーションのテーマはこれらのスライドと一致しません。MarkdownPointアプリでコピーしてペーストしてください。',
+        pasteDestination: 'これらのスライドは別のテーマを使っています。MarkdownPointアプリでコピーしてペーストしてください。',
         pasteVault: 'これらのスライドは別の保管庫のものです。MarkdownPointアプリでコピーしてペーストしてください。',
         pasteArtwork:
             '2つのプレゼンテーションのテーマはアートワークが異なります。MarkdownPointアプリでスライドをコピーしてペーストしてください。',
         pasteChanged: 'MarkdownPointがスライドをペーストする前にプレゼンテーションが変更されました。もう一度お試しください。',
         pasteFailed: 'スライドをペーストできませんでした。',
         copyFailed: 'スライドをコピーできませんでした。',
-        copyUnavailable: 'プレゼンテーションまたはテーマのファイルを読み込めませんでした。',
+        copyUnavailable:
+            'MarkdownPointはこのプレゼンテーションのファイルを読み込めませんでした。修正が必要な箇所を確認するには、MarkdownPointアプリで開いてください。',
         copyChanged: 'MarkdownPointがスライドをコピーする前にプレゼンテーションが変更されました。もう一度お試しください。',
         copyNewer:
             'このプレゼンテーションは新しいバージョンのMarkdownPointフォーマットを使っています。スライドをコピーまたはカットするには、MarkdownPointプラグインをアップデートしてください。',
         delete: 'スライドを削除',
         deleteFailed: 'スライドを削除できませんでした。',
-        recoveryUnavailable: 'このデバイスの復元用コピーを読み込めませんでした。',
-        saveFailed: 'プレゼンテーションのデータを保存できませんでした。',
+        recoveryUnavailable:
+            'MarkdownPointは、操作を取り消せるようにこのデバイスに保存しているコピーを読み込めなかったため、スライドを追加または削除できません。Obsidianを再起動して、もう一度お試しください。',
+        saveFailed: 'プレゼンテーションを保存できませんでした。',
         retry: '再試行',
         empty: 'スライドがありません'
     },
     commands: {
-        newPresentation: '新規プレゼンテーション',
+        newPresentation: '新規プレゼンテーション…',
         openInMarkdownPoint: 'MarkdownPointで開く',
-        newSlide: 'スライドを追加',
+        newSlide: 'スライドを追加…',
         focusOutline: 'アウトラインにフォーカス',
         focusEditor: 'エディタにフォーカス',
         moveSlidesUp: 'スライドを上に移動',
@@ -138,7 +142,6 @@ export const ja: Translations = {
         close: '閉じる',
         section: 'リリースノート',
         setting: ({ version }: { version: string }) => `MarkdownPoint ${version}の新機能`,
-        settingDescription: '最近のリリースで変わった点を確認します。',
         view: 'リリースノートを表示',
         showOnUpdate: 'アップデート後にリリースノートを表示'
     }

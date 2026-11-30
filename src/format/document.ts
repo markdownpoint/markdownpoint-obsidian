@@ -90,6 +90,18 @@ export function spellBlocks(
 }
 
 /**
+ * Each text block's words in `slide`, by its object's id, as the file holds them from the end of its marker's line to the
+ * next marker: what MarkdownPoint names and places the slide by. Notes name nothing.
+ */
+export function slideWords(markdown: string, slide: DocumentSlide): Readonly<Record<string, string>> {
+    return Object.fromEntries(
+        slide.blocks.flatMap(block =>
+            block.kind === 'text' && block.id !== null ? [[block.id, markdown.slice(block.contentFrom, block.to)]] : []
+        )
+    );
+}
+
+/**
  * Indexes source ranges without rewriting or rendering Markdown, from the markers MarkdownPoint reads: a block runs to the
  * next marker, its blank lines included. bodyStart is the first offset after the already recognized frontmatter. A body
  * MarkdownPoint refuses returns null, so consumers cannot navigate or decorate a file it refuses.

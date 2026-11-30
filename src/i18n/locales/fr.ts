@@ -71,7 +71,7 @@ export const fr: Translations = {
         failed: 'Impossible de créer la présentation. Réessayez.',
         openFailed: 'MarkdownPoint a créé la présentation, mais n’a pas pu l’ouvrir. Ouvrez slides.md dans son dossier.',
         openChanged: 'La présentation a changé avant que MarkdownPoint puisse l’ouvrir. Réessayez.',
-        handoffFailed: 'Impossible d’enregistrer et d’ouvrir la présentation.',
+        handoffFailed: 'Impossible d’enregistrer la présentation et de l’ouvrir dans MarkdownPoint. Réessayez.',
         themeChanged:
             'Impossible de créer une présentation à partir du thème choisi. Rouvrez cette fenêtre et choisissez de nouveau le thème.',
         newerFormat: ({ version }: { version: string }) =>
@@ -89,7 +89,10 @@ export const fr: Translations = {
             'Appuyez sur le raccourci d’une disposition pour la choisir. Cliquez avec le bouton droit sur une disposition pour lui attribuer un raccourci.',
         shortcutFailed: 'Impossible d’enregistrer le raccourci.',
         layoutShortcutLabel: ({ name, digit }: { name: string; digit: string | null }) => (digit ? `${name}, raccourci ${digit}` : name),
-        layoutsUnavailable: 'Aucune disposition n’est disponible dans cette présentation.',
+        layoutsUnavailable:
+            'MarkdownPoint n’a pas pu lire les dispositions de cette présentation. Ouvrez-la dans l’app MarkdownPoint pour voir ce qu’il faut corriger.',
+        noLayouts:
+            'Le thème de cette présentation n’a aucune disposition. Ajoutez-en une avec «\u00a0Modifier le thème\u00a0» dans l’app MarkdownPoint.',
         layoutChanged: 'La disposition a changé avant que MarkdownPoint puisse ajouter la diapositive. Réessayez.',
         newFailed: 'La présentation a changé avant que MarkdownPoint puisse ajouter la diapositive. Réessayez.',
         actions: 'Actions de la diapositive',
@@ -100,29 +103,30 @@ export const fr: Translations = {
         cutFailed: 'Impossible de couper les diapositives. Elles sont dans le presse-papiers et restent dans la présentation.',
         paste: 'Coller la diapositive',
         pasteEmpty: 'Copiez d’abord une diapositive dans Obsidian.',
-        pasteDestination:
-            'Le thème de cette présentation ne correspond pas à ces diapositives. Copiez-les et collez-les dans l’app MarkdownPoint.',
+        pasteDestination: 'Ces diapositives utilisent un autre thème. Copiez-les et collez-les dans l’app MarkdownPoint.',
         pasteVault: 'Ces diapositives viennent d’un autre coffre. Copiez-les et collez-les dans l’app MarkdownPoint.',
         pasteArtwork:
             'Les thèmes des deux présentations ont des illustrations différentes. Copiez et collez les diapositives dans l’app MarkdownPoint.',
         pasteChanged: 'La présentation a changé avant que MarkdownPoint puisse coller les diapositives. Réessayez.',
         pasteFailed: 'Impossible de coller les diapositives.',
         copyFailed: 'Impossible de copier les diapositives.',
-        copyUnavailable: 'Impossible de lire la présentation ou les fichiers de son thème.',
+        copyUnavailable:
+            'MarkdownPoint n’a pas pu lire les fichiers de cette présentation. Ouvrez-la dans l’app MarkdownPoint pour voir ce qu’il faut corriger.',
         copyChanged: 'La présentation a changé avant que MarkdownPoint puisse copier les diapositives. Réessayez.',
         copyNewer:
             'Cette présentation utilise un format MarkdownPoint plus récent. Mettez le module MarkdownPoint à jour pour copier ou couper ses diapositives.',
         delete: 'Supprimer la diapositive',
         deleteFailed: 'Impossible de supprimer les diapositives.',
-        recoveryUnavailable: 'Impossible de lire les copies de récupération sur cet appareil.',
-        saveFailed: 'Impossible d’enregistrer les données de la présentation.',
+        recoveryUnavailable:
+            'MarkdownPoint ne peut ni ajouter ni supprimer de diapositives, car il n’a pas pu lire les copies qu’il enregistre sur cet appareil pour pouvoir annuler. Redémarrez Obsidian pour réessayer.',
+        saveFailed: 'Impossible d’enregistrer la présentation.',
         retry: 'Réessayer',
         empty: 'Aucune diapositive'
     },
     commands: {
-        newPresentation: 'Nouvelle présentation',
+        newPresentation: 'Nouvelle présentation…',
         openInMarkdownPoint: 'Ouvrir dans MarkdownPoint',
-        newSlide: 'Ajouter une diapositive',
+        newSlide: 'Ajouter une diapositive…',
         focusOutline: 'Focus sur le plan',
         focusEditor: 'Focus sur l’éditeur',
         moveSlidesUp: 'Déplacer la diapositive vers le haut',
@@ -138,7 +142,6 @@ export const fr: Translations = {
         close: 'Fermer',
         section: 'Notes de version',
         setting: ({ version }: { version: string }) => `Nouveautés de MarkdownPoint ${version}`,
-        settingDescription: 'Voir ce qui a changé dans les versions récentes.',
         view: 'Voir les notes de version',
         showOnUpdate: 'Afficher les notes de version après une mise à jour'
     }

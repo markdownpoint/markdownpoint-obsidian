@@ -18,26 +18,26 @@
 
 import { Component, MarkdownView, Notice, TFile, getFrontMatterInfo, parseYaml } from 'obsidian';
 import type { App, TAbstractFile, Vault } from 'obsidian';
-import { indexPresentation } from '../format/document.ts';
+import { indexPresentation, slideWords } from '../format/document.ts';
 import type { PresentationDocument } from '../format/document.ts';
 import { isRecord, newerFormat, presentationCompanionPath, presentationIdentity, presentationMember } from '../format/recognition.ts';
 import { learnVaultCase, presentationAround, presentationFiles } from './presentation-files.ts';
-import { outlineSections, outlineSlides } from '../outline/model.ts';
+import { outlineSections, outlineSlides, slideNames } from '../outline/model.ts';
 import type { OutlinePresentation } from '../outline/model.ts';
 import { uiText } from '../ui-text.ts';
 import type { SlideData } from './slide-data.ts';
-import { readEmbeddedTheme } from './theme-reader.ts';
+import { readEmbeddedTheme, readsAlike } from './theme-reader.ts';
 import { embeddedThemePaths } from '../format/embedded-theme.ts';
 import type { EmbeddedTheme } from '../format/embedded-theme.ts';
 import { assignedSlideImages } from '../format/slide-images.ts';
 import { readSlideImages } from './image-reader.ts';
 import type { SlideImagePreview } from './image-reader.ts';
-import { slideStructure } from '../format/structure.ts';
-import { slideTextPlaceholders } from '../format/new-slide.ts';
+import { placeRecord, slideStructure } from '../format/structure.ts';
+import type { SlideStructure } from '../format/structure.ts';
 import { CompanionDocument } from '../format/companion.ts';
 import { readJsonObject } from '../format/json.ts';
 import { readPresentationFile, readPresentationMarkdown } from '../readers/markdownpoint-readers.js';
-import type { PairProblem, PairReading, PresentationFileReading } from '../readers/markdownpoint-readers.js';
+import type { PairProblem, PairReading, PlacedSlide, PresentationFileReading } from '../readers/markdownpoint-readers.js';
 
 interface PresentationSource {
     readonly file: TFile;
@@ -49,6 +49,22 @@ interface PresentationSource {
     themeRead: { readonly theme: EmbeddedTheme; readonly layouts: ReadonlySet<string> } | null;
     markdown: string | null;
     snapshot: PresentationSnapshot | null;
+    /** Each slide's placement, by its id, as the last parse placed it. */
+    placements: ReadonlyMap<string, Placement>;
+}
+
+/** A slide placed on its presentation's theme: it stands while its record, its words, the theme read and the file's version do. */
+interface Placement {
+    readonly theme: EmbeddedTheme | null;
+    readonly version: string | undefined;
+    /** The record placed, and its text, which a record read anew is compared by. */
+    readonly record: unknown;
+    readonly text: string;
+    /** The words placed with it, each text block's by its object's id, as text, which the slide's words read anew are compared by. */
+    readonly words: string;
+    /** The slide as MarkdownPoint places it, null where it refuses it, and what its thumbnail draws of it. */
+    readonly placed: PlacedSlide | null;
+    readonly structure: SlideStructure | null;
 }
 
 export interface PresentationSnapshot {
@@ -315,7 +331,8 @@ export class PresentationReader extends Component {
                 companionText,
                 themeRead,
                 markdown: parsed?.markdown ?? null,
-                snapshot: parsed?.snapshot ?? null
+                snapshot: parsed?.snapshot ?? null,
+                placements: known?.placements ?? new Map()
             };
             this.sources.set(file, source);
             this.update(source, view ? view.getViewData() : markdown, view);
@@ -473,10 +490,19 @@ export class PresentationReader extends Component {
         const document = indexPresentation(markdown, identity.bodyStart);
         const slides = source.companion.slides;
         if (!document) return null;
+        // The version the presentation's file states, which each of its slides is read at
+        const version = typeof source.companion.markdownpoint === 'string' ? source.companion.markdownpoint : undefined;
+        const theme = source.themeRead?.theme ?? null;
+        // Whether a theme a slide was placed on reads as this one does, asked once a parse for each
+        const alike = new Map<EmbeddedTheme | null, boolean>([[theme, true]]);
+        const placedAlike = (placedOn: EmbeddedTheme | null): boolean => {
+            let same = alike.get(placedOn);
+            if (same === undefined) alike.set(placedOn, (same = placedOn !== null && theme !== null && readsAlike(placedOn, theme)));
+            return same;
+        };
         const skipped = new Set<string>();
         const images = new Map<string, readonly SlideImagePreview[]>();
-        const structures = new Map<string, ReturnType<typeof slideStructure>>();
-        const placeholders = new Map<string, readonly string[]>();
+        const placements = new Map<string, Placement>();
         for (const slide of document.slides) {
             let metadata: unknown = slides[slide.id];
             if (!Object.hasOwn(slides, slide.id)) {
@@ -486,35 +512,60 @@ export class PresentationReader extends Component {
             }
             if (!isRecord(metadata) || (metadata.skipped !== undefined && typeof metadata.skipped !== 'boolean')) return null;
             if (metadata.skipped === true) skipped.add(slide.id);
-            structures.set(slide.id, slideStructure(metadata, source.themeRead?.theme ?? null));
-            placeholders.set(slide.id, slideTextPlaceholders(metadata, source.themeRead?.theme ?? null));
+            placements.set(
+                slide.id,
+                placed(source.placements.get(slide.id), metadata, slideWords(markdown, slide), theme, version, placedAlike)
+            );
             const current = Object.hasOwn(slides, slide.id)
                 ? source.companion
                 : { ...source.companion, slides: { ...slides, [slide.id]: metadata } };
-            images.set(
-                slide.id,
-                readSlideImages(this.app.vault, assignedSlideImages(source.path, current, slide.id, source.themeRead?.theme ?? null))
-            );
+            images.set(slide.id, readSlideImages(this.app.vault, assignedSlideImages(source.path, current, slide.id, theme)));
         }
+        source.placements = placements;
         const sections = outlineSections(markdown, document);
         if (sections.length && document.slides.some(slide => slide.from < document.sections[0]!.from)) return null;
+        const frontmatter = markdown.slice(0, identity.bodyStart);
+        const names = slideNames(frontmatter, document, sections, source.companion, skipped, id => placements.get(id)?.placed ?? null);
         return {
             id: identity.id,
             bodyStart: identity.bodyStart,
             document,
             images,
-            placeholders,
+            placeholders: new Map([...placements].map(([id, placement]) => [id, placement.placed?.placeholders ?? []])),
             outline: {
                 id: identity.id,
                 path: source.path,
-                slides: outlineSlides(markdown, document, uiText.emptySlide, skipped).map(slide => ({
+                slides: outlineSlides(document, names, uiText.emptySlide, skipped).map(slide => ({
                     ...slide,
-                    structure: structures.get(slide.id)
+                    structure: placements.get(slide.id)?.structure
                 })),
                 sections
             }
         };
     }
+}
+
+/**
+ * A slide's placement on `theme`: the one it had while its record and its words read as they did, on a theme that reads
+ * alike, else the slide placed anew, so a keystroke places only the slide it changes, and a theme read again unchanged
+ * places none.
+ */
+function placed(
+    kept: Placement | undefined,
+    record: unknown,
+    words: Readonly<Record<string, string>>,
+    theme: EmbeddedTheme | null,
+    version: string | undefined,
+    alike: (placedOn: EmbeddedTheme | null) => boolean
+): Placement {
+    const text = kept && kept.record === record ? kept.text : JSON.stringify(record);
+    const wordsText = JSON.stringify(words);
+    if (kept && kept.version === version && kept.text === text && kept.words === wordsText && alike(kept.theme))
+        return kept.theme === theme && kept.record === record ? kept : { ...kept, theme, record };
+    // The words read back from their own text: the placement kept holds them, and the file's text they were cut from would
+    // stay alive with them
+    const slide = placeRecord(record, theme, JSON.parse(wordsText) as Record<string, string>, version);
+    return { theme, version, record, text, words: wordsText, placed: slide, structure: slideStructure(slide) };
 }
 
 /** The identity and body of a presentation's slides.md read with its companion, or null when they make no presentation. */

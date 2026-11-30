@@ -25,7 +25,7 @@ import { indexPresentation } from '../src/format/document.ts';
 import { planSlideInsertion } from '../src/format/insert.ts';
 import { isRecord } from '../src/format/recognition.ts';
 import { prepareNewSlide } from '../src/format/new-slide.ts';
-import type { EmbeddedTheme } from '../src/format/embedded-theme.ts';
+import { themeWith } from './support/theme.ts';
 import type { TextFieldLabels } from '../src/format/text-binding.ts';
 import { slideInsertionTransaction } from '../src/editor/insert.ts';
 import { missingPlaceholders, validatedPlaceholderInsertion } from '../src/editor/writing-fields.ts';
@@ -151,29 +151,20 @@ test('Live Preview shows each missing placeholder as an empty field until its ma
     assert.equal(missingFields(state), 6);
 });
 
-function layoutTheme(): EmbeddedTheme {
-    const value = {
-        objects: [
+test('a new slide opens on its first placeholder in Live Preview and Source mode, the others shown until they have words', () => {
+    const source = '<!-- slide: one -->\n<!-- text: title -->\nOne\n\n<!-- slide: two -->\n<!-- text: title -->\nTwo\n';
+    const theme = themeWith({
+        title: [
             { id: 'body', type: 'text', placeholder: true, frame: { x: 80, y: 300, width: 600, height: 240 } },
             { id: 'title', type: 'text', placeholder: true, frame: { x: 80, y: 150, width: 600, height: 100 } }
         ]
-    };
-    return {
-        key: 'basic',
-        id: 'theme',
-        root: 'deck/themes/basic',
-        master: { path: 'master.json', source: '{}', value: {} },
-        layouts: new Map([['title', { path: 'title.json', source: JSON.stringify(value), value }]])
-    };
-}
-
-test('a new slide opens on its first placeholder in Live Preview and Source mode, the others shown until they have words', () => {
-    const source = '<!-- slide: one -->\n<!-- text: title -->\nOne\n\n<!-- slide: two -->\n<!-- text: title -->\nTwo\n';
-    const part = prepareNewSlide(layoutTheme(), 'title', 'new')!;
+    });
+    const part = prepareNewSlide(theme, 'title', 'new')!;
     for (const [after, livePreview, expected] of [
         ['one', true, source.replace('<!-- slide: two', '<!-- slide: new -->\n\n<!-- text: title -->\n\n<!-- slide: two')],
         ['one', false, source.replace('<!-- slide: two', '<!-- slide: new -->\n\n<!-- text: title -->\n\n<!-- slide: two')],
-        ['two', true, source + '\n<!-- slide: new -->\n\n<!-- text: title -->\n']
+        // At the end of the file, Live Preview writes the line break the placeholder's words end with
+        ['two', true, source + '\n<!-- slide: new -->\n\n<!-- text: title -->\n\n']
     ] as const) {
         const state = EditorState.create({ doc: source });
         const plan = planSlideInsertion(source, indexPresentation(source, 0)!, '{"slides":{"one":{},"two":{}}}', [part], after, 0)!;

@@ -20,7 +20,7 @@ import assert from 'node:assert/strict';
 import { test } from 'vitest';
 import { assignedSlideImages } from '../src/format/slide-images.ts';
 import { readSlideImages } from '../src/presentation/image-reader.ts';
-import type { EmbeddedTheme } from '../src/format/embedded-theme.ts';
+import type { ThemeDocuments } from '../src/format/embedded-theme.ts';
 import { SharedSettings } from '../src/settings/shared.ts';
 import { EditorState } from '@codemirror/state';
 import { history, undoDepth } from '@codemirror/commands';
@@ -39,17 +39,17 @@ const layout = {
         { id: 'detail', type: 'image', placeholder: true }
     ]
 };
-const theme: EmbeddedTheme = {
+const theme: ThemeDocuments = {
     id: 'uuid',
     key: 'field-notes',
     root: root + 'themes/field-notes',
     master: { path: 'master.json', source: '{}', value: master },
     layouts: new Map([['title', { path: 'title.json', source: '{}', value: layout }]])
 };
-const paths = (value: unknown, embedded: EmbeddedTheme | null = theme) =>
+const paths = (value: unknown, embedded: ThemeDocuments | null = theme) =>
     assignedSlideImages(path, value, 'one', embedded).map(image => image.path);
 /** The theme with a background on its master, and on its title layout when one is given. */
-const withBackgrounds = (masterBackground: unknown, layoutBackground?: unknown): EmbeddedTheme => ({
+const withBackgrounds = (masterBackground: unknown, layoutBackground?: unknown): ThemeDocuments => ({
     ...theme,
     master: { ...theme.master, value: { ...master, background: masterBackground } },
     layouts: new Map([
@@ -66,7 +66,7 @@ const withBackgrounds = (masterBackground: unknown, layoutBackground?: unknown):
 
 test("a slide without a background of its own shows its layout's, else its master's, each whole, a theme's picture for the slide's scheme", () => {
     const perScheme = { image: { file: { light: 'art/day.svg', dark: 'art/night.svg' } } };
-    const background = (embedded: EmbeddedTheme, slide: Record<string, unknown>) =>
+    const background = (embedded: ThemeDocuments, slide: Record<string, unknown>) =>
         assignedSlideImages(path, { slides: { one: { overrides: { logo: null }, ...slide } } }, 'one', embedded)
             .filter(image => image.category === 'background')
             .map(image => image.path);
@@ -154,7 +154,7 @@ test("an override's null file clears the inherited picture, and a value that nam
 });
 
 test("a slide shows the scheme MarkdownPoint shows: its own, else its layout's, the first of these its theme has, else light", () => {
-    const schemed: EmbeddedTheme = {
+    const schemed: ThemeDocuments = {
         ...theme,
         master: {
             path: 'master.json',
@@ -225,7 +225,7 @@ test('image references cannot escape their declared vault folder or load a remot
 test('a picture shows only where MarkdownPoint reads its path, and an override with a path it refuses leaves the inherited one', () => {
     for (const file of ['media/a#b.png', 'media/.cache/picture.png', 'media/con.png', 'media/dir./picture.png', 'media/a|b.png'])
         assert.deepEqual(paths({ slides: { one: { objects: [{ id: 'picture', type: 'image', file }] } } }, null), [], file);
-    const themed = (file: string): EmbeddedTheme => ({
+    const themed = (file: string): ThemeDocuments => ({
         ...theme,
         master: { path: 'master.json', source: '{}', value: { objects: [{ id: 'logo', type: 'image', file }] } }
     });
@@ -243,7 +243,7 @@ test("only a theme's own object holds a file per scheme: a slide's object and an
     assert.deepEqual(paths({ slides: { one: { layout: 'title', overrides: { logo: { file: schemed } } } } }), [
         root + 'themes/field-notes/art/dark.svg'
     ]);
-    const overridden: EmbeddedTheme = {
+    const overridden: ThemeDocuments = {
         ...theme,
         layouts: new Map([
             [

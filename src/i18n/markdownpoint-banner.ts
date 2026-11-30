@@ -178,7 +178,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: '3D-Beleuchtung wie in Blender.',
-                subtext: 'Punkt-, Spot-, Flächen- und gerichtetes Licht mit Schatten.'
+                subtext: 'Punkt, Spot, Fläche, gerichtetes Licht mit Schatten.'
             },
             {
                 headline: 'Verwalte deine Präsentationen in Git.',
@@ -366,7 +366,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Iluminación 3D como en Blender.',
-                subtext: 'Luces de punto, direccionales, de foco y de área con sombras.'
+                subtext: 'Luz direccional, de punto, foco y área con sombras.'
             },
             {
                 headline: 'Versiona tus presentaciones con Git.',
@@ -554,7 +554,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Éclairage 3D comme dans Blender.',
-                subtext: 'Lumières point, directionnelles, spot et surface avec ombres.'
+                subtext: 'Point, directionnelle, spot et surface avec ombres.'
             },
             {
                 headline: 'Versionnez vos présentations avec Git.',
@@ -742,7 +742,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Illuminazione 3D come in Blender.',
-                subtext: 'Luci puntiformi, direzionali, spot e ad area con ombre.'
+                subtext: 'Luci puntiformi, direzionali, spot e d’area con ombre.'
             },
             {
                 headline: 'Versiona le presentazioni con Git.',
@@ -836,7 +836,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Blender のような 3D ライティング。',
-                subtext: 'ポイント、指向性、スポット、エリアのライトと影。'
+                subtext: 'ポイント、指向性、スポット、エリアと影。'
             },
             {
                 headline: 'プレゼンを Git で管理できます。',
@@ -844,7 +844,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'アプリを離れずにテーマを探せます。',
-                subtext: '無料のテーマをワンクリックでインストールできます。'
+                subtext: '無料テーマをワンクリックで追加できます。'
             },
             {
                 headline: 'プレゼンは同期フォルダに置けます。',
@@ -918,7 +918,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: '==등호==로 감싸면 하이라이트됩니다.',
-                subtext: '**굵게**와 *기울임*은 Obsidian과 똑같이 작동합니다.'
+                subtext: '**굵게**와 *기울임*도 Obsidian과 같습니다.'
             },
             {
                 headline: '숫자 표로 차트를 그리세요.',
@@ -1024,7 +1024,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: '3D-belichting zoals in Blender.',
-                subtext: 'Punt-, richtings-, spot- en vlaklichten met schaduwen.'
+                subtext: 'Punt-, richtings-, spot- en vlaklicht met schaduw.'
             },
             {
                 headline: 'Beheer je presentaties in Git.',
@@ -1118,7 +1118,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Oświetlenie 3D jak w Blender.',
-                subtext: 'Światła punktowe, kierunkowe, reflektorowe i powierzchniowe z cieniami.'
+                subtext: 'Cztery rodzaje źródeł światła z cieniami.'
             },
             {
                 headline: 'Śledź zmiany prezentacji w Git.',
@@ -1392,7 +1392,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Стройте диаграммы по таблице чисел.',
-                subtext: 'Столбцы, полосы, линии, круговая диаграмма или счётчик.'
+                subtext: 'Столбцы, полосы, линии, круг или счётчик.'
             },
             {
                 headline: 'Делитесь презентацией по ссылке.',
@@ -1400,7 +1400,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: '3D-освещение как в Blender.',
-                subtext: 'Точечный, направленный, прожекторный и площадной свет с тенями.'
+                subtext: 'Четыре типа источников света с тенями.'
             },
             {
                 headline: 'Храните версии презентаций в Git.',
@@ -1674,7 +1674,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Будуйте діаграми з таблиці чисел.',
-                subtext: 'Стовпці, смуги, лінії, кругова діаграма або лічильник.'
+                subtext: 'Стовпці, смуги, лінії, коло або лічильник.'
             },
             {
                 headline: 'Діліться презентацією як вебсторінкою.',
@@ -1682,7 +1682,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: '3D-освітлення як у Blender.',
-                subtext: 'Точкове, спрямоване, прожекторне й площинне світло з тінями.'
+                subtext: 'Чотири типи джерел світла з тінями.'
             },
             {
                 headline: 'Відстежуйте зміни презентацій у Git.',

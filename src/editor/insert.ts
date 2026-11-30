@@ -38,7 +38,8 @@ export function slideInsertionTransaction(
     const first = document?.slides.find(slide => slide.id === firstId);
     if (!first) return null;
     const field = first.blocks.find(block => block.kind === 'text');
-    if (livePreview && field && field.contentFrom === field.to && field.to < changes.newLength) {
+    // An empty first field gets the line break its words end with, before the next marker or at the end of the file
+    if (livePreview && field && field.contentFrom === field.to) {
         changes = changes.compose(ChangeSet.of({ from: field.contentFrom - 1, insert: '\n' }, changes.newLength));
     }
     const position = field ? (!livePreview && field.contentFrom === field.to ? field.from : field.contentFrom) : first.markerTo;

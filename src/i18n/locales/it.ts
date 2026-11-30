@@ -71,7 +71,7 @@ export const it: Translations = {
         failed: 'Impossibile creare la presentazione. Riprova.',
         openFailed: 'MarkdownPoint ha creato la presentazione, ma non è riuscito ad aprirla. Apri slides.md nella sua cartella.',
         openChanged: 'La presentazione è stata modificata prima che MarkdownPoint potesse aprirla. Riprova.',
-        handoffFailed: 'Impossibile salvare e aprire la presentazione.',
+        handoffFailed: 'Impossibile salvare la presentazione e aprirla in MarkdownPoint. Riprova.',
         themeChanged: 'Impossibile creare una presentazione dal tema scelto. Riapri questa finestra e scegli di nuovo il tema.',
         newerFormat: ({ version }: { version: string }) =>
             `Questa presentazione usa un formato MarkdownPoint più recente, la versione ${version}. Aggiorna il plugin MarkdownPoint per aprirla come presentazione.`,
@@ -87,7 +87,9 @@ export const it: Translations = {
         shortcutHint: 'Premi la scorciatoia di un layout per sceglierlo. Fai clic destro su un layout per assegnare una scorciatoia.',
         shortcutFailed: 'Impossibile salvare la scorciatoia.',
         layoutShortcutLabel: ({ name, digit }: { name: string; digit: string | null }) => (digit ? `${name}, scorciatoia ${digit}` : name),
-        layoutsUnavailable: 'Nessun layout disponibile in questa presentazione.',
+        layoutsUnavailable:
+            'MarkdownPoint non è riuscito a leggere i layout di questa presentazione. Aprila nell’app MarkdownPoint per vedere cosa correggere.',
+        noLayouts: 'Il tema di questa presentazione non ha layout. Aggiungine uno con “Edit theme” nell’app MarkdownPoint.',
         layoutChanged: 'Il layout è stato modificato prima che MarkdownPoint potesse aggiungere la diapositiva. Riprova.',
         newFailed: 'La presentazione è stata modificata prima che MarkdownPoint potesse aggiungere la diapositiva. Riprova.',
         actions: 'Azioni diapositiva',
@@ -98,28 +100,29 @@ export const it: Translations = {
         cutFailed: 'Impossibile tagliare le diapositive. Sono negli appunti e restano nella presentazione.',
         paste: 'Incolla diapositiva',
         pasteEmpty: 'Copia prima una diapositiva in Obsidian.',
-        pasteDestination:
-            'Il tema di questa presentazione non corrisponde a queste diapositive. Copiale e incollale nell’app MarkdownPoint.',
+        pasteDestination: 'Queste diapositive usano un altro tema. Copiale e incollale nell’app MarkdownPoint.',
         pasteVault: 'Queste diapositive provengono da un altro vault. Copiale e incollale nell’app MarkdownPoint.',
         pasteArtwork: 'I temi delle due presentazioni hanno una grafica diversa. Copia e incolla le diapositive nell’app MarkdownPoint.',
         pasteChanged: 'La presentazione è stata modificata prima che MarkdownPoint potesse incollare le diapositive. Riprova.',
         pasteFailed: 'Impossibile incollare le diapositive.',
         copyFailed: 'Impossibile copiare le diapositive.',
-        copyUnavailable: 'Impossibile leggere la presentazione o i file del suo tema.',
+        copyUnavailable:
+            'MarkdownPoint non è riuscito a leggere i file di questa presentazione. Aprila nell’app MarkdownPoint per vedere cosa correggere.',
         copyChanged: 'La presentazione è stata modificata prima che MarkdownPoint potesse copiare le diapositive. Riprova.',
         copyNewer:
             'Questa presentazione usa un formato MarkdownPoint più recente. Aggiorna il plugin MarkdownPoint per copiarne o tagliarne le diapositive.',
         delete: 'Elimina diapositiva',
         deleteFailed: 'Impossibile eliminare le diapositive.',
-        recoveryUnavailable: 'Impossibile leggere le copie di recupero su questo dispositivo.',
-        saveFailed: 'Impossibile salvare i dati della presentazione.',
+        recoveryUnavailable:
+            'MarkdownPoint non può aggiungere o rimuovere diapositive perché non è riuscito a leggere le copie che salva su questo dispositivo per annullare le modifiche. Riavvia Obsidian e riprova.',
+        saveFailed: 'Impossibile salvare la presentazione.',
         retry: 'Riprova',
         empty: 'Nessuna diapositiva'
     },
     commands: {
-        newPresentation: 'Nuova presentazione',
+        newPresentation: 'Nuova presentazione…',
         openInMarkdownPoint: 'Apri in MarkdownPoint',
-        newSlide: 'Aggiungi diapositiva',
+        newSlide: 'Aggiungi diapositiva…',
         focusOutline: 'Stato attivo su struttura',
         focusEditor: 'Stato attivo su editor',
         moveSlidesUp: 'Sposta diapositiva su',
@@ -135,7 +138,6 @@ export const it: Translations = {
         close: 'Chiudi',
         section: 'Note di rilascio',
         setting: ({ version }: { version: string }) => `Novità di MarkdownPoint ${version}`,
-        settingDescription: 'Cosa è cambiato nelle versioni più recenti.',
         view: 'Vedi note di rilascio',
         showOnUpdate: 'Mostra le note di rilascio dopo un aggiornamento'
     }
