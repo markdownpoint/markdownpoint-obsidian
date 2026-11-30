@@ -20,7 +20,7 @@ import type { Line, RangeSet, RangeValue, Text } from '@codemirror/state';
 import { indexPresentation } from '../format/document.ts';
 import type { PresentationDocument } from '../format/document.ts';
 import { payloadContentEnd } from '../format/payload.ts';
-import { blockInsertion } from './writing-fields.ts';
+import { blockInsertion, endsWithEmptyWriting } from './writing-fields.ts';
 import type { BlockInsertion, WritingField } from './writing-fields.ts';
 
 export interface SlideNotes {
@@ -74,21 +74,10 @@ export function closedNotesEnd(
 ): number | null {
     const last = notes.find(slot => slot.field?.to === doc.length && !opened.has(slot.slideId));
     if (!last) return null;
-    // Where the range that hides `line` starts, so a fold of many lines is passed in one step; null while it shows
-    const hiddenFrom = (line: Line) => {
-        let start: number | null = null;
-        for (const set of hiding)
-            set.between(line.from, line.to, (from, to) => {
-                if (from > line.from || (line.from < line.to ? to < line.to : to <= line.from)) return undefined;
-                start = Math.min(start ?? from, from);
-                return undefined;
-            });
-        return start;
-    };
     const entry = Math.max(-1, ...entries.filter(at => at <= last.at));
     let line = doc.lineAt(last.at - 1);
     while (line.from >= bodyStart && line.to >= entry) {
-        const from = hiddenFrom(line);
+        const from = hiddenFrom(line, hiding);
         if (from === null) return line.to;
         if (line.from === 0) break;
         line = doc.lineAt(from < line.from ? from : line.from - 1);
@@ -96,17 +85,43 @@ export function closedNotesEnd(
     return entry >= bodyStart ? entry : null;
 }
 
+/**
+ * Whether a caret at `at` stands on a line the draft hides whole, as a closed notes row, a marker or a field's folded
+ * blank line: such a line shows no caret of its own and takes no words, as a fold's end there doesn't either, and one
+ * there draws on the next line shown, where typed words go. `hiding` are the draft's ranges. A compact field shows its
+ * ghost's line where no source does, at its place in `entries`.
+ */
+export function hiddenStop(doc: Text, hiding: readonly RangeSet<RangeValue>[], entries: readonly number[], at: number): boolean {
+    return !entries.includes(at) && hiddenFrom(doc.lineAt(at), hiding) !== null;
+}
+
+/**
+ * Where the ranges that hide `line` whole start, so a fold of many lines is passed in one step; null while it shows. An
+ * empty line is hidden only by a range that runs past its start.
+ */
+function hiddenFrom(line: Line, hiding: readonly RangeSet<RangeValue>[]): number | null {
+    let start = Infinity;
+    for (const set of hiding)
+        set.between(line.from, line.to, (from, to) => {
+            if (from > line.from || (line.from < line.to ? to < line.to : to <= line.from)) return undefined;
+            start = Math.min(start, from);
+            return undefined;
+        });
+    return start === Infinity ? null : start;
+}
+
 /** A minimal source insertion; all existing bytes and the companion stay intact. */
-export function notesInsertion(markdown: string, at: number): BlockInsertion {
-    return blockInsertion(markdown, at, '<!-- notes -->');
+export function notesInsertion(markdown: string, at: number, emptyEnd = false): BlockInsertion {
+    return blockInsertion(markdown, at, '<!-- notes -->', emptyEnd);
 }
 
 /** Validate once on activation, including unfinished Markdown at the final field. */
 export function validatedNotesInsertion(markdown: string, document: PresentationDocument, slideId: string): BlockInsertion | null {
     const slide = document.slides.find(slide => slide.id === slideId);
     if (!slide || slide.blocks.some(block => block.kind === 'notes')) return null;
-    const insertion = notesInsertion(markdown, slide.to);
-    const proposed = markdown.slice(0, insertion.from) + insertion.insert + markdown.slice(insertion.from);
+    const insertion = notesInsertion(markdown, slide.to, endsWithEmptyWriting(document, markdown.length));
+    const source = markdown + (insertion.endLine ?? '');
+    const proposed = source.slice(0, insertion.from) + insertion.insert + source.slice(insertion.from);
     const start = Math.min(document.slides[0]?.from ?? 0, document.sections[0]?.from ?? Infinity);
     const indexed = indexPresentation(proposed, start);
     const notes = indexed?.slides.find(slide => slide.id === slideId)?.blocks.filter(block => block.kind === 'notes');

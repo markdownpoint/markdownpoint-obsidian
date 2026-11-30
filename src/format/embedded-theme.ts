@@ -20,6 +20,8 @@ import { isLayoutKey, isThemeFilePath, isThemeKey } from './file-paths.ts';
 import { readJsonObject } from './json.ts';
 import { opensFormatVersion } from './format-version.ts';
 import { isRecord, isUuid, presentationCompanionPath } from './recognition.ts';
+import { readPresentationTheme } from '../readers/markdownpoint-readers.js';
+import type { FolderFile, ThemeSchematics } from '../readers/markdownpoint-readers.js';
 
 export interface EmbeddedThemeDocument {
     readonly path: string;
@@ -27,12 +29,20 @@ export interface EmbeddedThemeDocument {
     readonly value: Readonly<Record<string, unknown>>;
 }
 
-export interface EmbeddedTheme {
+/** A theme's documents, by their paths in the presentation's folder. */
+export interface ThemeDocuments {
     readonly key: string;
     readonly id: string;
     readonly root: string;
     readonly master: EmbeddedThemeDocument;
     readonly layouts: ReadonlyMap<string, EmbeddedThemeDocument>;
+}
+
+/** A presentation's theme as MarkdownPoint reads it: its documents, and what MarkdownPoint places a slide's objects on. */
+export interface EmbeddedTheme extends ThemeDocuments {
+    readonly schematics: ThemeSchematics;
+    /** Every file of its folder, which MarkdownPoint read it from. */
+    readonly files: readonly FolderFile[];
 }
 
 export interface EmbeddedThemePaths {
@@ -70,8 +80,43 @@ export function themeDocument(source: string, type: 'master' | 'layout'): Record
     return value;
 }
 
+/** A theme file's text as Obsidian reads it, a byte order mark kept. */
+const themeText = (bytes: Uint8Array) => new TextDecoder('utf-8', { ignoreBOM: true }).decode(bytes);
+
+/**
+ * The theme of `paths` as MarkdownPoint reads it from `files`, every file of its folder, with each of its layouts the
+ * theme has and MarkdownPoint reads: none when MarkdownPoint reads no master there, as it then refuses every slide.
+ */
+export function readThemeFiles(paths: EmbeddedThemePaths, files: readonly FolderFile[]): EmbeddedTheme | null {
+    const reading = readPresentationTheme(paths.key, files);
+    if (!reading.reads) return null;
+    const reads = new Set(reading.theme.layouts.flatMap(layout => (layout.reads ? [layout.key] : [])));
+    const document = (path: string, type: 'master' | 'layout'): EmbeddedThemeDocument | null => {
+        const file = files.find(file => `${paths.root}/${file.name}` === path);
+        const source = file && themeText(file.bytes);
+        const value = source !== undefined && themeDocument(source, type);
+        return value ? { path, source, value } : null;
+    };
+    const master = document(paths.master, 'master');
+    if (!master || !isUuid(master.value.id)) return null;
+    // A layout MarkdownPoint reads that the plugin doesn't is left out, as one it doesn't read
+    const layouts = [...paths.layouts].flatMap(([key, path]) => {
+        const layout = reads.has(key) && document(path, 'layout');
+        return layout ? [[key, layout] as const] : [];
+    });
+    return {
+        key: paths.key,
+        id: master.value.id,
+        root: paths.root,
+        master,
+        layouts: new Map(layouts),
+        schematics: reading.schematics,
+        files
+    };
+}
+
 /** Files declared by a theme's media objects, overrides, and embedded fonts. */
-export function themeFilePaths(theme: EmbeddedTheme): readonly string[] | null {
+export function themeFilePaths(theme: ThemeDocuments): readonly string[] | null {
     const paths = new Set<string>();
     const add = (value: unknown): boolean => {
         if (value === undefined || value === null) return true;

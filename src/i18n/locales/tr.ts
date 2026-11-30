@@ -71,7 +71,7 @@ export const tr: Translations = {
         failed: 'Sunu oluşturulamadı. Tekrar deneyin.',
         openFailed: 'MarkdownPoint sunuyu oluşturdu ama açamadı. Klasöründeki slides.md dosyasını açın.',
         openChanged: 'Sunu, MarkdownPoint onu açamadan değişti. Tekrar deneyin.',
-        handoffFailed: 'Sunu kaydedilip açılamadı.',
+        handoffFailed: 'Sunu kaydedilip MarkdownPoint uygulamasında açılamadı. Tekrar deneyin.',
         themeChanged: 'Seçilen temadan sunu oluşturulamadı. Bu iletişim kutusunu yeniden açıp temayı tekrar seçin.',
         newerFormat: ({ version }: { version: string }) =>
             `Bu sunu, MarkdownPoint biçiminin daha yeni olan ${version} sürümünü kullanıyor. Sunu olarak açmak için MarkdownPoint eklentisini güncelleyin.`,
@@ -87,7 +87,9 @@ export const tr: Translations = {
         shortcutHint: 'Bir yerleşimi seçmek için kısayoluna basın. Kısayol atamak için yerleşime sağ tıklayın.',
         shortcutFailed: 'Kısayol kaydedilemedi.',
         layoutShortcutLabel: ({ name, digit }: { name: string; digit: string | null }) => (digit ? `${name}, kısayol ${digit}` : name),
-        layoutsUnavailable: 'Bu sunuda kullanılabilir yerleşim yok.',
+        layoutsUnavailable:
+            'MarkdownPoint, bu sununun yerleşimlerini okuyamadı. Neyi düzeltmeniz gerektiğini görmek için sunuyu MarkdownPoint uygulamasında açın.',
+        noLayouts: 'Bu sununun temasında hiç yerleşim yok. MarkdownPoint uygulamasında “Edit theme” ile bir yerleşim ekleyin.',
         layoutChanged: 'Yerleşim, MarkdownPoint slaytı ekleyemeden değişti. Tekrar deneyin.',
         newFailed: 'Sunu, MarkdownPoint slaytı ekleyemeden değişti. Tekrar deneyin.',
         actions: 'Slayt eylemleri',
@@ -97,27 +99,29 @@ export const tr: Translations = {
         cutFailed: 'Slaytlar kesilemedi. Panoya kopyalandı ve hâlâ sunuda.',
         paste: 'Slaytı yapıştır',
         pasteEmpty: 'Önce Obsidian’da bir slayt kopyalayın.',
-        pasteDestination: 'Bu sununun teması bu slaytlarla eşleşmiyor. Slaytları MarkdownPoint uygulamasında kopyalayıp yapıştırın.',
+        pasteDestination: 'Bu slaytlar başka bir tema kullanıyor. Slaytları MarkdownPoint uygulamasında kopyalayıp yapıştırın.',
         pasteVault: 'Bu slaytlar başka bir kasaya ait. Slaytları MarkdownPoint uygulamasında kopyalayıp yapıştırın.',
         pasteArtwork: 'İki sununun temalarında farklı görseller var. Slaytları MarkdownPoint uygulamasında kopyalayıp yapıştırın.',
         pasteChanged: 'Sunu, MarkdownPoint slaytları yapıştıramadan değişti. Tekrar deneyin.',
         pasteFailed: 'Slaytlar yapıştırılamadı.',
         copyFailed: 'Slaytlar kopyalanamadı.',
-        copyUnavailable: 'Sunu veya tema dosyaları okunamadı.',
+        copyUnavailable:
+            'MarkdownPoint, bu sununun dosyalarını okuyamadı. Neyi düzeltmeniz gerektiğini görmek için sunuyu MarkdownPoint uygulamasında açın.',
         copyChanged: 'Sunu, MarkdownPoint slaytları kopyalayamadan değişti. Tekrar deneyin.',
         copyNewer:
             'Bu sunu daha yeni bir MarkdownPoint biçimi kullanıyor. Slaytlarını kopyalamak veya kesmek için MarkdownPoint eklentisini güncelleyin.',
         delete: 'Slaytı sil',
         deleteFailed: 'Slaytlar silinemedi.',
-        recoveryUnavailable: 'Bu cihazdaki kurtarma kopyaları okunamadı.',
-        saveFailed: 'Sunu verileri kaydedilemedi.',
+        recoveryUnavailable:
+            'MarkdownPoint, geri alma için bu cihaza kaydettiği kopyaları okuyamadığından slayt ekleyemez veya kaldıramaz. Obsidian’ı yeniden başlatıp tekrar deneyin.',
+        saveFailed: 'Sunu kaydedilemedi.',
         retry: 'Yeniden dene',
         empty: 'Slayt yok'
     },
     commands: {
-        newPresentation: 'Yeni sunu',
+        newPresentation: 'Yeni sunu…',
         openInMarkdownPoint: 'MarkdownPoint uygulamasında aç',
-        newSlide: 'Slayt ekle',
+        newSlide: 'Slayt ekle…',
         focusOutline: 'Anahata odaklan',
         focusEditor: 'Editöre odaklan',
         moveSlidesUp: 'Slaytı yukarı taşı',
@@ -133,7 +137,6 @@ export const tr: Translations = {
         close: 'Kapat',
         section: 'Sürüm notları',
         setting: ({ version }: { version: string }) => `MarkdownPoint ${version} sürümündeki yenilikler`,
-        settingDescription: 'Son sürümlerde nelerin değiştiğini gör.',
         view: 'Sürüm notlarını görüntüle',
         showOnUpdate: 'Güncellemeden sonra sürüm notlarını göster'
     }

@@ -71,7 +71,7 @@ export const ko: Translations = {
         failed: '프레젠테이션을 생성하지 못했습니다. 다시 시도하세요.',
         openFailed: 'MarkdownPoint가 프레젠테이션을 생성했지만 열지 못했습니다. 해당 폴더에서 slides.md를 여세요.',
         openChanged: 'MarkdownPoint가 열기 전에 프레젠테이션이 변경되었습니다. 다시 시도하세요.',
-        handoffFailed: '프레젠테이션을 저장하고 열지 못했습니다.',
+        handoffFailed: '프레젠테이션을 저장하고 MarkdownPoint에서 열지 못했습니다. 다시 시도하세요.',
         themeChanged: '선택한 테마로 프레젠테이션을 생성하지 못했습니다. 이 대화 상자를 다시 열고 테마를 다시 선택하세요.',
         newerFormat: ({ version }: { version: string }) =>
             `이 프레젠테이션은 더 새로운 버전 ${version}의 MarkdownPoint 포맷을 사용합니다. 프레젠테이션으로 열려면 MarkdownPoint 플러그인을 업데이트하세요.`,
@@ -87,7 +87,9 @@ export const ko: Translations = {
         shortcutHint: '레이아웃의 단축키를 눌러 선택하세요. 단축키를 지정하려면 레이아웃을 오른쪽 클릭하세요.',
         shortcutFailed: '단축키를 저장하지 못했습니다.',
         layoutShortcutLabel: ({ name, digit }: { name: string; digit: string | null }) => (digit ? `${name}, 단축키 ${digit}` : name),
-        layoutsUnavailable: '이 프레젠테이션에서 사용할 수 있는 레이아웃이 없습니다.',
+        layoutsUnavailable:
+            'MarkdownPoint가 이 프레젠테이션의 레이아웃을 읽지 못했습니다. 수정할 부분을 확인하려면 MarkdownPoint 앱에서 여세요.',
+        noLayouts: '이 프레젠테이션의 테마에 레이아웃이 없습니다. MarkdownPoint 앱에서 ‘테마 편집’을 사용하여 레이아웃을 추가하세요.',
         layoutChanged: 'MarkdownPoint가 슬라이드를 추가하기 전에 레이아웃이 변경되었습니다. 다시 시도하세요.',
         newFailed: 'MarkdownPoint가 슬라이드를 추가하기 전에 프레젠테이션이 변경되었습니다. 다시 시도하세요.',
         actions: '슬라이드 동작',
@@ -98,27 +100,28 @@ export const ko: Translations = {
         cutFailed: '슬라이드를 잘라내지 못했습니다. 슬라이드는 클립보드에 있고 프레젠테이션에도 그대로 남아 있습니다.',
         paste: '슬라이드 붙여넣기',
         pasteEmpty: '먼저 Obsidian에서 슬라이드를 복사하세요.',
-        pasteDestination: '이 슬라이드는 이 프레젠테이션의 테마와 맞지 않습니다. MarkdownPoint 앱에서 복사하여 붙여넣으세요.',
+        pasteDestination: '이 슬라이드는 다른 테마를 사용합니다. MarkdownPoint 앱에서 복사하여 붙여넣으세요.',
         pasteVault: '다른 보관함의 슬라이드입니다. MarkdownPoint 앱에서 복사하여 붙여넣으세요.',
         pasteArtwork: '두 프레젠테이션의 테마 아트워크가 다릅니다. MarkdownPoint 앱에서 슬라이드를 복사하여 붙여넣으세요.',
         pasteChanged: 'MarkdownPoint가 슬라이드를 붙여넣기 전에 프레젠테이션이 변경되었습니다. 다시 시도하세요.',
         pasteFailed: '슬라이드를 붙여넣지 못했습니다.',
         copyFailed: '슬라이드를 복사하지 못했습니다.',
-        copyUnavailable: '프레젠테이션이나 테마 파일을 읽지 못했습니다.',
+        copyUnavailable: 'MarkdownPoint가 이 프레젠테이션의 파일을 읽지 못했습니다. 수정할 부분을 확인하려면 MarkdownPoint 앱에서 여세요.',
         copyChanged: 'MarkdownPoint가 슬라이드를 복사하기 전에 프레젠테이션이 변경되었습니다. 다시 시도하세요.',
         copyNewer:
             '이 프레젠테이션은 더 새로운 MarkdownPoint 포맷을 사용합니다. 슬라이드를 복사하거나 잘라내려면 MarkdownPoint 플러그인을 업데이트하세요.',
         delete: '슬라이드 삭제',
         deleteFailed: '슬라이드를 삭제하지 못했습니다.',
-        recoveryUnavailable: '이 기기의 복구용 복사본을 읽지 못했습니다.',
-        saveFailed: '프레젠테이션 데이터를 저장하지 못했습니다.',
+        recoveryUnavailable:
+            'MarkdownPoint는 실행 취소를 위해 이 기기에 저장하는 복사본을 읽지 못해 슬라이드를 추가하거나 삭제할 수 없습니다. 다시 시도하려면 Obsidian을 재시작하세요.',
+        saveFailed: '프레젠테이션을 저장하지 못했습니다.',
         retry: '재시도',
         empty: '슬라이드 없음'
     },
     commands: {
-        newPresentation: '새 프레젠테이션',
+        newPresentation: '새 프레젠테이션…',
         openInMarkdownPoint: 'MarkdownPoint에서 열기',
-        newSlide: '슬라이드 추가',
+        newSlide: '슬라이드 추가…',
         focusOutline: '개요에 포커스',
         focusEditor: '편집기에 포커스',
         moveSlidesUp: '슬라이드 위로 이동',
@@ -134,7 +137,6 @@ export const ko: Translations = {
         close: '닫기',
         section: '릴리스 노트',
         setting: ({ version }: { version: string }) => `MarkdownPoint ${version}의 새로운 기능`,
-        settingDescription: '최근 릴리스에서 달라진 점을 확인하세요.',
         view: '릴리스 노트 보기',
         showOnUpdate: '업데이트 후 릴리스 노트 표시'
     }

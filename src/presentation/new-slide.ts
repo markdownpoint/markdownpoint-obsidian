@@ -29,7 +29,7 @@ import { uiText } from '../ui-text.ts';
 import type { SharedSettings } from '../settings/shared.ts';
 import { LayoutPicker } from './layout-picker.ts';
 import type { PresentationReader } from './reader.ts';
-import { readEmbeddedTheme } from './theme-reader.ts';
+import { readEmbeddedTheme, readEmbeddedThemeOrChange } from './theme-reader.ts';
 
 interface CreationContext {
     readonly file: TFile;
@@ -82,20 +82,22 @@ export class SlideCreation extends Component {
             const metadata = companion && readJsonObject(companion);
             const paths = metadata ? embeddedThemePaths(path, metadata, []) : null;
             const folder = paths && this.app.vault.getFolderByPath(paths.root);
-            const keys =
-                folder?.children.flatMap(file =>
-                    file instanceof TFile &&
-                    file.extension === 'json' &&
-                    file.basename !== 'master' &&
-                    file.basename !== 'manifest' &&
-                    embeddedThemePaths(path, metadata, [file.basename])
-                        ? [file.basename]
-                        : []
+            // Every other JSON file, whatever it holds, as MarkdownPoint refuses one that isn't a layout it reads
+            const others =
+                folder?.children.filter(
+                    (file): file is TFile =>
+                        file instanceof TFile && file.extension === 'json' && file.basename !== 'master' && file.basename !== 'manifest'
                 ) ?? [];
-            const theme = metadata && keys.length ? await readEmbeddedTheme(this.app.vault, path, metadata, keys) : null;
+            const keys = others.flatMap(file => (embeddedThemePaths(path, metadata, [file.basename]) ? [file.basename] : []));
+            const theme = metadata ? await readEmbeddedThemeOrChange(this.app.vault, path, metadata, keys) : null;
             if (!current()) return;
+            if (theme === 'changed') {
+                new Notice(uiText.slides.newFailed);
+                return;
+            }
             if (!theme?.layouts.size) {
-                new Notice(uiText.slides.layoutsUnavailable);
+                // Only a theme with no other JSON file has no layouts to fix
+                new Notice(theme && !others.length ? uiText.slides.noLayouts : uiText.slides.layoutsUnavailable);
                 return;
             }
             this.picker = new LayoutPicker(this.app, theme, this.shortcuts, key => {

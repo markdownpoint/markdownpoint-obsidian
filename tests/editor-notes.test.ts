@@ -19,9 +19,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'vitest';
 import { EditorSelection, EditorState, StateEffect } from '@codemirror/state';
-import type { TransactionSpec } from '@codemirror/state';
+import type { SelectionRange, TransactionSpec } from '@codemirror/state';
 import { EditorView } from '@codemirror/view';
-import { codeFolding, foldEffect } from '@codemirror/language';
+import { codeFolding, foldEffect, foldedRanges } from '@codemirror/language';
 import { editorInfoField, editorLivePreviewField } from './support/obsidian.ts';
 import { indexPresentation } from '../src/format/document.ts';
 import { isRecord } from '../src/format/recognition.ts';
@@ -67,13 +67,18 @@ function notesRows(state: EditorState): number {
 
 /** The editor over `source` in Live Preview, reading it as MarkdownPoint does. */
 function presentationState(source: string, notes: NotesUi): EditorState {
+    return presentation(source, notes).state;
+}
+
+/** The editor over `source` in Live Preview, whose body starts at `bodyStart`, below its properties, and the draft's owner. */
+function presentation(source: string, notes: NotesUi, bodyStart = 0): { state: EditorState; owner: PresentationEditor } {
     const reader = {
         snapshot(_file: unknown, markdown: string) {
-            const document = indexPresentation(markdown, 0);
+            const document = indexPresentation(markdown, bodyStart);
             return (
                 document && {
                     id: 'presentation',
-                    bodyStart: 0,
+                    bodyStart,
                     document,
                     images: new Map(),
                     placeholders: new Map(),
@@ -84,7 +89,36 @@ function presentationState(source: string, notes: NotesUi): EditorState {
         matchesIdentity: () => true
     } as unknown as PresentationReader;
     const owner = new PresentationEditor(reader, notes, () => undefined);
-    return EditorState.create({ doc: source, extensions: [editorInfoField, editorLivePreviewField, owner.extension] });
+    const extensions = [editorInfoField, editorLivePreviewField, owner.extension, EditorState.allowMultipleSelections.of(true)];
+    return { state: EditorState.create({ doc: source, extensions }), owner };
+}
+
+/** A caret's step by one position the way it goes, over the ranges the editor holds atomic, as the editor's own step goes. */
+function charStep(state: EditorState): (range: SelectionRange, forward: boolean) => SelectionRange {
+    const atomic = state.facet(EditorView.atomicRanges).map(ranges => ranges({ state } as unknown as EditorView));
+    return (range, forward) => {
+        let at = Math.max(0, Math.min(state.doc.length, range.head + (forward ? 1 : -1)));
+        for (const set of atomic)
+            set.between(at, at, (from, to) => {
+                if (from < at && at < to) at = forward ? to : from;
+            });
+        return EditorSelection.cursor(at);
+    };
+}
+
+/** Where Left or Right leaves the carets at `heads`, a selection's anchor and head as a pair, in `state`. */
+function press(state: EditorState, owner: PresentationEditor, forward: boolean, ...heads: (number | [number, number])[]): EditorState {
+    const ranges = heads.map(head => (typeof head === 'number' ? EditorSelection.cursor(head) : EditorSelection.range(...head)));
+    const start = state.update({ selection: EditorSelection.create(ranges) }).state;
+    const step = charStep(start);
+    const selection =
+        owner.passHiddenLines(start, forward, step) ??
+        EditorSelection.create(
+            start.selection.ranges.map(range =>
+                range.empty ? step(range, forward) : EditorSelection.cursor(forward ? range.to : range.from)
+            )
+        );
+    return start.update({ selection, userEvent: 'select' }).state;
 }
 
 const closedNotesUi = () => new NotesUi({ loadLocalStorage: () => null, saveLocalStorage: () => undefined });
@@ -155,4 +189,120 @@ test("the author's keys and pointer stop on the last line shown, not at the file
     state = state.update({ effects: StateEffect.appendConfig.of(codeFolding()) }).state;
     state = state.update({ effects: foldEffect.of({ from: heading, to: folded.length }) }).state;
     assert.equal(at({ selection: { anchor: folded.length }, userEvent: 'select' }).head, heading);
+});
+
+test('Left and Right pass every line the draft hides in one press, so the caret stands only where it shows', () => {
+    const source =
+        '<!-- section: one -->\n# One\n\n<!-- slide: first -->\n<!-- text: title -->\nIdea.\n\n<!-- text: body -->\nWords.\n\n' +
+        '<!-- notes -->\nPause here.\n\n<!-- slide: blank -->\n\n<!-- section: two -->\n# Two\n\n' +
+        '<!-- slide: second -->\n<!-- text: title -->\nMore.\n\n<!-- notes -->\nLast.\n';
+    const end = (words: string) => source.indexOf(words) + words.length;
+    const opening = end('<!-- slide: blank -->\n');
+    const notes = closedNotesUi();
+    const { state, owner } = presentation(source, notes);
+    const head = (forward: boolean, ...heads: (number | [number, number])[]) => press(state, owner, forward, ...heads).selection.main.head;
+    // Right, then Left, over: a field's folded blank line and the next field's header; a field's blank line, closed
+    // notes and the marker of a slide with no blocks, to its opening line, where words are written; the marker of a
+    // section, to its heading's line, as in Obsidian; from the blank line under the heading, which shows, a slide's
+    // marker and a field's header
+    for (const [from, to] of [
+        [end('Idea.'), source.indexOf('Words.')],
+        [end('Words.'), opening],
+        [opening, source.indexOf('# Two')],
+        [end('# Two\n'), source.indexOf('More.')]
+    ] as const) {
+        assert.equal(head(true, from), to, `Right from ${from}`);
+        assert.equal(head(false, to), from, `Left from ${to}`);
+    }
+    // Where the editor's own step shows, it takes the key
+    assert.equal(
+        owner.passHiddenLines(state.update({ selection: { anchor: source.indexOf('# Two') + 2 } }).state, false, charStep(state)),
+        null
+    );
+    // A selection that ends on a hidden line collapses to it and goes on; each caret goes the key's way
+    assert.equal(head(false, [source.indexOf('# Two'), source.indexOf('<!-- section: two -->')]), opening);
+    assert.deepEqual(
+        press(state, owner, true, end('Idea.'), source.indexOf('More.')).selection.ranges.map(range => range.head),
+        [source.indexOf('Words.'), source.indexOf('More.') + 1]
+    );
+    // Open notes show their words: Right from the body reaches them, Left goes back. A landing belongs to the line it
+    // reached, where the caret draws, not to the hidden block it passed
+    notes.setOpen('presentation', 'first', true);
+    const open = presentation(source, notes);
+    const into = press(open.state, open.owner, true, end('Words.')).selection.main;
+    const back = press(open.state, open.owner, false, source.indexOf('Pause here.')).selection.main;
+    assert.deepEqual([into.head, into.assoc, back.head], [source.indexOf('Pause here.'), 1, end('Words.')]);
+    assert.equal(press(state, owner, true, opening).selection.main.assoc, 1);
+    // A note that is no presentation keeps the editor's own keys
+    const note = presentation('# Heading\n\nOne.\n', closedNotesUi());
+    assert.equal(note.owner.passHiddenLines(note.state.update({ selection: { anchor: 9 } }).state, true, charStep(note.state)), null);
+});
+
+test('a fold among the hidden lines stays folded, and a compact field takes the caret from a caret alone', () => {
+    // A heading's fold that runs to the next heading ends on the body's hidden header, which takes no words: Left from
+    // the body passes it to the folded heading's end, and the fold stays
+    const source =
+        '<!-- slide: first -->\n<!-- text: title -->\n## A\nOne.\n\n<!-- text: body -->\n## B\nTwo.\n\n<!-- slide: last -->\n<!-- text: title -->\nEnd.\n';
+    const headingA = source.indexOf('## A') + '## A'.length;
+    const headingB = source.indexOf('## B');
+    let { state, owner } = presentation(source, closedNotesUi());
+    state = state.update({ effects: StateEffect.appendConfig.of(codeFolding()) }).state;
+    state = state.update({ effects: foldEffect.of({ from: headingA, to: headingB - 1 }) }).state;
+    const left = press(state, owner, false, headingB);
+    assert.equal(left.selection.main.head, headingA);
+    assert.equal(foldedRanges(left).size, 1);
+    // One that ends inside closed notes is passed to its edge, where it stays folded, from the next slide
+    const notes =
+        '<!-- slide: first -->\n<!-- text: title -->\n## A\nOne.\n\n<!-- notes -->\nPause.\nMore.\n\n<!-- slide: last -->\n<!-- text: title -->\nEnd.\n';
+    const heading = notes.indexOf('## A') + '## A'.length;
+    ({ state, owner } = presentation(notes, closedNotesUi()));
+    state = state.update({ effects: StateEffect.appendConfig.of(codeFolding()) }).state;
+    state = state.update({ effects: foldEffect.of({ from: heading, to: notes.indexOf('Pause.') + 'Pause.'.length }) }).state;
+    assert.equal(press(state, owner, false, notes.indexOf('End.')).selection.main.head, heading);
+    // Right from a title's words reaches the compact field below and gives it its line; beside another caret it passes
+    // over it, and the end of the file inside closed notes stops after the title's words
+    const title = '<!-- slide: first -->\n<!-- text: title -->\nIdea.\n\n<!-- slide: last -->\n<!-- text: title -->\nLast words.\n\n';
+    const compact = `${title}<!-- text: body -->\n<!-- notes -->\nPause.\n`;
+    ({ state, owner } = presentation(compact, closedNotesUi()));
+    const entered = press(state, owner, true, title.length - '\n\n'.length);
+    assert.equal(entered.doc.toString(), compact.replace('-->\n<!-- notes', '-->\n\n<!-- notes'));
+    const both = press(state, owner, true, compact.indexOf('Idea.'), title.length - '\n\n'.length);
+    assert.equal(both.doc.toString(), compact);
+    assert.deepEqual(
+        both.selection.ranges.map(range => range.head),
+        [compact.indexOf('Idea.') + 1, title.length - '\n\n'.length]
+    );
+});
+
+test('where no line shows the way a key goes, the caret stays, as at the end of a document', () => {
+    // Through right-to-left words in closed notes that end the file, the editor's own step goes back and forth between
+    // the notes' row and the end of the file
+    const source =
+        '<!-- slide: first -->\n<!-- text: title -->\nIdea.\n\n<!-- slide: last -->\n<!-- text: body -->\nLast words.\n\n<!-- notes -->\nשלום';
+    const words = source.indexOf('Last words.') + 'Last words.'.length;
+    let { state, owner } = presentation(source, closedNotesUi());
+    const row = source.indexOf('<!-- notes -->');
+    let start = state.update({ selection: { anchor: words } }).state;
+    const back = (range: SelectionRange) => EditorSelection.cursor(range.head === row ? source.length : row);
+    assert.equal(owner.passHiddenLines(start, true, back)?.main.head, words);
+    // A heading that ends the last field, above a line of spaces and no last line break: Right stays after the heading,
+    // where typing goes on with it
+    const heading = '<!-- slide: first -->\n<!-- text: title -->\nIdea.\n\n<!-- slide: last -->\n<!-- text: body -->\n## Steps\n    ';
+    ({ state, owner } = presentation(heading, closedNotesUi()));
+    start = state.update({ selection: { anchor: heading.indexOf('## Steps') + '## Steps'.length } }).state;
+    assert.equal(owner.passHiddenLines(start, true, charStep(start))?.main.head, heading.indexOf('## Steps') + '## Steps'.length);
+    // A selection through closed notes that end the file, with no last line break, collapses on the last words shown
+    const tail = source.replace('שלום', 'Pause.');
+    ({ state, owner } = presentation(tail, closedNotesUi()));
+    start = state.update({ selection: { anchor: tail.indexOf('Last words.'), head: tail.length } }).state;
+    const collapsed = owner.passHiddenLines(start, true, charStep(start))?.main;
+    assert.deepEqual([collapsed?.empty, collapsed?.head], [true, words]);
+    // Left from the first field of a body that starts right below its properties stays there: Obsidian keeps the caret
+    // out of the properties, and would put it back on the hidden slide marker
+    const properties = '---\nmarkdownpoint: "1.0"\n---\n<!-- slide: first -->\n<!-- text: title -->\nIdea.\n';
+    ({ state, owner } = presentation(properties, closedNotesUi(), properties.indexOf('<!-- slide')));
+    start = state.update({ selection: { anchor: properties.indexOf('Idea.') } }).state;
+    assert.equal(owner.passHiddenLines(start, false, charStep(start))?.main.head, properties.indexOf('Idea.'));
+    // Properties shown as source take it: Left reaches the end of their last line
+    assert.equal(owner.passHiddenLines(start, false, charStep(start), 0)?.main.head, properties.indexOf('<!-- slide') - 1);
 });

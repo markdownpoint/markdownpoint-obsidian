@@ -20,7 +20,7 @@ import { Component, Modal, Notice, TFile, TFolder, getFrontMatterInfo } from 'ob
 import type { App } from 'obsidian';
 import { mintId } from '../format/id-allocation.ts';
 import { firstSlideLayout, prepareNewPresentation, presentationFolderName } from '../format/new-presentation.ts';
-import { slideStructure } from '../format/structure.ts';
+import { placeRecord, slideStructure } from '../format/structure.ts';
 import { indexPresentation } from '../format/document.ts';
 import { basicThemeFiles } from '../themes/basic.ts';
 import { renderThumbnail } from '../outline/thumbnail.ts';
@@ -177,7 +177,8 @@ class CreationModal extends Modal {
             });
             button.tabIndex = choice === selected ? 0 : -1;
             const preview = button.createSpan({ cls: 'markdownpoint-creation-preview markdownpoint-thumbnail' });
-            const schematic = () => renderThumbnail(preview, slideStructure({ layout: firstSlideLayout(choice.theme) }, choice.theme));
+            const schematic = () =>
+                renderThumbnail(preview, slideStructure(placeRecord({ layout: firstSlideLayout(choice.theme) }, choice.theme)));
             if (choice.preview) {
                 const image = preview.createEl('img', { attr: { src: choice.preview, alt: '', loading: 'lazy', draggable: 'false' } });
                 image.addEventListener(

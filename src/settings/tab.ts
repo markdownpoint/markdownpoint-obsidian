@@ -72,7 +72,6 @@ export class MarkdownPointSettingTab extends PluginSettingTab {
                 items: [
                     {
                         name: uiText.whatsNew.setting({ version: this.version }),
-                        desc: uiText.whatsNew.settingDescription,
                         render: setting => {
                             setting.addButton(button => button.setButtonText(uiText.whatsNew.view).onClick(() => this.showWhatsNew()));
                         }

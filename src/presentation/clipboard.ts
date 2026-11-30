@@ -29,7 +29,7 @@ import type { SlideData } from './slide-data.ts';
 import { SlideCopy } from './copy.ts';
 import type { SlideCopyResult } from './copy.ts';
 import type { PresentationReader } from './reader.ts';
-import { readEmbeddedTheme } from './theme-reader.ts';
+import { readEmbeddedTheme, readEmbeddedThemeOrChange } from './theme-reader.ts';
 import { ThemeArtworkMismatch, transferSlideFiles } from './transfer-files.ts';
 import type { TransferredSlides } from './transfer-files.ts';
 
@@ -69,7 +69,7 @@ export class PresentationClipboard extends Component {
                     ? { path: context.path, id: snapshot.id, markdown, companion, index: snapshot.document }
                     : null;
             },
-            theme: (source, metadata, layouts) => readEmbeddedTheme(app.vault, source.path, metadata, layouts),
+            theme: (source, metadata, layouts) => readEmbeddedThemeOrChange(app.vault, source.path, metadata, layouts),
             vaultId: () => clipboardVaultId(app),
             write: async (context, encoded) => {
                 const window = context.window.document.defaultView!;

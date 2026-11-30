@@ -19,8 +19,9 @@
 import type { SlideStructure } from '../format/structure.ts';
 import type { PresentationDocument } from '../format/document.ts';
 import type { ListSelection } from '../selection/list-selection.ts';
-import { textBindingName } from '../format/text-binding.ts';
-import { sectionName, slideName } from '../readers/markdownpoint-readers.js';
+import { isRecord } from '../format/recognition.ts';
+import { sectionName, slideFields } from '../readers/markdownpoint-readers.js';
+import type { PlacedSlide } from '../readers/markdownpoint-readers.js';
 
 export interface OutlineSlide {
     readonly id: string;
@@ -50,25 +51,52 @@ export interface OutlineState {
     readonly selection: ListSelection<string>;
 }
 
-/** Prefer authored Title text, then the first other text; notes never supply labels. */
-export function outlineSlides(
-    markdown: string,
+/**
+ * Each slide's name, by its id, as MarkdownPoint's slide list names it, from the slide as placed and the fields it shows,
+ * such as its number and its section's name: empty where it shows no words or MarkdownPoint refuses it. `frontmatter` is
+ * the file's text up to its body, whose footer the fields read.
+ */
+export function slideNames(
+    frontmatter: string,
     document: PresentationDocument,
+    sections: readonly OutlineSection[],
+    presentation: unknown,
+    skipped: ReadonlySet<string>,
+    placed: (slideId: string) => PlacedSlide | null
+): ReadonlyMap<string, string> {
+    // Each slide stands in the last section whose marker comes before it
+    let passed = 0;
+    const slides = document.slides.map(slide => {
+        while (passed < document.sections.length && document.sections[passed]!.from < slide.from) passed++;
+        const section = document.sections[passed - 1]?.id;
+        return { id: slide.id, skipped: skipped.has(slide.id), ...(section === undefined ? {} : { section }) };
+    });
+    const record = isRecord(presentation) ? presentation : {};
+    // Read back from their own text, with only the date and locale the fields read of the presentation: a placement kept
+    // across edits keeps the fields its name was last read with, which would otherwise keep that edit's whole file alive.
+    const read = {
+        slides,
+        sections: sections.map(({ id, title }) => ({ id, name: title })),
+        presentation: { date: record.date, locale: record.locale },
+        markdown: frontmatter
+    };
+    const fields = slideFields(JSON.parse(JSON.stringify(read)) as typeof read);
+    return new Map(document.slides.map(slide => [slide.id, placed(slide.id)?.name(fields.get(slide.id)!) ?? '']));
+}
+
+/** Each slide's row, named by `names`, else `emptyTitle`. */
+export function outlineSlides(
+    document: PresentationDocument,
+    names: ReadonlyMap<string, string>,
     emptyTitle: string,
     skipped: ReadonlySet<string>
 ): OutlineSlide[] {
-    return document.slides.map(slide => {
-        let title = '';
-        const text = slide.blocks.filter(block => block.kind === 'text');
-        const titles = new Set(text.filter(block => block.id && textBindingName(block.id).name === 'title'));
-        const blocks = [...titles, ...text.filter(block => !titles.has(block))];
-        for (const block of blocks) {
-            // As MarkdownPoint's slide list names a slide: the first line its words show.
-            title = slideName(markdown.slice(block.contentFrom, block.to));
-            if (title) break;
-        }
-        return { id: slide.id, title: title || emptyTitle, line: slide.line, skipped: skipped.has(slide.id) };
-    });
+    return document.slides.map(slide => ({
+        id: slide.id,
+        title: names.get(slide.id) || emptyTitle,
+        line: slide.line,
+        skipped: skipped.has(slide.id)
+    }));
 }
 
 /** Editable headings may be temporarily empty; that does not change slide structure. */

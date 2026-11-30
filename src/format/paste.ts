@@ -21,7 +21,7 @@ import type { SlideClipboard, ClipboardOrigin } from './clipboard.ts';
 import { CompanionDocument } from './companion.ts';
 import { prepareSlideCopies } from './copy.ts';
 import type { PresentationDocument } from './document.ts';
-import type { EmbeddedTheme } from './embedded-theme.ts';
+import type { ThemeDocuments } from './embedded-theme.ts';
 import { readJsonObject } from './json.ts';
 import { presentationCompanionPath } from './recognition.ts';
 
@@ -33,7 +33,7 @@ export function sameClipboardPresentation(packet: SlideClipboard, origin: Clipbo
     );
 }
 
-export function sameClipboardTheme(packet: SlideClipboard, theme: EmbeddedTheme): boolean {
+export function sameClipboardTheme(packet: SlideClipboard, theme: ThemeDocuments): boolean {
     return (
         packet.theme.id === theme.id &&
         packet.theme.master.source === theme.master.source &&

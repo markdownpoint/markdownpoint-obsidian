@@ -150,16 +150,21 @@ interface Found extends WordSpan {
     readonly marks: SpanMark[];
 }
 
-/** What a field's words hold: its spans, and the links in their words or whose words hold one. */
+/**
+ * What a field's words hold: its spans, the links in their words or whose words hold one, and the backslash of each line
+ * break written `\` at a line's end.
+ */
 interface Reading {
     readonly field: Field;
     readonly spans: Found[];
     readonly links: Found[];
+    readonly breaks: number[];
 }
 
 /**
  * Reads words whose tokens start at `start` in the words `place` places: their spans and links, inside one another too,
- * and the marks of each one's own words, in `owner`'s while they stand in no span or link of their own.
+ * the marks of each one's own words, in `owner`'s while they stand in no span or link of their own, and their line
+ * breaks.
  */
 function readWords(reading: Reading, tokens: readonly MarkdownToken[], start: number, place: Place, spell: Spell, owner?: Found): void {
     let at = start;
@@ -199,7 +204,7 @@ function readWords(reading: Reading, tokens: readonly MarkdownToken[], start: nu
             if (owner && style)
                 owner.marks.push({ from, to, wordsFrom: place(begin + inner), wordsTo: place(begin + inner + text.length), style });
             readWords(reading, token.tokens ?? [], begin + inner, place, spell, owner);
-        }
+        } else if (token.type === 'br' && token.raw.startsWith('\\')) reading.breaks.push(from);
     }
 }
 
@@ -254,23 +259,34 @@ function readBlocks(reading: Reading, tokens: readonly MarkdownToken[], line: nu
     }
 }
 
+/** A field's spans, and the backslash of each of its line breaks written `\` at a line's end, at offsets into it. */
+export interface FieldMarks {
+    readonly spans: readonly WordSpan[];
+    readonly breaks: readonly number[];
+}
+
+/** Whether Markdown holds a span or a line break written with a backslash. */
+export const holdsMarks = (source: string): boolean => source.includes(']{') || source.includes('\\\n');
+
 /**
- * The spans in one field's Markdown, at offsets into it, as the MarkdownPoint app reads them: never in code, HTML, a
- * reference definition or a link's destination, and inside another span or a link's words too, with the links in a
- * span's words and those whose words hold a span. A block that holds a code block anywhere keeps all of its source in
- * view.
+ * What one field's Markdown holds that the MarkdownPoint app draws otherwise than Obsidian, at offsets into it. Its spans,
+ * never in code, HTML, a reference definition or a link's destination, and inside another span or a link's words too,
+ * with the links in a span's words and those whose words hold a span. And the backslash of each line break written `\`
+ * at a line's end, where the app draws the break alone: never in code or HTML, nor at a heading's or a paragraph's last
+ * line, where it reads as a backslash. A block that holds a code block anywhere keeps all of its source in view.
  */
-export function fieldSpans(source: string): WordSpan[] {
-    if (!source.includes(']{')) return [];
+export function fieldMarks(source: string): FieldMarks {
+    const none: FieldMarks = { spans: [], breaks: [] };
+    if (!holdsMarks(source)) return none;
     const tokens = markdownTokens(source);
-    if (tokens.map(token => token.raw).join('') !== source) return [];
+    if (tokens.map(token => token.raw).join('') !== source) return none;
     const lines = source.split('\n');
     const starts: number[] = [];
     for (let at = 0, index = 0; index < lines.length; at += lines[index++]!.length + 1) starts.push(at);
-    const reading: Reading = { field: { text: source, lines, starts }, spans: [], links: [] };
+    const reading: Reading = { field: { text: source, lines, starts }, spans: [], links: [], breaks: [] };
     let line = 0;
     for (const token of tokens) {
-        if (token.raw.includes(']{') && !keepsSource(token)) readBlocks(reading, [token], line);
+        if (holdsMarks(token.raw) && !keepsSource(token)) readBlocks(reading, [token], line);
         line += linesIn(token.raw);
     }
     const within = (inner: WordSpan, outer: WordSpan): boolean => outer.wordsFrom <= inner.from && inner.to <= outer.wordsTo;
@@ -278,5 +294,8 @@ export function fieldSpans(source: string): WordSpan[] {
         ...reading.spans,
         ...reading.links.filter(link => reading.spans.some(span => within(link, span) || within(span, link)))
     ];
-    return spans.map(({ marks, ...span }) => (marks?.length ? { ...span, marks } : span)).sort((a, b) => a.from - b.from);
+    return {
+        spans: spans.map(({ marks, ...span }) => (marks?.length ? { ...span, marks } : span)).sort((a, b) => a.from - b.from),
+        breaks: reading.breaks
+    };
 }

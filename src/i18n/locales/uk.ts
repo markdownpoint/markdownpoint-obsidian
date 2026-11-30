@@ -71,7 +71,7 @@ export const uk: Translations = {
         failed: 'Не вдалося створити презентацію. Спробуйте ще раз.',
         openFailed: 'MarkdownPoint створив презентацію, але не зміг її відкрити. Відкрийте slides.md у її теці.',
         openChanged: 'Презентація змінилася, перш ніж MarkdownPoint встиг її відкрити. Спробуйте ще раз.',
-        handoffFailed: 'Не вдалося зберегти й відкрити презентацію.',
+        handoffFailed: 'Не вдалося зберегти презентацію й відкрити її в MarkdownPoint. Спробуйте ще раз.',
         themeChanged: 'Не вдалося створити презентацію на основі вибраної теми. Відкрийте це вікно знову й виберіть тему ще раз.',
         newerFormat: ({ version }: { version: string }) =>
             `Ця презентація використовує новіший формат MarkdownPoint версії ${version}. Оновіть додаток MarkdownPoint, щоб відкрити її як презентацію.`,
@@ -87,7 +87,9 @@ export const uk: Translations = {
         shortcutHint: 'Натисніть клавішу макета, щоб вибрати його. Клацніть макет правою кнопкою, щоб призначити клавішу.',
         shortcutFailed: 'Не вдалося зберегти клавішу.',
         layoutShortcutLabel: ({ name, digit }: { name: string; digit: string | null }) => (digit ? `${name}, клавіша ${digit}` : name),
-        layoutsUnavailable: 'У цій презентації немає доступних макетів.',
+        layoutsUnavailable:
+            'MarkdownPoint не зміг прочитати макети цієї презентації. Відкрийте її в застосунку MarkdownPoint, щоб побачити, що виправити.',
+        noLayouts: 'Тема цієї презентації не має макетів. Додайте макет за допомогою «Edit theme» у застосунку MarkdownPoint.',
         layoutChanged: 'Макет змінився, перш ніж MarkdownPoint встиг додати слайд. Спробуйте ще раз.',
         newFailed: 'Презентація змінилася, перш ніж MarkdownPoint встиг додати слайд. Спробуйте ще раз.',
         actions: 'Дії зі слайдом',
@@ -98,27 +100,29 @@ export const uk: Translations = {
         cutFailed: 'Не вдалося вирізати слайди. Вони є в буфері обміну й залишилися в презентації.',
         paste: 'Вставити слайд',
         pasteEmpty: 'Спершу скопіюйте слайд в Obsidian.',
-        pasteDestination: 'Тема цієї презентації не відповідає цим слайдам. Скопіюйте та вставте їх у застосунку MarkdownPoint.',
+        pasteDestination: 'Ці слайди використовують іншу тему. Скопіюйте та вставте їх у застосунку MarkdownPoint.',
         pasteVault: 'Ці слайди з іншого сховища. Скопіюйте та вставте їх у застосунку MarkdownPoint.',
         pasteArtwork: 'Теми цих двох презентацій мають різну графіку. Скопіюйте та вставте слайди в застосунку MarkdownPoint.',
         pasteChanged: 'Презентація змінилася, перш ніж MarkdownPoint встиг вставити слайди. Спробуйте ще раз.',
         pasteFailed: 'Не вдалося вставити слайди.',
         copyFailed: 'Не вдалося скопіювати слайди.',
-        copyUnavailable: 'Не вдалося прочитати презентацію або файли її теми.',
+        copyUnavailable:
+            'MarkdownPoint не зміг прочитати файли цієї презентації. Відкрийте її в застосунку MarkdownPoint, щоб побачити, що виправити.',
         copyChanged: 'Презентація змінилася, перш ніж MarkdownPoint встиг скопіювати слайди. Спробуйте ще раз.',
         copyNewer:
             'Ця презентація використовує новіший формат MarkdownPoint. Оновіть додаток MarkdownPoint, щоб копіювати або вирізати її слайди.',
         delete: 'Видалити слайд',
         deleteFailed: 'Не вдалося видалити слайди.',
-        recoveryUnavailable: 'Не вдалося прочитати копії для відновлення на цьому пристрої.',
-        saveFailed: 'Не вдалося зберегти дані презентації.',
+        recoveryUnavailable:
+            'MarkdownPoint не може додавати чи видаляти слайди, бо йому не вдалося прочитати копії, які він зберігає на цьому пристрої для скасування дій. Перезапустіть Obsidian і спробуйте ще раз.',
+        saveFailed: 'Не вдалося зберегти презентацію.',
         retry: 'Повторити',
         empty: 'Немає слайдів'
     },
     commands: {
-        newPresentation: 'Нова презентація',
+        newPresentation: 'Нова презентація…',
         openInMarkdownPoint: 'Відкрити в MarkdownPoint',
-        newSlide: 'Додати слайд',
+        newSlide: 'Додати слайд…',
         focusOutline: 'Фокусуватися на вмісті',
         focusEditor: 'Фокусуватися на редакторі',
         moveSlidesUp: 'Перемістити слайд вгору',
@@ -134,7 +138,6 @@ export const uk: Translations = {
         close: 'Закрити',
         section: 'Примітки до випуску',
         setting: ({ version }: { version: string }) => `Що нового в MarkdownPoint ${version}`,
-        settingDescription: 'Що змінилося в останніх випусках.',
         view: 'Переглянути примітки до випуску',
         showOnUpdate: 'Показувати примітки до випуску після оновлення'
     }

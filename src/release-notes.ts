@@ -46,61 +46,16 @@ export interface ReleaseNote {
 /** Newest first. A new release goes at the top. */
 const RELEASE_NOTES: ReleaseNote[] = [
     {
-        version: '1.0.4',
-        date: '2026-11-27',
+        version: '1.0.5',
+        date: '2026-12-01',
         changed: [
-            'The outline now stays empty while you edit a presentation that the MarkdownPoint app can’t read, such as one with a slide before its first section.',
-            'The plugin now reads your files only through Obsidian’s vault and makes no network calls, local or remote.'
-        ],
-        fixed: ['The cursor no longer disappears below the last slide’s closed presenter notes. Typing into closed notes now opens them.']
-    },
-    {
-        version: '1.0.3',
-        date: '2026-11-26',
-        changed: [
-            'Skipped slides are numbered in the outline and on their dividers. Their numbers are in parentheses.',
-            'The outline names slides and sections as the MarkdownPoint app does.'
-        ],
-        fixed: [
-            'Outline labels such as `**Big *news*!** today` no longer show their asterisks. In Live Preview, bold and italic around a span match the MarkdownPoint app.',
-            'A section name with a superscript or a subscript, such as `E = mc<sup>2</sup>`, appears in the outline.',
-            'A line break ends a slide’s label in the outline.',
-            'Live Preview hides every bold, italic, highlight, and strikethrough mark in a span such as `[**Mark *it*!**]{color=accent}`.',
-            'When you paste slides that link to one another, links in a table of more than 25,000 cells point to the pasted slides.'
+            'In slide thumbnails, text in 3D now appears where the slide’s camera sees it.',
+            'Objects set to 0% opacity no longer appear in slide thumbnails.',
+            'In the outline, a slide without a title is now named after its layout’s text areas first, then after text areas you added.',
+            'In the outline, a section slide is now named after its section.',
+            'Fields such as `{{slide-number}}` now show their values in the outline.',
+            'A slide that the MarkdownPoint app can’t read is now named “Untitled slide” in the outline.'
         ]
-    },
-    {
-        version: '1.0.2',
-        date: '2026-11-24',
-        fixed: [
-            'Themes whose text styles MarkdownPoint sets in italic or aligns now open in the plugin.',
-            'Presentations with animation effects saved by MarkdownPoint 0.9.1 now open in the plugin.'
-        ]
-    },
-    {
-        version: '1.0.1',
-        date: '2026-11-24',
-        improved: [
-            'Click a slide’s divider to start writing on that slide.',
-            'Words you type on a slide with no text yet go into its first text area. When the layout has no text areas, they go into the slide’s presenter notes.',
-            'In Live Preview, a link whose words contain a span opens with a click. A span looks like `[words]{color=accent}`.',
-            'In Live Preview, bold, italic, and inline code appear formatted inside a span or a link’s words.'
-        ],
-        changed: [
-            'MarkdownPoint’s file format changed before the app’s release. Presentations made with plugin 1.0.0 no longer open as presentations. Create them again with **New presentation**.',
-            'The plugin can’t create or open a presentation inside another presentation’s folder.'
-        ],
-        fixed: [
-            'Rotated objects in slide thumbnails turn about the same point as in the MarkdownPoint app. The images under a thumbnail show the background the slide has in the app.',
-            'Numbers pasted into a chart’s table are written in the file’s number format.',
-            'A saved version in a presentation’s `versions` folder no longer opens as a separate presentation.',
-            'A code block with no closing fence keeps its blank lines.'
-        ]
-    },
-    {
-        version: '1.0.0',
-        date: '2026-10-25',
-        new: ['First release 🎉']
     }
 ];
 

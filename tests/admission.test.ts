@@ -26,6 +26,7 @@ import type { MarkdownView } from './support/obsidian.ts';
 import { PresentationReader, readsAsPresentation } from '../src/presentation/reader.ts';
 import { SlideData } from '../src/presentation/slide-data.ts';
 import { SlideCreation } from '../src/presentation/new-slide.ts';
+import { openPresentationInDesktop } from '../src/presentation/handoff.ts';
 import type { SharedSettings } from '../src/settings/shared.ts';
 import type { PresentationEditor } from '../src/editor/presentation-editor.ts';
 import { getTranslations } from '../src/i18n/index.ts';
@@ -293,6 +294,34 @@ test("a companion broken from outside is refused, though the plugin's own save o
     assert.equal(opens(reader, view), false);
 });
 
+test('Open in MarkdownPoint saves what a failed save left before the app opens it, and says it opened nothing while it still fails', async () => {
+    const { app, data, state, records } = vault({ [path]: markdown(['a', 'b']), [companionPath]: companion(['a', 'b']) });
+    const view = app.open(path);
+    await settle();
+    assert.ok(await data.remember(path, id, companion(['a', 'b']), ['b']));
+    state.failing = true;
+    app.type(view, markdown(['a']));
+    app.save(view);
+    await settle();
+    const opened: unknown[] = [];
+    const leaf = {
+        openFile: (file: unknown) => {
+            opened.push(file);
+            return Promise.resolve();
+        }
+    };
+    const desktop = { ...app, workspace: { ...app.workspace, getMostRecentLeaf: () => leaf } } as unknown as App;
+    const open = () =>
+        openPresentationInDesktop(desktop, { file: view.file as never, presentationId: id, view: null, current: () => true }, data);
+    await open();
+    assert.deepEqual(opened, []);
+    assert.deepEqual(notices, [words.handoffFailed]);
+    state.failing = false;
+    await open();
+    assert.deepEqual(records(), ['a']);
+    assert.deepEqual(opened, [app.vault.getFileByPath(companionPath)]);
+});
+
 test('a reading view whose read of the files failed reads them again, not the failure', async () => {
     const { app } = vault({ [path]: markdown(['a']), [companionPath]: companion(['a']) });
     const readBinary = app.vault.readBinary;
@@ -486,7 +515,7 @@ test('a presentation turned back to keeps its slides as its theme made them whil
     assert.deepEqual(structured(view), [true, true]);
 });
 
-test('New slide in a presentation whose every layout MarkdownPoint refuses says none is available, and opens no picker', async () => {
+test('New slide in a presentation whose every layout MarkdownPoint refuses, or whose theme has none, says so, and opens no picker', async () => {
     const { app, reader } = vault(themed(true, true));
     const view = app.open(path);
     await settle();
@@ -499,12 +528,17 @@ test('New slide in a presentation whose every layout MarkdownPoint refuses says 
         () => undefined
     );
     creation.load();
-    await creation.choose(
-        { file: view.file as never, view: view as never, canApply: () => true, editingView: () => Promise.resolve(view as never) },
-        null
-    );
+    const choose = () =>
+        creation.choose(
+            { file: view.file as never, view: view as never, canApply: () => true, editingView: () => Promise.resolve(view as never) },
+            null
+        );
+    await choose();
+    for (const layout of ['title', 'content']) app.vault.remove(`Talk/themes/basic/${layout}.json`);
+    await settle();
+    await choose();
     assert.deepEqual(modals, []);
-    assert.deepEqual(notices, [getTranslations('en').slides.layoutsUnavailable]);
+    assert.deepEqual(notices, [getTranslations('en').slides.layoutsUnavailable, getTranslations('en').slides.noLayouts]);
 });
 
 test("a closed presentation's files changed keep no reading of them, though the write kept their time and size", async () => {

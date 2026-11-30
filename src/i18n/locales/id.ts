@@ -71,7 +71,7 @@ export const id: Translations = {
         failed: 'Tidak dapat membuat presentasi. Coba lagi.',
         openFailed: 'MarkdownPoint telah membuat presentasi, tetapi tidak dapat membukanya. Buka slides.md di foldernya.',
         openChanged: 'Presentasi berubah sebelum MarkdownPoint dapat membukanya. Coba lagi.',
-        handoffFailed: 'Tidak dapat menyimpan dan membuka presentasi.',
+        handoffFailed: 'Tidak dapat menyimpan presentasi dan membukanya di MarkdownPoint. Coba lagi.',
         themeChanged: 'Tidak dapat membuat presentasi dari tema yang dipilih. Buka kembali dialog ini dan pilih temanya lagi.',
         newerFormat: ({ version }: { version: string }) =>
             `Presentasi ini menggunakan format MarkdownPoint yang lebih baru, versi ${version}. Perbarui plugin MarkdownPoint untuk membukanya sebagai presentasi.`,
@@ -87,7 +87,9 @@ export const id: Translations = {
         shortcutHint: 'Tekan pintasan tata letak untuk memilihnya. Klik kanan tata letak untuk menetapkan pintasan.',
         shortcutFailed: 'Tidak dapat menyimpan pintasan.',
         layoutShortcutLabel: ({ name, digit }: { name: string; digit: string | null }) => (digit ? `${name}, pintasan ${digit}` : name),
-        layoutsUnavailable: 'Tidak ada tata letak yang tersedia di presentasi ini.',
+        layoutsUnavailable:
+            'MarkdownPoint tidak dapat membaca tata letak presentasi ini. Buka presentasinya di aplikasi MarkdownPoint untuk melihat apa yang perlu diperbaiki.',
+        noLayouts: 'Tema presentasi ini tidak memiliki tata letak. Tambahkan tata letak dengan “Edit theme” di aplikasi MarkdownPoint.',
         layoutChanged: 'Tata letak berubah sebelum MarkdownPoint dapat menambahkan slide. Coba lagi.',
         newFailed: 'Presentasi berubah sebelum MarkdownPoint dapat menambahkan slide. Coba lagi.',
         actions: 'Tindakan slide',
@@ -97,27 +99,29 @@ export const id: Translations = {
         cutFailed: 'Tidak dapat memotong slide. Slide ada di papan klip dan masih ada di presentasi.',
         paste: 'Tempel slide',
         pasteEmpty: 'Salin slide di Obsidian terlebih dahulu.',
-        pasteDestination: 'Tema presentasi ini tidak cocok dengan slide tersebut. Salin dan tempel slide di aplikasi MarkdownPoint.',
+        pasteDestination: 'Slide ini menggunakan tema lain. Salin dan tempel slide di aplikasi MarkdownPoint.',
         pasteVault: 'Slide ini berasal dari vault lain. Salin dan tempel slide di aplikasi MarkdownPoint.',
         pasteArtwork: 'Tema kedua presentasi ini memiliki grafis yang berbeda. Salin dan tempel slide di aplikasi MarkdownPoint.',
         pasteChanged: 'Presentasi berubah sebelum MarkdownPoint dapat menempelkan slide. Coba lagi.',
         pasteFailed: 'Tidak dapat menempelkan slide.',
         copyFailed: 'Tidak dapat menyalin slide.',
-        copyUnavailable: 'Tidak dapat membaca presentasi atau berkas temanya.',
+        copyUnavailable:
+            'MarkdownPoint tidak dapat membaca file presentasi ini. Buka presentasinya di aplikasi MarkdownPoint untuk melihat apa yang perlu diperbaiki.',
         copyChanged: 'Presentasi berubah sebelum MarkdownPoint dapat menyalin slide. Coba lagi.',
         copyNewer:
             'Presentasi ini menggunakan format MarkdownPoint yang lebih baru. Perbarui plugin MarkdownPoint untuk menyalin atau memotong slide di dalamnya.',
         delete: 'Hapus slide',
         deleteFailed: 'Tidak dapat menghapus slide.',
-        recoveryUnavailable: 'Tidak dapat membaca salinan pemulihan di perangkat ini.',
-        saveFailed: 'Tidak dapat menyimpan data presentasi.',
+        recoveryUnavailable:
+            'MarkdownPoint tidak dapat menambahkan atau menghapus slide karena gagal membaca salinan yang disimpannya di perangkat ini untuk mengurungkan perubahan. Mulai ulang Obsidian, lalu coba lagi.',
+        saveFailed: 'Tidak dapat menyimpan presentasi.',
         retry: 'Coba lagi',
         empty: 'Tidak ada slide'
     },
     commands: {
-        newPresentation: 'Presentasi baru',
+        newPresentation: 'Presentasi baru…',
         openInMarkdownPoint: 'Buka di MarkdownPoint',
-        newSlide: 'Tambahkan slide',
+        newSlide: 'Tambahkan slide…',
         focusOutline: 'Fokus ke kerangka',
         focusEditor: 'Fokus ke pengubah',
         moveSlidesUp: 'Pindahkan slide ke atas',
@@ -133,7 +137,6 @@ export const id: Translations = {
         close: 'Tutup',
         section: 'Catatan rilis',
         setting: ({ version }: { version: string }) => `Yang baru di MarkdownPoint ${version}`,
-        settingDescription: 'Lihat apa yang berubah pada rilis terbaru.',
         view: 'Lihat catatan rilis',
         showOnUpdate: 'Tampilkan catatan rilis setelah pembaruan'
     }

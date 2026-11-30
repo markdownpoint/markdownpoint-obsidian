@@ -71,7 +71,7 @@ export const ptBR: Translations = {
         failed: 'Não foi possível criar a apresentação. Tente novamente.',
         openFailed: 'O MarkdownPoint criou a apresentação, mas não conseguiu abri-la. Abra o slides.md na pasta dela.',
         openChanged: 'A apresentação mudou antes que o MarkdownPoint pudesse abri-la. Tente novamente.',
-        handoffFailed: 'Não foi possível salvar e abrir a apresentação.',
+        handoffFailed: 'Não foi possível salvar a apresentação e abri-la no MarkdownPoint. Tente novamente.',
         themeChanged: 'Não foi possível criar uma apresentação com o tema escolhido. Reabra esta janela e escolha o tema novamente.',
         newerFormat: ({ version }: { version: string }) =>
             `Esta apresentação usa um formato mais novo do MarkdownPoint, a versão ${version}. Atualize o plugin MarkdownPoint para abri-la como apresentação.`,
@@ -87,7 +87,9 @@ export const ptBR: Translations = {
         shortcutHint: 'Pressione o atalho de um layout para escolhê-lo. Clique com o botão direito em um layout para atribuir um atalho.',
         shortcutFailed: 'Não foi possível salvar o atalho.',
         layoutShortcutLabel: ({ name, digit }: { name: string; digit: string | null }) => (digit ? `${name}, atalho ${digit}` : name),
-        layoutsUnavailable: 'Não há layouts disponíveis nesta apresentação.',
+        layoutsUnavailable:
+            'O MarkdownPoint não conseguiu ler os layouts desta apresentação. Abra-a no app MarkdownPoint para ver o que corrigir.',
+        noLayouts: 'O tema desta apresentação não tem layouts. Escolha “Editar tema” no app MarkdownPoint para adicionar um.',
         layoutChanged: 'O layout mudou antes que o MarkdownPoint pudesse adicionar o slide. Tente novamente.',
         newFailed: 'A apresentação mudou antes que o MarkdownPoint pudesse adicionar o slide. Tente novamente.',
         actions: 'Ações do slide',
@@ -98,27 +100,29 @@ export const ptBR: Translations = {
         cutFailed: 'Não foi possível cortar os slides. Eles estão na área de transferência e continuam na apresentação.',
         paste: 'Colar slide',
         pasteEmpty: 'Copie um slide no Obsidian primeiro.',
-        pasteDestination: 'O tema desta apresentação não corresponde a estes slides. Copie-os e cole-os no app MarkdownPoint.',
+        pasteDestination: 'Estes slides usam outro tema. Copie-os e cole-os no app MarkdownPoint.',
         pasteVault: 'Estes slides são de outro cofre. Copie-os e cole-os no app MarkdownPoint.',
         pasteArtwork: 'Os temas das duas apresentações têm artes diferentes. Copie e cole os slides no app MarkdownPoint.',
         pasteChanged: 'A apresentação mudou antes que o MarkdownPoint pudesse colar os slides. Tente novamente.',
         pasteFailed: 'Não foi possível colar os slides.',
         copyFailed: 'Não foi possível copiar os slides.',
-        copyUnavailable: 'Não foi possível ler a apresentação ou os arquivos do tema dela.',
+        copyUnavailable:
+            'O MarkdownPoint não conseguiu ler os arquivos desta apresentação. Abra-a no app MarkdownPoint para ver o que corrigir.',
         copyChanged: 'A apresentação mudou antes que o MarkdownPoint pudesse copiar os slides. Tente novamente.',
         copyNewer:
             'Esta apresentação usa um formato mais novo do MarkdownPoint. Atualize o plugin MarkdownPoint para copiar ou cortar os slides dela.',
         delete: 'Excluir slide',
         deleteFailed: 'Não foi possível excluir os slides.',
-        recoveryUnavailable: 'Não foi possível ler as cópias de recuperação neste dispositivo.',
-        saveFailed: 'Não foi possível salvar os dados da apresentação.',
+        recoveryUnavailable:
+            'O MarkdownPoint não consegue adicionar nem remover slides porque não conseguiu ler as cópias que salva neste dispositivo para desfazer. Reinicie o Obsidian para tentar novamente.',
+        saveFailed: 'Não foi possível salvar a apresentação.',
         retry: 'Tentar novamente',
         empty: 'Nenhum slide'
     },
     commands: {
-        newPresentation: 'Nova apresentação',
+        newPresentation: 'Nova apresentação…',
         openInMarkdownPoint: 'Abrir no MarkdownPoint',
-        newSlide: 'Adicionar slide',
+        newSlide: 'Adicionar slide…',
         focusOutline: 'Focar no sumário',
         focusEditor: 'Focar no editor',
         moveSlidesUp: 'Mover slide para cima',
@@ -134,7 +138,6 @@ export const ptBR: Translations = {
         close: 'Fechar',
         section: 'Notas de lançamento',
         setting: ({ version }: { version: string }) => `Novidades do MarkdownPoint ${version}`,
-        settingDescription: 'Veja o que mudou nas versões recentes.',
         view: 'Ver notas de lançamento',
         showOnUpdate: 'Mostrar notas de lançamento após atualizar'
     }

@@ -207,7 +207,7 @@ test('Live Preview writes the block as the author types; native undo takes it aw
     const at = opening(deck, 'blank');
     let state = editor(deck).update({ selection: { anchor: at } }).state;
     state = type(state, at, '()', 1);
-    const written = deck.replace('<!-- slide: blank -->\n\n', '<!-- slide: blank -->\n\n<!-- notes -->\n()\n');
+    const written = deck.replace('<!-- slide: blank -->\n\n', '<!-- slide: blank -->\n\n<!-- notes -->\n()\n\n');
     assert.equal(state.doc.toString(), written);
     assert.equal(state.selection.main.head, written.indexOf('()') + 1);
     state = type(state, state.selection.main.head, 'x');
@@ -260,7 +260,7 @@ test('Live Preview refuses words no block takes and lets every other edit throug
             .state.doc.toString();
     assert.equal(
         typeAt([at, words]),
-        deck.replace('Words.', 'AWords.').replace('<!-- slide: blank -->\n\n', '<!-- slide: blank -->\n\n<!-- notes -->\nA\n')
+        deck.replace('Words.', 'AWords.').replace('<!-- slide: blank -->\n\n', '<!-- slide: blank -->\n\n<!-- notes -->\nA\n\n')
     );
     // Two slides' lines at once: nothing is typed
     assert.equal(typeAt([at, opening(deck, 'empty')]), deck);
@@ -273,7 +273,9 @@ test('Live Preview refuses words no block takes and lets every other edit throug
         selection: EditorSelection.single(at, at + 'Words.'.length),
         userEvent: 'move.drop'
     }).state;
-    const dropped = deck.replace('Words.', '').replace('<!-- slide: blank -->\n\n', '<!-- slide: blank -->\n\n<!-- notes -->\nWords.\n');
+    const dropped = deck
+        .replace('Words.\n', '')
+        .replace('<!-- slide: blank -->\n\n', '<!-- slide: blank -->\n\n<!-- notes -->\nWords.\n\n');
     assert.equal(moved.doc.toString(), dropped);
     assert.deepEqual([moved.selection.main.from, moved.selection.main.to], [dropped.indexOf('Words.'), dropped.indexOf('Words.') + 6]);
     // Source mode stays ordinary Markdown, and so does an edit that is not the author's typing
@@ -359,7 +361,7 @@ test('Live Preview lets a composition into the block its key wrote, and native h
     };
     const ready = editor(deck).update({ selection: { anchor: at } }).state;
     const committed = composing(ready, ['か', 'かん', '漢']);
-    const written = deck.replace('<!-- slide: blank -->\n\n', '<!-- slide: blank -->\n\n<!-- notes -->\n漢\n');
+    const written = deck.replace('<!-- slide: blank -->\n\n', '<!-- slide: blank -->\n\n<!-- notes -->\n漢\n\n');
     assert.equal(committed.doc.toString(), written);
     const undone = run(committed, undo);
     assert.equal(undone.doc.toString(), deck);

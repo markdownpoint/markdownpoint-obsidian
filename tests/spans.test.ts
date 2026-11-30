@@ -21,24 +21,25 @@ import { test, vi } from 'vitest';
 import { EditorSelection, EditorState } from '@codemirror/state';
 import type { DecorationSet } from '@codemirror/view';
 import { indexPresentation } from '../src/format/document.ts';
-import { fieldSpans } from '../src/format/spans.ts';
+import { fieldMarks } from '../src/format/spans.ts';
 import type { SpanStyle } from '../src/format/spans.ts';
-import { SpanIndex, spanDecorations, hideRenderedSpans, pressLinkWords } from '../src/editor/span-marks.ts';
-import { outlineSections, outlineSlides } from '../src/outline/model.ts';
+import { SpanIndex, breakDecorations, spanDecorations, hideRenderedSpans, pressLinkWords } from '../src/editor/span-marks.ts';
+import { outlineSections } from '../src/outline/model.ts';
 import { readsAsPresentation } from '../src/presentation/reader.ts';
 import { TFile, TFolder } from './support/obsidian.ts';
+import { outlineTitles, themeWith } from './support/theme.ts';
 import type { Vault } from 'obsidian';
 
 const word = '[**Mark**]{}[***do***]{}[*wn*]{}';
 
 /** Each span as its source and its words. */
 function read(source: string): [string, string][] {
-    return fieldSpans(source).map(span => [source.slice(span.from, span.to), source.slice(span.wordsFrom, span.wordsTo)]);
+    return fieldMarks(source).spans.map(span => [source.slice(span.from, span.to), source.slice(span.wordsFrom, span.wordsTo)]);
 }
 
 /** Each span's words, and each mark in them as the words it marks and its style. */
 function marks(source: string): [string, [string, SpanStyle][]][] {
-    return fieldSpans(source).map(span => [
+    return fieldMarks(source).spans.map(span => [
         source.slice(span.wordsFrom, span.wordsTo),
         (span.marks ?? []).map(mark => [source.slice(mark.wordsFrom, mark.wordsTo), mark.style])
     ]);
@@ -172,7 +173,11 @@ test('spans stand outside code, HTML and destinations, and inside links and othe
 
 test("a link in a span's words reads as one, with its destination, as no other link or image does", () => {
     const linked = (source: string) =>
-        fieldSpans(source).map(span => [source.slice(span.from, span.to), source.slice(span.wordsFrom, span.wordsTo), span.href ?? null]);
+        fieldMarks(source).spans.map(span => [
+            source.slice(span.from, span.to),
+            source.slice(span.wordsFrom, span.wordsTo),
+            span.href ?? null
+        ]);
     assert.deepEqual(linked('Read the [[launch notes](https://example.com)]{color=accent} first.'), [
         ['[[launch notes](https://example.com)]{color=accent}', '[launch notes](https://example.com)', null],
         ['[launch notes](https://example.com)', 'launch notes', 'https://example.com']
@@ -231,23 +236,23 @@ test("the index finds a presentation's spans in text, notes and section headings
     const document = indexPresentation(deck, 0)!;
     const state = EditorState.create({ doc: deck });
     const index = new SpanIndex();
-    const spans = index.read(state, document);
+    const { spans } = index.read(state, document);
     assert.deepEqual(
         spans.map(span => deck.slice(span.wordsFrom, span.wordsTo)),
         ['**Mark**', '***do***', '*wn*', '*x*', 'here', '**it**', 'now', '*Pa*', '*No*']
     );
-    assert.deepEqual(index.read(state, document), spans);
+    assert.deepEqual(index.read(state, document).spans, spans);
     const linked = deck.replace('[here]{color=accent}', '[see [here](https://example.com)]{color=accent}');
     const link = new SpanIndex()
         .read(EditorState.create({ doc: linked }), indexPresentation(linked, 0)!)
-        .find(span => span.href !== undefined);
+        .spans.find(span => span.href !== undefined);
     assert.deepEqual(link && [linked.slice(link.wordsFrom, link.wordsTo), link.href], ['here', 'https://example.com']);
     // A code span's backticks in a span's words stand where the presentation has them.
     const coded = deck.replace('[here]{color=accent}', '[`he`re]{color=accent}');
     const code = coded.indexOf('`he`');
     const found = new SpanIndex().read(EditorState.create({ doc: coded }), indexPresentation(coded, 0)!);
     assert.deepEqual(
-        found.flatMap(span => span.marks ?? []).filter(mark => mark.style === 'inline-code'),
+        found.spans.flatMap(span => span.marks ?? []).filter(mark => mark.style === 'inline-code'),
         [{ from: code, to: code + 4, wordsFrom: code + 1, wordsTo: code + 3, style: 'inline-code' }]
     );
 });
@@ -257,11 +262,39 @@ test("in a newer minor's file a later minor's block holds no span of the words o
     const later =
         `${front}<!-- section: intro -->\n# [In]{color=accent}tro\n\n<!-- aside -->\n[Kept]{color=accent} as written.\n\n` +
         '<!-- slide: a -->\n<!-- text: title -->\n[He]{color=accent}llo\n\n<!-- sticker: t -->\n[Tilted]{color=accent}\n';
-    const spans = new SpanIndex().read(EditorState.create({ doc: later }), indexPresentation(later, front.length)!);
+    const { spans } = new SpanIndex().read(EditorState.create({ doc: later }), indexPresentation(later, front.length)!);
     assert.deepEqual(
         spans.map(span => later.slice(span.wordsFrom, span.wordsTo)),
         ['In', 'He']
     );
+});
+
+/** Each line break's backslash, as its line up to it. */
+function breaks(source: string): string[] {
+    return fieldMarks(source).breaks.map(at => source.slice(source.lastIndexOf('\n', at - 1) + 1, at + 1));
+}
+
+test('a line break written with a backslash reads where MarkdownPoint draws one: never in code, a heading or a last line', () => {
+    assert.deepEqual(breaks('Not just what it looks like.\\\nDesign is ==how it works.==\n'), ['Not just what it looks like.\\']);
+    assert.deepEqual(breaks('**a\\\nb** and [c\\\nd]{color=accent}'), ['**a\\', 'b** and [c\\']);
+    assert.deepEqual(breaks('> quote\\\n> on\n\n- item\\\n  on <!-- id: one -->'), ['> quote\\', '- item\\']);
+    for (const literal of [
+        'last\\\n',
+        '# heading\\\nwords',
+        'two\\\\\nslashes',
+        '`code\\\nspan`',
+        '```\nfenced\\\ncode\n```',
+        'spaces  \nbreak'
+    ])
+        assert.deepEqual(breaks(literal), [], literal);
+});
+
+test("the index finds the line breaks of a presentation's text and notes that hold no span", () => {
+    const doc =
+        '<!-- slide: works -->\n<!-- text: statement -->\nNot just what it looks like.\\\nDesign is ==how it works.==\n\n' +
+        '<!-- notes -->\nJobs said it\\\nabout the iPod.\n';
+    const read = new SpanIndex().read(EditorState.create({ doc }), indexPresentation(doc, 0)!);
+    assert.deepEqual(read, { spans: [], breaks: [doc.indexOf('\\\nDesign'), doc.indexOf('\\\nabout')] });
 });
 
 function ranges(set: DecorationSet, doc: string): string[] {
@@ -270,9 +303,18 @@ function ranges(set: DecorationSet, doc: string): string[] {
     return found;
 }
 
+test("Live Preview hides a line break's backslash until a selection touches its line", () => {
+    const doc = 'Not just what it looks like.\\\nDesign is how it works.\n\nWind, Sand and Stars';
+    const hidden = (selection: { anchor: number; head?: number }): string[] =>
+        ranges(breakDecorations(EditorState.create({ doc, selection }), fieldMarks(doc).breaks), doc);
+    for (const anchor of [doc.indexOf('Wind'), doc.indexOf('Design')]) assert.deepEqual(hidden({ anchor }), ['\\'], String(anchor));
+    for (const anchor of [0, doc.indexOf('\\'), doc.indexOf('\n')]) assert.deepEqual(hidden({ anchor }), [], String(anchor));
+    assert.deepEqual(hidden({ anchor: doc.indexOf('Wind'), head: doc.indexOf('like') }), []);
+});
+
 test("Live Preview hides a word's group marks until a selection touches any group of that word", () => {
     const doc = `${word} and [*x*]{}y`;
-    const groups = fieldSpans(doc);
+    const groups = fieldMarks(doc).spans;
     const away = spanDecorations(EditorState.create({ doc, selection: { anchor: doc.indexOf(' and') + 2 } }), groups);
     assert.deepEqual(ranges(away.hidden, doc), [
         ...['[', '**', '**', ']{}'],
@@ -300,7 +342,7 @@ test("Live Preview hides a word's group marks until a selection touches any grou
 
 test("Live Preview hides a color or weight span's marks as a group's, until a selection touches that word", () => {
     const doc = 'A [**ink**]{color=accent} and [bold]{font-weight=600}[*er*]{} b';
-    const spans = fieldSpans(doc);
+    const spans = fieldMarks(doc).spans;
     const away = spanDecorations(EditorState.create({ doc, selection: { anchor: 0 } }), spans);
     assert.deepEqual(ranges(away.hidden, doc), [
         ...['[', '**', '**', ']{color=accent}'],
@@ -317,7 +359,7 @@ test("Live Preview hides a color or weight span's marks as a group's, until a se
 
 test("Live Preview hides a link's marks in a span's words with the span's, and only the link's words read as a link", () => {
     const doc = 'See [the [whole plan](https://example.com/plan) in one page]{font-weight=600} today.';
-    const spans = fieldSpans(doc);
+    const spans = fieldMarks(doc).spans;
     const away = spanDecorations(EditorState.create({ doc, selection: { anchor: 0 } }), spans);
     assert.deepEqual(ranges(away.hidden, doc), ['[', '[', '](https://example.com/plan)', ']{font-weight=600}']);
     const classes: [string, string][] = [];
@@ -334,7 +376,7 @@ test("Live Preview hides a link's marks in a span's words with the span's, and o
     // A link without words has none to mark.
     const empty = 'See [the [](https://example.com) plan]{} now';
     assert.deepEqual(
-        ranges(spanDecorations(EditorState.create({ doc: empty, selection: { anchor: 0 } }), fieldSpans(empty)).words, empty),
+        ranges(spanDecorations(EditorState.create({ doc: empty, selection: { anchor: 0 } }), fieldMarks(empty).spans).words, empty),
         ['the [](https://example.com) plan']
     );
 });
@@ -343,7 +385,7 @@ test("Live Preview hides the backticks of code in a span's words, which Obsidian
     // Code outside a span, code in a group, a longer run, code in a color span and in a group inside it, and a backtick
     // no run closes.
     const doc = 'Code [table]{color=accent}, and ` a\\ `[`\\|b`]{} out ``a`b`` [x``c`d``]{} [` x\\ `[`\\|`]{}]{color=accent} [a`b]{}';
-    const spans = fieldSpans(doc);
+    const spans = fieldMarks(doc).spans;
     const away = spanDecorations(EditorState.create({ doc, selection: { anchor: 0 } }), spans);
     // Each run once, with the innermost span that holds it; the padding stays, as Obsidian keeps it outside brackets.
     assert.deepEqual(ranges(away.hidden, doc), [
@@ -362,7 +404,7 @@ test("Live Preview hides the backticks of code in a span's words, which Obsidian
 /** The words Live Preview marks in `doc` with the caret at its start, and each mark's classes. */
 function wordClasses(doc: string): [string, string][] {
     const found: [string, string][] = [];
-    const { words } = spanDecorations(EditorState.create({ doc, selection: { anchor: 0 } }), fieldSpans(doc));
+    const { words } = spanDecorations(EditorState.create({ doc, selection: { anchor: 0 } }), fieldMarks(doc).spans);
     for (const cursor = words.iter(); cursor.value; cursor.next())
         found.push([doc.slice(cursor.from, cursor.to), String((cursor.value.spec as { class?: string }).class)]);
     return found;
@@ -371,7 +413,7 @@ function wordClasses(doc: string): [string, string][] {
 test("Live Preview reads a link whose words hold a span as a link, which Obsidian reads only up to the span's `]`", () => {
     const grouped = 'A [[*a*]{}b](slide:one) c';
     assert.deepEqual(
-        ranges(spanDecorations(EditorState.create({ doc: grouped, selection: { anchor: 0 } }), fieldSpans(grouped)).hidden, grouped),
+        ranges(spanDecorations(EditorState.create({ doc: grouped, selection: { anchor: 0 } }), fieldMarks(grouped).spans).hidden, grouped),
         [...['[', '[', '*', '*', ']{}', '](slide:one)']]
     );
     assert.deepEqual(
@@ -384,11 +426,11 @@ test("Live Preview reads a link whose words hold a span as a link, which Obsidia
     // Code cut into a group in a link, as MarkdownPoint writes a pipe after an odd run of backslashes in a table cell.
     const coded = 'see [` x\\ `[`\\|`]{}](https://example.com) now';
     assert.deepEqual(
-        ranges(spanDecorations(EditorState.create({ doc: coded, selection: { anchor: 0 } }), fieldSpans(coded)).hidden, coded),
+        ranges(spanDecorations(EditorState.create({ doc: coded, selection: { anchor: 0 } }), fieldMarks(coded).spans).hidden, coded),
         [...['[', '`', '`', '[', '`', '`', ']{}', '](https://example.com)']]
     );
     assert.deepEqual(
-        fieldSpans(coded).map(span => span.href ?? null),
+        fieldMarks(coded).spans.map(span => span.href ?? null),
         ['https://example.com', null]
     );
 });
@@ -424,7 +466,7 @@ test('Live Preview draws the styles and code a span inside another span or a lin
         ['!b', 'cm-strong']
     ]);
     const near = '[[*c*]{}d]{color=accent}';
-    assert.deepEqual(spanDecorations(EditorState.create({ doc: near, selection: { anchor: 3 } }), fieldSpans(near)).words.size, 0);
+    assert.deepEqual(spanDecorations(EditorState.create({ doc: near, selection: { anchor: 3 } }), fieldMarks(near).spans).words.size, 0);
 });
 
 test("a press on a link's words in Live Preview keeps the caret off them, so the click opens the link", () => {
@@ -605,7 +647,13 @@ test('outline titles read the words of groups and spans, not their marks', () =>
         word +
         ' and [bold]{font-weight=600} [ink]{color=accent}\n\n<!-- section: part -->\n# [*Pa*]{}rt ==one==\n\n<!-- slide: second -->\n';
     const document = indexPresentation(markdown, 0)!;
-    assert.equal(outlineSlides(markdown, document, 'Title', new Set())[0]!.title, 'Markdown and bold ink');
+    const theme = themeWith({
+        title: [{ id: 'title', type: 'text', placeholder: true, frame: { x: 100, y: 100, width: 800, height: 180 } }]
+    });
+    assert.equal(
+        outlineTitles(markdown, { slides: { first: { layout: 'title' }, second: { layout: 'title' } } }, theme)[0],
+        'Markdown and bold ink'
+    );
     assert.equal(outlineSections(markdown, document)[1]!.title, 'Part one');
     const linked = '<!-- section: intro -->\n# [Introduction](https://example.com) [*Pa*]{}rt\n\n<!-- slide: a -->\n';
     assert.equal(outlineSections(linked, indexPresentation(linked, 0)!)[0]!.title, 'Introduction Part');
@@ -616,18 +664,18 @@ test('outline titles read the words of groups and spans, not their marks', () =>
 
 test('a span inside another hides both, inner marks first where they stand', () => {
     const doc = 'A [*a*[b]{}c*]{} d';
-    const decorations = spanDecorations(EditorState.create({ doc, selection: { anchor: doc.length } }), fieldSpans(doc));
+    const decorations = spanDecorations(EditorState.create({ doc, selection: { anchor: doc.length } }), fieldMarks(doc).spans);
     // The lexer pairs only `*a*`, so the outer group's last star is a character of its words.
     assert.deepEqual(ranges(decorations.hidden, doc), ['[', '*', '*', '[', ']{}', ']{}']);
     assert.deepEqual(ranges(decorations.words, doc), ['*a*[b]{}c*', 'a', 'b']);
     const colored = 'A [[*c*]{}d]{color=accent} e';
-    const away = spanDecorations(EditorState.create({ doc: colored, selection: { anchor: colored.length } }), fieldSpans(colored));
+    const away = spanDecorations(EditorState.create({ doc: colored, selection: { anchor: colored.length } }), fieldMarks(colored).spans);
     assert.deepEqual(ranges(away.hidden, colored), ['[', '[', '*', '*', ']{}', ']{color=accent}']);
     // The inner group's words are marked as a span's, and its `c` with the italic it draws inside another span.
     assert.deepEqual(ranges(away.words, colored), ['[*c*]{}d', '*c*', 'c']);
     // The spans inside a span and those right after it make one word, so the caret on any of them shows all of them.
     const joined = 'A [[b]{font-weight=600}c]{color=accent}[d]{} e';
-    const spans = fieldSpans(joined);
+    const spans = fieldMarks(joined).spans;
     for (const anchor of [joined.indexOf('b'), joined.indexOf('c]'), joined.indexOf('d]')])
         assert.deepEqual(
             ranges(spanDecorations(EditorState.create({ doc: joined, selection: { anchor } }), spans).hidden, joined),

@@ -43,7 +43,7 @@ test('a stored marker that is not a plain version is discarded', () => {
     for (const value of ['1.0.0-beta', 'latest', '', 7, null, undefined]) assert.equal(normalizeVersion(value), '', String(value));
 });
 
-test('releases are listed newest first with dates the dialog can read, and the manifest version has its notes', () => {
+test('releases are listed newest first with dates the dialog can read, the newest at the manifest version or past it', () => {
     const notes = getLatestReleaseNotes(50);
     const versions = notes.map(note => note.version);
     assert.deepEqual(
@@ -52,17 +52,98 @@ test('releases are listed newest first with dates the dialog can read, and the m
     );
     for (const note of notes) assert.match(note.date, /^\d{4}-\d{2}-\d{2}$/, note.version);
     assert.ok(typeof manifest === 'object' && manifest !== null && 'version' in manifest);
-    assert.ok(versions.includes(String(manifest.version)));
+    // Earlier releases' entries may be gone, and the release needs only the entry of the version it releases
+    assert.ok(versions[0] !== undefined && compareVersions(versions[0], String(manifest.version)) >= 0);
+});
+
+// Fixed lists only a fix for an issue reported on markdownpoint.com's feedback board, and the fix ends with a link to
+// each post it answers. The link is written out, since GitHub's release page reads a bare #12 as this repository's issue.
+const POST_LINKS = /(?:\s+\[#(\d+)\]\(https:\/\/markdownpoint\.com\/feedback\/\1\/\))+$/;
+
+// A fix is one sentence of about 20 words. Past one sentence or 25 words, it has grown a second symptom or a sentence that
+// says what happens now. It is read as the dialog shows it, without the links to its posts at its end: a link outside
+// code is its label, and bold and emphasis marks are gone. A stop followed by a space, after any closing quote or
+// bracket, ends a sentence, an abbreviation's too, since a fix spells its words out. A name in curly quotes is one
+// name, whatever stops it holds, and keeps a stop that ends its sentence, as a quoted message's does. A code span is
+// one name with no stop of its own, since its stops are the code's, as in a list's `1.`. A mark with no letter, such
+// as a menu path's "›", is no word.
+const asName = (name: string) => `“N${/[.!?]$/.test(name.slice(0, -1)) ? name.at(-2) : ''}”`;
+const isLongFix = (fix: string) => {
+    const shown = fix
+        .replace(POST_LINKS, '')
+        .trimEnd()
+        .replace(/(`[^`\n]*`)|\[([^\]\n]+)\]\([^\s)]+\)/g, (_, code?: string, label?: string) => code ?? label ?? '')
+        .replace(/\*\*|==/g, '');
+    return (
+        /[.!?][”")]*\s/.test(shown.replace(/`[^`\n]*`/g, 'N').replace(/“[^”\n]*”/g, asName)) ||
+        shown.split(/\s+/).filter(word => /[\p{L}\p{N}]/u.test(word)).length > 25
+    );
+};
+
+test('a fix is long for a stop followed by a space as the dialog shows it, an abbreviation’s included, or past 25 words', () => {
+    const passing = [
+        'Live Preview no longer shows the backslash that makes a line break.',
+        'Live Preview no longer shows the backslash. [#12](https://markdownpoint.com/feedback/12/) [#3](https://markdownpoint.com/feedback/3/)',
+        `${'word '.repeat(21)}“Insert › LaTeX formula…” end.`,
+        'A text area named “Fig. 2” no longer moves.',
+        'Notes open again, as [the issue](https://example.com/2) asked.',
+        `${'word '.repeat(24)}end [→](https://example.com/3).`,
+        'A list that starts at `1.` no longer loses its numbers.'
+    ];
+    const long = [
+        'The curve could jump back. Now it stays.',
+        '**The curve could jump back.** Now it stays.',
+        'The curve could jump back. ==Now it stays.==',
+        'The button said “Saved.” Now it says nothing.',
+        'The curve jumped back. [The issue](https://example.com/1) says more.',
+        'The curve jumped back on a Mac. macOS showed it.',
+        'Keys on a U.S. keyboard type their letters again.',
+        `${'word '.repeat(25)}end.`,
+        `${'word '.repeat(24)}\`[→](#slide-2)\` end.`
+    ];
+    assert.deepEqual([...passing, ...long].filter(isLongFix), long);
+});
+
+test('the newest release says each fix in one sentence of at most 25 words, ending with a link to its feedback board post', () => {
+    // Earlier releases keep the notes they shipped with
+    const [newest] = getLatestReleaseNotes(1);
+    assert.ok(newest);
+    assert.deepEqual((newest.fixed ?? []).filter(isLongFix), [], `Make each fix in ${newest.version} one sentence of about 20 words`);
+    assert.deepEqual(
+        (newest.fixed ?? []).filter(fix => !POST_LINKS.test(fix)),
+        [],
+        `End each fix in ${newest.version} with a link to its feedback board post, such as [#12](https://markdownpoint.com/feedback/12/), or leave it out`
+    );
+});
+
+test('a fix names its posts only by links to the feedback board at its end', () => {
+    const named = [
+        'It works again. [#12](https://markdownpoint.com/feedback/12/)',
+        'It works. [#1](https://markdownpoint.com/feedback/1/) [#2](https://markdownpoint.com/feedback/2/)'
+    ];
+    const unnamed = [
+        'It works again.',
+        'It works again. #12',
+        'It works. [#12](https://markdownpoint.com/feedback/13/)',
+        '[#12](https://markdownpoint.com/feedback/12/) It works.'
+    ];
+    assert.deepEqual(
+        [...named, ...unnamed].filter(fix => POST_LINKS.test(fix)),
+        named
+    );
 });
 
 test('an upgrade shows the releases since the marker and none newer than the running version', () => {
+    // The oldest release listed, since earlier releases' entries may be gone
+    const oldest = getLatestReleaseNotes(50).at(-1);
+    assert.ok(oldest);
     assert.deepEqual(
-        getReleaseNotesForUpdate('0.9.0', '1.0.0').map(note => note.version),
-        ['1.0.0']
+        getReleaseNotesForUpdate('0.9.0', oldest.version).map(note => note.version),
+        [oldest.version]
     );
     assert.deepEqual(getReleaseNotesForUpdate('0.9.0', '0.9.5'), []);
-    assert.equal(shouldAutoDisplayReleaseNotesForUpdate('0.9.0', '1.0.0'), true);
-    assert.equal(shouldAutoDisplayReleaseNotesForUpdate('1.0.0', '1.0.0'), false);
+    assert.equal(shouldAutoDisplayReleaseNotesForUpdate('0.9.0', oldest.version), oldest.showOnUpdate !== false);
+    assert.equal(shouldAutoDisplayReleaseNotesForUpdate(oldest.version, oldest.version), false);
 });
 
 test('recording the shown release never replaces a newer marker that synced in meanwhile', async () => {

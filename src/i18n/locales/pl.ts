@@ -71,7 +71,7 @@ export const pl: Translations = {
         failed: 'Nie udało się stworzyć prezentacji. Spróbuj ponownie.',
         openFailed: 'MarkdownPoint stworzył prezentację, ale nie udało mu się jej otworzyć. Otwórz plik slides.md w jej folderze.',
         openChanged: 'Prezentacja zmieniła się, zanim MarkdownPoint zdążył ją otworzyć. Spróbuj ponownie.',
-        handoffFailed: 'Nie udało się zapisać i otworzyć prezentacji.',
+        handoffFailed: 'Nie udało się zapisać prezentacji i otworzyć jej w MarkdownPoint. Spróbuj ponownie.',
         themeChanged:
             'Nie udało się stworzyć prezentacji na podstawie wybranego motywu. Otwórz ponownie to okno i wybierz motyw jeszcze raz.',
         newerFormat: ({ version }: { version: string }) =>
@@ -88,7 +88,9 @@ export const pl: Translations = {
         shortcutHint: 'Naciśnij skrót układu, aby go wybrać. Kliknij układ prawym przyciskiem, aby przypisać skrót.',
         shortcutFailed: 'Nie udało się zapisać skrótu.',
         layoutShortcutLabel: ({ name, digit }: { name: string; digit: string | null }) => (digit ? `${name}, skrót ${digit}` : name),
-        layoutsUnavailable: 'W tej prezentacji nie ma dostępnych układów.',
+        layoutsUnavailable:
+            'MarkdownPoint nie mógł odczytać układów tej prezentacji. Otwórz ją w aplikacji MarkdownPoint, aby zobaczyć, co trzeba poprawić.',
+        noLayouts: 'Motyw tej prezentacji nie ma żadnych układów. Dodaj układ za pomocą „Edit theme” w aplikacji MarkdownPoint.',
         layoutChanged: 'Układ zmienił się, zanim MarkdownPoint zdążył dodać slajd. Spróbuj ponownie.',
         newFailed: 'Prezentacja zmieniła się, zanim MarkdownPoint zdążył dodać slajd. Spróbuj ponownie.',
         actions: 'Opcje slajdu',
@@ -98,27 +100,29 @@ export const pl: Translations = {
         cutFailed: 'Nie udało się wyciąć slajdów. Są w schowku i nadal znajdują się w prezentacji.',
         paste: 'Wklej slajd',
         pasteEmpty: 'Najpierw skopiuj slajd w Obsidian.',
-        pasteDestination: 'Motyw tej prezentacji nie pasuje do tych slajdów. Skopiuj je i wklej w aplikacji MarkdownPoint.',
+        pasteDestination: 'Te slajdy używają innego motywu. Skopiuj je i wklej w aplikacji MarkdownPoint.',
         pasteVault: 'Te slajdy pochodzą z innego sejfu. Skopiuj je i wklej w aplikacji MarkdownPoint.',
         pasteArtwork: 'Motywy tych dwóch prezentacji mają różne grafiki. Skopiuj i wklej slajdy w aplikacji MarkdownPoint.',
         pasteChanged: 'Prezentacja zmieniła się, zanim MarkdownPoint zdążył wkleić slajdy. Spróbuj ponownie.',
         pasteFailed: 'Nie udało się wkleić slajdów.',
         copyFailed: 'Nie udało się skopiować slajdów.',
-        copyUnavailable: 'Nie udało się odczytać prezentacji ani plików jej motywu.',
+        copyUnavailable:
+            'MarkdownPoint nie mógł odczytać plików tej prezentacji. Otwórz ją w aplikacji MarkdownPoint, aby zobaczyć, co trzeba poprawić.',
         copyChanged: 'Prezentacja zmieniła się, zanim MarkdownPoint zdążył skopiować slajdy. Spróbuj ponownie.',
         copyNewer:
             'Ta prezentacja używa nowszego formatu MarkdownPoint. Zaktualizuj wtyczkę MarkdownPoint, aby kopiować lub wycinać jej slajdy.',
         delete: 'Usuń slajd',
         deleteFailed: 'Nie udało się usunąć slajdów.',
-        recoveryUnavailable: 'Nie udało się odczytać kopii zapasowych na tym urządzeniu.',
-        saveFailed: 'Nie udało się zapisać danych prezentacji.',
+        recoveryUnavailable:
+            'MarkdownPoint nie może dodawać ani usuwać slajdów, ponieważ nie udało mu się odczytać kopii, które zapisuje na tym urządzeniu na potrzeby cofania zmian. Uruchom ponownie Obsidian i spróbuj jeszcze raz.',
+        saveFailed: 'Nie udało się zapisać prezentacji.',
         retry: 'Ponów',
         empty: 'Brak slajdów'
     },
     commands: {
-        newPresentation: 'Nowa prezentacja',
+        newPresentation: 'Nowa prezentacja…',
         openInMarkdownPoint: 'Otwórz w MarkdownPoint',
-        newSlide: 'Dodaj slajd',
+        newSlide: 'Dodaj slajd…',
         focusOutline: 'Aktywuj konspekt',
         focusEditor: 'Aktywuj edytor',
         moveSlidesUp: 'Przesuń slajd w górę',
@@ -134,7 +138,6 @@ export const pl: Translations = {
         close: 'Zamknij',
         section: 'Informacje o wersji',
         setting: ({ version }: { version: string }) => `Co nowego w MarkdownPoint ${version}`,
-        settingDescription: 'Zobacz, co zmieniło się w ostatnich wydaniach.',
         view: 'Zobacz informacje o wersji',
         showOnUpdate: 'Pokazuj informacje o wersji po aktualizacji'
     }

@@ -16,9 +16,9 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { ChangeSet, EditorSelection, StateEffect, StateField, EditorState, Transaction } from '@codemirror/state';
-import type { Extension, TransactionSpec } from '@codemirror/state';
-import { Decoration, EditorView, ViewPlugin, WidgetType } from '@codemirror/view';
+import { ChangeSet, EditorSelection, Prec, StateEffect, StateField, EditorState, Transaction } from '@codemirror/state';
+import type { Extension, SelectionRange, TransactionSpec } from '@codemirror/state';
+import { BlockType, Decoration, Direction, EditorView, ViewPlugin, WidgetType, keymap } from '@codemirror/view';
 import type { DecorationSet, MouseSelectionStyle, ViewUpdate } from '@codemirror/view';
 import { foldedRanges } from '@codemirror/language';
 import { Component, MarkdownView, editorInfoField, editorLivePreviewField } from 'obsidian';
@@ -33,17 +33,18 @@ import type { SlideStructure } from '../format/structure.ts';
 import { outlineSlideNumbers } from '../outline/model.ts';
 import { uiNumber, uiText } from '../ui-text.ts';
 import { boundaryChangesAllowed, slideStructureChange } from './boundary-protection.ts';
-import { compactFieldAt, missingPlaceholders, validatedPlaceholderInsertion, writingFields } from './writing-fields.ts';
-import type { MissingPlaceholder, WritingField } from './writing-fields.ts';
+import { compactFieldAt, missingPlaceholders, separatorChanges, validatedPlaceholderInsertion, writingFields } from './writing-fields.ts';
+import type { MissingPlaceholder, WritingField, WritingStretch } from './writing-fields.ts';
 import {
     blankFold,
     selectionOnBlank,
     fieldDecorations,
+    endLineBreak,
     focusWritingField,
     insertWritingBlock,
     missingFieldDecorations
 } from './field-widgets.ts';
-import { closedNotesEnd, validatedNotesInsertion, slideNotes } from './notes.ts';
+import { closedNotesEnd, hiddenStop, validatedNotesInsertion, slideNotes } from './notes.ts';
 import type { SlideNotes } from './notes.ts';
 import { notesDecorations } from './notes-widgets.ts';
 import type { NotesActions } from './notes-widgets.ts';
@@ -123,6 +124,20 @@ interface OpeningComposition {
     readonly opened: { readonly id: string; readonly slideId: string } | null;
 }
 
+/** The draft's writing fields with every slide's notes, open or closed. */
+function draftFields(draft: DraftState): WritingField[] {
+    return [...draft.fields, ...draft.notes.flatMap(slot => (slot.field ? [slot.field] : []))];
+}
+
+/** Each field's words, notes' included, and the line of each slide with no blocks, on which typed words write its first block. */
+function writingStretches(draft: DraftState): WritingStretch[] {
+    const lines = draft.snapshot?.document.slides.filter(slide => !slide.blocks.length) ?? [];
+    return [
+        ...draftFields(draft).map(field => ({ from: field.contentFrom, to: field.to, field: true })),
+        ...lines.map(slide => ({ from: slide.markerTo, to: slide.to, field: false }))
+    ];
+}
+
 /** Whether a fold of the editor's hides `at`. */
 function insideFold(folds: DecorationSet, at: number): boolean {
     let inside = false;
@@ -131,6 +146,15 @@ function insideFold(folds: DecorationSet, at: number): boolean {
         return inside ? false : undefined;
     });
     return inside;
+}
+
+/**
+ * Where a key enters a compact field, at the ghost line the field shows where no source does, which the field is then
+ * given: for a caret alone, since a caret beside others gets no line, and never in a fold, which hides the ghost.
+ */
+function compactEntries(fields: readonly WritingField[], folds: DecorationSet, carets: number): number[] {
+    if (carets !== 1) return [];
+    return fields.flatMap(field => (field.contentFrom === field.to && !insideFold(folds, field.contentFrom) ? [field.contentFrom] : []));
 }
 
 /** A press with the primary button alone, once, which a slide's boundary takes. */
@@ -233,6 +257,26 @@ export class PresentationEditor extends Component {
         this.extension = [
             imageSpacing,
             field,
+            // After the filters below, so it reads the edit as they leave it, the block an opening's words write included
+            EditorState.transactionFilter.of(transaction => {
+                if (!transaction.docChanged || transaction.annotation(slideStructureChange) === true) return transaction;
+                if (!['input', 'delete', 'move'].some(event => transaction.isUserEvent(event))) return transaction;
+                const start = transaction.startState;
+                const changes = separatorChanges(
+                    start.doc,
+                    transaction.newDoc,
+                    transaction.changes,
+                    writingStretches(start.field(field)),
+                    start.lineBreak
+                );
+                if (!changes.length) return transaction;
+                // An edit whose line break is put straight back, as Delete before the one that ends the file, changes nothing
+                // but where it leaves the caret
+                const kept = ChangeSet.of(changes, transaction.newDoc.length);
+                if (kept.apply(transaction.newDoc).eq(start.doc))
+                    return { selection: transaction.newSelection.map(kept), scrollIntoView: transaction.scrollIntoView };
+                return [transaction, { changes, sequential: true }];
+            }),
             spanMarks(state => state.field(field).snapshot?.document ?? null),
             paragraphIdMarks(state => state.field(field).snapshot?.document ?? null),
             keptParagraphIds(state => state.field(field).snapshot?.document ?? null),
@@ -334,6 +378,13 @@ export class PresentationEditor extends Component {
                     });
                 }
             }),
+            // Before the editor's own Left and Right, which then run wherever no caret would stand on a line the draft hides
+            Prec.high(
+                keymap.of([
+                    { key: 'ArrowLeft', run: view => this.arrow(view, false) },
+                    { key: 'ArrowRight', run: view => this.arrow(view, true) }
+                ])
+            ),
             EditorView.mouseSelectionStyle.of((view, event) => this.boundaryPress(view, event)),
             EditorView.atomicRanges.of(view => view.state.field(field).decorations),
             EditorView.atomicRanges.of(view => view.state.field(field).hidden),
@@ -358,13 +409,8 @@ export class PresentationEditor extends Component {
                 let selection = chosen;
                 if (!transaction.docChanged && transaction.selection && (event === 'select' || event === 'select.pointer')) {
                     const folds = foldedRanges(transaction.startState);
-                    // Only a key gives a compact field its line, and a fold hides the field's ghost
-                    const entries =
-                        event === 'select'
-                            ? fields.flatMap(field =>
-                                  field.contentFrom === field.to && !insideFold(folds, field.contentFrom) ? [field.contentFrom] : []
-                              )
-                            : [];
+                    // Only a key gives a compact field its line
+                    const entries = event === 'select' ? compactEntries(fields, folds, selection.ranges.length) : [];
                     const end = selection.ranges.some(range => range.empty)
                         ? closedNotesEnd(
                               transaction.startState.doc,
@@ -384,24 +430,22 @@ export class PresentationEditor extends Component {
                             selection.mainIndex
                         );
                 }
-                // A key that reaches a compact field gives it its line
+                // A key that reaches a compact field gives it its line, and a key or a press that reaches the empty writing at
+                // the end of the file, a field's or the line of a slide with no blocks, the line break its words end with
                 if (
                     !transaction.docChanged &&
                     transaction.selection &&
-                    event === 'select' &&
+                    (event === 'select' || event === 'select.pointer') &&
                     selection.ranges.length === 1 &&
                     selection.main.empty
                 ) {
-                    const compact = compactFieldAt(fields, selection.main.head, transaction.startState.doc.length);
-                    if (compact)
-                        return [
-                            transaction,
-                            {
-                                changes: { from: compact.contentFrom, insert: '\n' },
-                                selection: { anchor: compact.contentFrom },
-                                sequential: true
-                            }
-                        ];
+                    const head = selection.main.head;
+                    const compact = compactFieldAt(fields, head);
+                    if (head === transaction.startState.doc.length) {
+                        if (compact || draft.snapshot?.document.slides.some(slide => !slide.blocks.length && slide.markerTo === head))
+                            return [transaction, { ...endLineBreak(head), sequential: true }];
+                    } else if (compact && event === 'select')
+                        return [transaction, { changes: { from: head, insert: '\n' }, selection: { anchor: head }, sequential: true }];
                 }
                 // Page Down's own scroll would put the end of the file where its caret was, which stopped above it
                 if (selection !== chosen) return [transaction, { selection, effects: EditorView.scrollIntoView(selection.main.head) }];
@@ -580,17 +624,18 @@ export class PresentationEditor extends Component {
     }
 
     /**
-     * Puts the caret in a slide's first writing, as its ghost does, and in view; an unwritten placeholder is written,
-     * and a compact field given its line, only where `write` allows, the editor otherwise only focused.
+     * Puts the caret in a slide's first writing, as its ghost does, and in view; an unwritten placeholder is written, a
+     * compact field given its line, and the writing at the end of the file the line break its words end with, only
+     * where `write` allows, the editor otherwise only focused.
      */
     private enter(view: EditorView, slide: DocumentSlide, write: boolean): void {
         const draft = view.state.field(this.field);
         const length = view.state.doc.length;
-        const fields = [...draft.fields, ...draft.notes.flatMap(slot => (slot.field ? [slot.field] : []))];
-        const entry = draft.snapshot && openingEntry(draft.snapshot.document, slide, draft.missing, fields, length);
+        const entry = draft.snapshot && openingEntry(draft.snapshot.document, slide, draft.missing, draftFields(draft), length);
         const writes =
             entry?.kind === 'placeholder' ||
-            (entry?.kind === 'field' && compactFieldAt([entry.field], entry.field.contentFrom, length) !== undefined);
+            (entry?.kind === 'field' && compactFieldAt([entry.field], entry.field.contentFrom) !== undefined) ||
+            (entry?.kind === 'line' && entry.at === length);
         if (!entry || (writes && !write)) {
             view.focus();
             return;
@@ -786,6 +831,88 @@ export class PresentationEditor extends Component {
             }
         } else view.focus();
         return true;
+    }
+
+    /** Left and Right pass the lines a presentation's draft hides in one press; elsewhere the editor's own keys run. */
+    private arrow(view: EditorView, right: boolean): boolean {
+        if (view.composing || view.state.field(editorLivePreviewField, false) !== true) return false;
+        const forward = right === (view.textDirectionAt(view.state.selection.main.head) === Direction.LTR);
+        // Obsidian keeps the caret out of the properties it draws as a block at the top, and lets it into those it shows
+        // as source, as a line of text, whether or not the deck can be read
+        const top = view.lineBlockAt(0);
+        const floor = top.type === BlockType.Text ? 0 : Math.min(top.to + 1, view.state.doc.length);
+        const selection = this.passHiddenLines(view.state, forward, (range, toward) => view.moveByChar(range, toward), floor);
+        if (!selection) return false;
+        if (!selection.eq(view.state.selection, true)) view.dispatch({ selection, scrollIntoView: true, userEvent: 'select' });
+        return true;
+    }
+
+    /**
+     * The selection a horizontal key leaves, the way `forward` goes: the editor's own `step`, repeated for each caret
+     * while it stands on a line the draft hides, so it passes them in one press, as Up and Down do. A selection collapses
+     * to its end that way first, as the editor's own key does. Where no line shows that way, as past the last one, it
+     * stands on the last one shown, as at a document's end. Null where every caret's own step stands where it shows, which
+     * the editor's key then takes. Only a caret alone enters a compact field, whose line the filter then gives it. A caret
+     * goes no higher than `floor`: the body's start, below properties the caret stays out of.
+     */
+    passHiddenLines(
+        state: EditorState,
+        forward: boolean,
+        step: (range: SelectionRange, forward: boolean) => SelectionRange,
+        floor = state.field(this.field).snapshot?.bodyStart ?? 0
+    ): EditorSelection | null {
+        const draft = state.field(this.field);
+        const folds = foldedRanges(state);
+        const fields = [
+            ...draft.fields,
+            ...draft.notes.flatMap(slot => (slot.field && draft.openedNotes.has(slot.slideId) ? [slot.field] : []))
+        ];
+        const entries = compactEntries(fields, folds, state.selection.ranges.length);
+        const hidden = (at: number) => hiddenStop(state.doc, [draft.decorations, draft.hidden], entries, at);
+        const foldAround = (at: number): { from: number; to: number } | undefined => {
+            const around: { from: number; to: number }[] = [];
+            folds.between(at, at, (from, to) => {
+                if (from < at && at < to) around.push({ from, to });
+            });
+            return around[0];
+        };
+        // The caret belongs to the line it reached, not to a hidden block that ends or starts there, where it would draw;
+        // elsewhere it keeps the editor's own side, as at a line's visual end
+        const belonging = (at: SelectionRange) => {
+            let before = false;
+            let after = false;
+            for (const set of [draft.decorations, draft.hidden])
+                set.between(at.head, at.head, (from, to) => {
+                    before ||= from < to && to === at.head;
+                    after ||= from < to && from === at.head;
+                });
+            const assoc = before === after ? at.assoc : before ? 1 : -1;
+            return assoc === at.assoc ? at : EditorSelection.cursor(at.head, assoc, at.bidiLevel ?? undefined);
+        };
+        // The first place shown from `from` the way `toward` goes; null at a step that goes nowhere, at the end of the
+        // file, or comes back where an earlier one stood, as through right-to-left words in closed notes there, and above
+        // `floor`, where the body's properties keep the caret out
+        const shown = (from: SelectionRange, toward: boolean) => {
+            const stood = new Set([from.head]);
+            for (let at = from; hidden(at.head);) {
+                at = step(at, toward);
+                // A fold the step went into holds no caret inside, where it would open: its edge that way shows
+                const fold = foldAround(at.head);
+                if (fold) at = EditorSelection.cursor(toward ? fold.to : fold.from, toward ? 1 : -1);
+                if (stood.has(at.head) || at.head < floor) return null;
+                if (!hidden(at.head)) return belonging(at);
+                stood.add(at.head);
+            }
+            return from;
+        };
+        let passed = false;
+        const ranges = state.selection.ranges.map(range => {
+            const next = range.empty ? step(range, forward) : EditorSelection.cursor(forward ? range.to : range.from);
+            if (!hidden(next.head)) return next;
+            passed = true;
+            return shown(next, forward) ?? shown(next, !forward) ?? EditorSelection.cursor(range.head);
+        });
+        return passed ? EditorSelection.create(ranges, state.selection.mainIndex) : null;
     }
 
     private revealSelectedNotes(view: EditorView): void {
@@ -1045,6 +1172,17 @@ export class PresentationEditor extends Component {
         ranges.push(...fieldDecorations(state, fields, previous?.fields ?? [], focused, entryPoints, openBlanks));
         ranges.push(...missingFieldDecorations(state, missing, this.writePlaceholder));
         ranges.push(...notesDecorations(state, notes, openedNotes, focused, entryPoints, this.notesActions, openBlanks));
+        // The line break that words on the line of a slide with no blocks end with at the end of the file shows no line of
+        // its own below the caret's while no selection reaches it, as a field's last line break shows none
+        const last = snapshot?.document.slides.at(-1);
+        const end = state.doc.lineAt(state.doc.length);
+        if (
+            last &&
+            !last.blocks.length &&
+            /^[ \t]*\n$/.test(state.doc.sliceString(last.markerTo)) &&
+            !(focused && state.selection.ranges.some(range => range.to >= end.from))
+        )
+            ranges.push(Decoration.line({ class: 'markdownpoint-terminal-line' }).range(end.from));
         if (showImages)
             for (const marker of markers) {
                 if (!marker.slideId || marker.slideTo === undefined || !marker.images?.length) continue;

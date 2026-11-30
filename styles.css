@@ -153,7 +153,7 @@
     display: none;
 }
 
-/* A span's marks, out of sight until a selection touches its word */
+/* A span's marks, out of sight until a selection touches its word, and a line break's backslash, until one touches its line */
 .markdownpoint-presentation .markdownpoint-hidden-mark {
     display: none;
 }

@@ -17,7 +17,7 @@
  */
 
 import type { EmbeddedTheme } from '../format/embedded-theme.ts';
-import { themeDocument } from '../format/embedded-theme.ts';
+import { embeddedThemePaths, readThemeFiles } from '../format/embedded-theme.ts';
 import blank from './basic/blank.json?raw';
 import contentWithHeader from './basic/content-with-header.json?raw';
 import content from './basic/content.json?raw';
@@ -65,16 +65,9 @@ export const basicThemeFiles: ReadonlyMap<string, string | Uint8Array> = new Map
     ['media/layout-preview.jpg', layoutPreview]
 ]);
 
-const root = 'themes/basic';
-const embeddedDocument = (key: string, type: 'master' | 'layout') => {
-    const source = documents.get(`${key}.json`)!;
-    return { path: `${root}/${key}.json`, source, value: themeDocument(source, type)! };
-};
-const masterDocument = embeddedDocument('master', 'master');
-export const basicTheme: EmbeddedTheme = {
-    key: 'basic',
-    id: masterDocument.value.id as string,
-    root,
-    master: masterDocument,
-    layouts: new Map(Object.keys(layouts).map(key => [key, embeddedDocument(key, 'layout')]))
-};
+const encoder = new TextEncoder();
+/** MarkdownPoint's Basic theme as a new presentation holds it, read as MarkdownPoint reads its folder. */
+export const basicTheme: EmbeddedTheme = readThemeFiles(
+    embeddedThemePaths('slides.md', { theme: 'basic' }, Object.keys(layouts))!,
+    [...documents].map(([name, source]) => ({ name, bytes: encoder.encode(source) }))
+)!;

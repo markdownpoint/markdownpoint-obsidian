@@ -18,86 +18,89 @@
 
 import { TFile } from 'obsidian';
 import type { Vault } from 'obsidian';
-import { isUuid } from '../format/recognition.ts';
-import { embeddedThemePaths, themeDocument } from '../format/embedded-theme.ts';
+import { embeddedThemePaths, readThemeFiles } from '../format/embedded-theme.ts';
 import type { EmbeddedTheme } from '../format/embedded-theme.ts';
-import { readPresentationTheme } from '../readers/markdownpoint-readers.js';
 
 /** Whether two reads, of one file or of two, gave the same bytes. */
-export function sameBytes(first: ArrayBuffer, second: ArrayBuffer): boolean {
+export function sameBytes(first: ArrayBuffer | Uint8Array, second: ArrayBuffer | Uint8Array): boolean {
     if (first.byteLength !== second.byteLength) return false;
-    const [left, right] = [new Uint8Array(first), new Uint8Array(second)];
+    const view = (bytes: ArrayBuffer | Uint8Array) => (bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes));
+    const [left, right] = [view(first), view(second)];
     // A loop, since a callback per byte takes seconds over a video's bytes.
     for (let at = 0; at < left.length; at++) if (left[at] !== right[at]) return false;
     return true;
 }
 
-/** A theme file's text as Obsidian reads it, a byte order mark kept. */
-const themeText = (bytes: ArrayBuffer) => new TextDecoder('utf-8', { ignoreBOM: true }).decode(bytes);
+/** Whether two reads of a theme read the same files, on which MarkdownPoint then places every slide alike. */
+export function readsAlike(first: EmbeddedTheme, second: EmbeddedTheme): boolean {
+    const files = new Map(second.files.map(file => [file.name, file.bytes]));
+    return (
+        first === second ||
+        (first.key === second.key &&
+            first.files.length === files.size &&
+            first.files.every(file => {
+                const bytes = files.get(file.name);
+                return bytes !== undefined && sameBytes(file.bytes, bytes);
+            }))
+    );
+}
 
 /**
  * A presentation's theme as MarkdownPoint reads it, from every JSON file of its folder, with each of `layoutKeys` the theme
  * has and MarkdownPoint reads: none when MarkdownPoint reads no master there, as it then refuses every slide. Every file
- * of the folder decides that, so a folder whose files changed while they were read gives none, and no poll or retry.
+ * of the folder decides that, so a folder whose files changed while they were read gives `changed`, with no poll or retry,
+ * and a read started again can give the theme.
  */
+export async function readEmbeddedThemeOrChange(
+    vault: Vault,
+    markdownPath: string,
+    companion: unknown,
+    layoutKeys: Iterable<string>
+): Promise<EmbeddedTheme | 'changed' | null> {
+    const paths = embeddedThemePaths(markdownPath, companion, layoutKeys);
+    if (!paths) return null;
+    const listed = () =>
+        (vault.getFolderByPath(paths.root)?.children ?? []).filter(
+            (file): file is TFile => file instanceof TFile && file.name.toLowerCase().endsWith('.json')
+        );
+    const files = listed();
+    // Before the read, since a rename changes a file's path in place
+    const named = files.map(file => file.path);
+    /** Whether a JSON file was added to the folder, removed or renamed since it was listed; a renamed file keeps its object. */
+    const moved = () => {
+        const now = listed();
+        return now.length !== files.length || files.some((file, at) => file.path !== named[at] || !now.includes(file));
+    };
+    const read = () => Promise.all(files.map(file => vault.readBinary(file)));
+    let first: ArrayBuffer[];
+    let theme: EmbeddedTheme | null;
+    try {
+        first = await read();
+        theme = readThemeFiles(
+            paths,
+            files.map((file, at) => ({ name: file.name, bytes: new Uint8Array(first[at]!) }))
+        );
+    } catch {
+        return moved() ? 'changed' : null;
+    }
+    // Read again whether or not the theme read, since a file caught while a sync writes it can be what refused it
+    try {
+        const again = await read();
+        return moved() || again.some((bytes, at) => !sameBytes(bytes, first[at]!)) ? 'changed' : theme;
+    } catch {
+        // Each file read once already, so one that no longer reads was removed or replaced since, though the folder may
+        // not list it so yet
+        return 'changed';
+    }
+}
+
+/** The theme `readEmbeddedThemeOrChange` reads, or none, whether it can't be read or changed while it was read. */
 export async function readEmbeddedTheme(
     vault: Vault,
     markdownPath: string,
     companion: unknown,
     layoutKeys: Iterable<string>
 ): Promise<EmbeddedTheme | null> {
-    const paths = embeddedThemePaths(markdownPath, companion, layoutKeys);
-    if (!paths) return null;
-    try {
-        const listed = () =>
-            (vault.getFolderByPath(paths.root)?.children ?? []).filter(
-                (file): file is TFile => file instanceof TFile && file.name.toLowerCase().endsWith('.json')
-            );
-        const files = listed();
-        const named = files.map(file => file.path);
-        const bytes = await Promise.all(files.map(file => vault.readBinary(file)));
-        const reading = readPresentationTheme(
-            paths.key,
-            files.map((file, at) => ({ name: file.name, bytes: new Uint8Array(bytes[at]!) }))
-        );
-        if (!reading.reads) return null;
-        const reads = new Set(reading.theme.layouts.flatMap(layout => (layout.reads ? [layout.key] : [])));
-        const targets = [
-            { key: null, path: paths.master, type: 'master' as const },
-            ...[...paths.layouts].flatMap(([key, path]) => (reads.has(key) ? [{ key, path, type: 'layout' as const }] : []))
-        ];
-        const documents = [];
-        for (const target of targets) {
-            const at = files.findIndex(file => `${paths.root}/${file.name}` === target.path);
-            const file = files[at];
-            const source = file && themeText(bytes[at]!);
-            const value = source !== undefined && themeDocument(source, target.type);
-            // The master is the theme's; a layout MarkdownPoint reads that the plugin doesn't is left out, as one it doesn't read
-            if (!file || !value) {
-                if (target.key === null) return null;
-                continue;
-            }
-            documents.push({ ...target, file, document: { path: target.path, source, value } });
-        }
-        const again = await Promise.all(files.map(file => vault.readBinary(file)));
-        const now = listed();
-        if (
-            now.length !== files.length ||
-            // A file renamed keeps its object
-            files.some((file, at) => file.path !== named[at] || !now.includes(file)) ||
-            again.some((read, at) => !sameBytes(read, bytes[at]!))
-        )
-            return null;
-        const id = documents[0]!.document.value.id;
-        if (!isUuid(id)) return null;
-        return {
-            key: paths.key,
-            id,
-            root: paths.root,
-            master: documents[0]!.document,
-            layouts: new Map(documents.slice(1).map(read => [read.key!, read.document]))
-        };
-    } catch {
-        return null;
-    }
+    const theme = await readEmbeddedThemeOrChange(vault, markdownPath, companion, layoutKeys);
+    return theme === 'changed' ? null : theme;
 }

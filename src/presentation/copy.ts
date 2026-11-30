@@ -19,7 +19,7 @@
 import { captureSlides } from '../format/capture.ts';
 import { encodeSlideClipboard } from '../format/clipboard.ts';
 import type { PresentationDocument } from '../format/document.ts';
-import type { EmbeddedTheme } from '../format/embedded-theme.ts';
+import type { ThemeDocuments } from '../format/embedded-theme.ts';
 import { readJsonObject } from '../format/json.ts';
 import { formatStanding, readsFormatFully } from '../format/format-version.ts';
 import { statedMarkdownVersion } from '../readers/markdownpoint-readers.js';
@@ -35,7 +35,12 @@ export interface CopySource {
 export interface SlideCopyHost<Context> {
     current(context: Context): boolean;
     read(context: Context): Promise<CopySource | null>;
-    theme(source: CopySource, metadata: Readonly<Record<string, unknown>>, layouts: readonly string[]): Promise<EmbeddedTheme | null>;
+    /** `changed` when its files changed while they were read. */
+    theme(
+        source: CopySource,
+        metadata: Readonly<Record<string, unknown>>,
+        layouts: readonly string[]
+    ): Promise<ThemeDocuments | 'changed' | null>;
     vaultId(): string;
     write(context: Context, encoded: string): Promise<void>;
 }
@@ -84,6 +89,7 @@ export class SlideCopy<Context> {
             }
             const theme = await this.host.theme(source, metadata, [...layouts]);
             if (!current()) return { kind: 'canceled' };
+            if (theme === 'changed') return { kind: 'changed' };
             if (!theme) return { kind: 'unavailable' };
             const token = crypto.randomUUID();
             const encoded = encodeSlideClipboard(

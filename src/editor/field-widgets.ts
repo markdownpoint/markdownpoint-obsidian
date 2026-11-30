@@ -16,26 +16,46 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type { EditorState, Range } from '@codemirror/state';
+import { Transaction } from '@codemirror/state';
+import type { EditorState, Range, TransactionSpec } from '@codemirror/state';
 import { Decoration, WidgetType } from '@codemirror/view';
 import type { EditorView } from '@codemirror/view';
 import type { MissingPlaceholder, WritingField } from './writing-fields.ts';
 
 export function focusWritingField(view: EditorView, field: WritingField): void {
     const position = field.contentFrom;
-    const compact = position === field.to && field.to < view.state.doc.length;
-    if (compact) insertWritingBlock(view, { from: position - 1, insert: '\n', cursor: position });
+    if (position === field.to && position === view.state.doc.length) {
+        view.dispatch(endLineBreak(position));
+        view.focus();
+    } else if (position === field.to) insertWritingBlock(view, { from: position - 1, insert: '\n', cursor: position });
     else {
         view.dispatch({ selection: { anchor: position } });
         view.focus();
     }
 }
 
-export function insertWritingBlock(view: EditorView, insertion: { from: number; insert: string; cursor: number }): void {
+/**
+ * The line break that words written at the end of the file end with, put after the caret at `position` when the caret
+ * enters that empty writing, a field's or the line of a slide with no blocks. Words then never stand at the end of the
+ * file, where native redo would put the caret past a line break written after them. The line break is no edit of the
+ * author's: undo leaves it, as erasing the words does, and the redo history stays as it was.
+ */
+export function endLineBreak(position: number): TransactionSpec {
+    return {
+        changes: { from: position, insert: '\n' },
+        selection: { anchor: position },
+        annotations: Transaction.addToHistory.of(false)
+    };
+}
+
+export function insertWritingBlock(view: EditorView, insertion: { from: number; insert: string; cursor: number; endLine?: string }): void {
+    if (insertion.endLine) view.dispatch(endLineBreak(view.state.doc.length));
     // Native history maps this insertion caret on redo. The previous caret may
     // belong to another field or hidden presentation metadata.
     view.dispatch({ selection: { anchor: insertion.from } });
     view.dispatch({ changes: { from: insertion.from, insert: insertion.insert }, selection: { anchor: insertion.cursor } });
+    // A block written at the end of the file gets the line break its words end with, as entering it would
+    if (insertion.cursor === view.state.doc.length) view.dispatch(endLineBreak(insertion.cursor));
     view.focus();
 }
 
@@ -77,6 +97,8 @@ class FieldGhost extends WidgetType {
         return (
             this.field.label === other.field.label &&
             this.field.contentFrom === other.field.contentFrom &&
+            // A press reads the field this ghost was made for: one that gained a line, as the end of the file's does, is another
+            this.field.to === other.field.to &&
             this.compact === other.compact &&
             this.extraClass === other.extraClass
         );
@@ -95,8 +117,8 @@ class FieldGhost extends WidgetType {
         element.addEventListener('mousedown', event => {
             if (event.button !== 0) return;
             event.preventDefault();
-            // A compact empty block needs one native blank line for its caret. No
-            // placeholder words are inserted, and the edit uses normal history.
+            // A compact empty block needs one native blank line for its caret, and an empty one at the end of the file a
+            // line break after it. No placeholder words are inserted.
             focusWritingField(view, this.field);
         });
         return element;

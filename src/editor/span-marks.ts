@@ -16,6 +16,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+import { RangeSet } from '@codemirror/state';
 import type { EditorState, Extension, Range } from '@codemirror/state';
 import { Decoration, EditorView, ViewPlugin } from '@codemirror/view';
 import type { DecorationSet, ViewUpdate } from '@codemirror/view';
@@ -23,8 +24,8 @@ import type { MarkdownPostProcessorContext, Vault } from 'obsidian';
 import type { PresentationDocument } from '../format/document.ts';
 import { readsAsPresentation } from '../presentation/reader.ts';
 import { decodeCharacterReferences, markdownTokens, markdownWords } from '../readers/markdownpoint-readers.js';
-import { fieldSpans } from '../format/spans.ts';
-import type { SpanStyle, WordSpan } from '../format/spans.ts';
+import { fieldMarks, holdsMarks } from '../format/spans.ts';
+import type { FieldMarks, SpanStyle, WordSpan } from '../format/spans.ts';
 
 // Hidden by a class rather than replaced: the buffers CodeMirror sets beside a replaced range let a line wrap inside a word.
 const hiddenMark = Decoration.mark({ class: 'markdownpoint-hidden-mark' });
@@ -47,17 +48,18 @@ export function blockFields(document: PresentationDocument): { from: number; to:
     return document.slides.flatMap(slide => slide.blocks.map(block => ({ from: block.contentFrom, to: block.to })));
 }
 
-/** The spans of a presentation's source, read again only for fields whose words changed. */
+/** The spans and line breaks of a presentation's source, read again only for fields whose words changed. */
 export class SpanIndex {
-    private known = new Map<string, readonly WordSpan[]>();
+    private known = new Map<string, FieldMarks>();
 
-    read(state: EditorState, document: PresentationDocument): WordSpan[] {
-        const next = new Map<string, readonly WordSpan[]>();
+    read(state: EditorState, document: PresentationDocument): { spans: WordSpan[]; breaks: number[] } {
+        const next = new Map<string, FieldMarks>();
         const spans: WordSpan[] = [];
+        const breaks: number[] = [];
         for (const field of wordFields(document)) {
             const source = state.doc.sliceString(field.from, field.to);
-            if (!source.includes(']{')) continue;
-            const found = next.get(source) ?? this.known.get(source) ?? fieldSpans(source);
+            if (!holdsMarks(source)) continue;
+            const found = next.get(source) ?? this.known.get(source) ?? fieldMarks(source);
             next.set(source, found);
             const shift = <T extends { from: number; to: number; wordsFrom: number; wordsTo: number }>(at: T): T => ({
                 ...at,
@@ -66,11 +68,28 @@ export class SpanIndex {
                 wordsFrom: field.from + at.wordsFrom,
                 wordsTo: field.from + at.wordsTo
             });
-            for (const span of found) spans.push({ ...shift(span), ...(span.marks ? { marks: span.marks.map(shift) } : {}) });
+            for (const span of found.spans) spans.push({ ...shift(span), ...(span.marks ? { marks: span.marks.map(shift) } : {}) });
+            for (const at of found.breaks) breaks.push(field.from + at);
         }
         this.known = next;
-        return spans.sort((a, b) => a.from - b.from);
+        return { spans: spans.sort((a, b) => a.from - b.from), breaks };
     }
+}
+
+/**
+ * Hide the backslash of each line break written `\` at a line's end, which MarkdownPoint draws as the break alone, as Live
+ * Preview hides a line's marks: a line that holds the caret or a selection shows it.
+ */
+export function breakDecorations(state: EditorState, breaks: readonly number[]): DecorationSet {
+    return Decoration.set(
+        breaks.flatMap(at => {
+            const line = state.doc.lineAt(at);
+            return state.selection.ranges.some(range => range.from <= line.to && range.to >= line.from)
+                ? []
+                : [hiddenMark.range(at, at + 1)];
+        }),
+        true
+    );
 }
 
 /**
@@ -133,7 +152,7 @@ export function pressLinkWords(event: MouseEvent): boolean {
     return true;
 }
 
-/** Live Preview's span marks, for the presentation `document` reads from the editor's state. */
+/** Live Preview's span marks and line breaks, for the presentation `document` reads from the editor's state. */
 export function spanMarks(document: (state: EditorState) => PresentationDocument | null): Extension {
     const plugin = ViewPlugin.fromClass(
         class {
@@ -142,6 +161,7 @@ export function spanMarks(document: (state: EditorState) => PresentationDocument
             private readonly index = new SpanIndex();
             private document: PresentationDocument | null = null;
             private spans: readonly WordSpan[] = [];
+            private breaks: readonly number[] = [];
 
             constructor(view: EditorView) {
                 this.refresh(view.state, true);
@@ -155,9 +175,13 @@ export function spanMarks(document: (state: EditorState) => PresentationDocument
             private refresh(state: EditorState, reread: boolean): void {
                 if (reread) {
                     this.document = document(state);
-                    this.spans = this.document ? this.index.read(state, this.document) : [];
+                    ({ spans: this.spans, breaks: this.breaks } = this.document
+                        ? this.index.read(state, this.document)
+                        : { spans: [], breaks: [] });
                 }
-                ({ hidden: this.hidden, words: this.words } = spanDecorations(state, this.spans));
+                const { hidden, words } = spanDecorations(state, this.spans);
+                this.hidden = RangeSet.join([hidden, breakDecorations(state, this.breaks)]);
+                this.words = words;
             }
 
             /**
@@ -223,8 +247,8 @@ function sourceWords(source: string): string {
  */
 export function hideRenderedSpans(element: HTMLElement, source: string): void {
     // Reading view renders a link in a span's words as a link; the others close in the order of their `]`.
-    const spans = fieldSpans(source)
-        .filter(span => span.href === undefined)
+    const spans = fieldMarks(source)
+        .spans.filter(span => span.href === undefined)
         .sort((a, b) => a.wordsTo - b.wordsTo);
     if (!spans.length) return;
     // As reading view renders them, each escape and character reference read.

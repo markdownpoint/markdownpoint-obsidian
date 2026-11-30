@@ -71,7 +71,7 @@ export const de: Translations = {
         failed: 'Die Präsentation konnte nicht erstellt werden. Versuche es erneut.',
         openFailed: 'MarkdownPoint hat die Präsentation erstellt, konnte sie aber nicht öffnen. Öffne slides.md in ihrem Ordner.',
         openChanged: 'Die Präsentation hat sich geändert, bevor MarkdownPoint sie öffnen konnte. Versuche es erneut.',
-        handoffFailed: 'Die Präsentation konnte nicht gespeichert und geöffnet werden.',
+        handoffFailed: 'Die Präsentation konnte nicht gespeichert und in MarkdownPoint geöffnet werden. Versuche es erneut.',
         themeChanged:
             'Aus dem gewählten Thema konnte keine Präsentation erstellt werden. Öffne diesen Dialog erneut und wähle das Thema noch einmal.',
         newerFormat: ({ version }: { version: string }) =>
@@ -89,7 +89,10 @@ export const de: Translations = {
             'Drücke den Kurzbefehl eines Layouts, um es auszuwählen. Rechtsklicke auf ein Layout, um einen Kurzbefehl festzulegen.',
         shortcutFailed: 'Der Kurzbefehl konnte nicht gespeichert werden.',
         layoutShortcutLabel: ({ name, digit }: { name: string; digit: string | null }) => (digit ? `${name}, Kurzbefehl ${digit}` : name),
-        layoutsUnavailable: 'In dieser Präsentation sind keine Layouts verfügbar.',
+        layoutsUnavailable:
+            'MarkdownPoint konnte die Layouts dieser Präsentation nicht lesen. Öffne die Präsentation in der MarkdownPoint-App, um zu sehen, was zu korrigieren ist.',
+        noLayouts:
+            'Das Thema dieser Präsentation hat keine Layouts. Wähle „Thema bearbeiten“ in der MarkdownPoint-App, um ein Layout hinzuzufügen.',
         layoutChanged: 'Das Layout hat sich geändert, bevor MarkdownPoint die Folie hinzufügen konnte. Versuche es erneut.',
         newFailed: 'Die Präsentation hat sich geändert, bevor MarkdownPoint die Folie hinzufügen konnte. Versuche es erneut.',
         actions: 'Folienaktionen',
@@ -100,29 +103,30 @@ export const de: Translations = {
         cutFailed: 'Die Folien konnten nicht ausgeschnitten werden. Sie sind in der Zwischenablage und weiterhin in der Präsentation.',
         paste: 'Folie einfügen',
         pasteEmpty: 'Kopiere zuerst eine Folie in Obsidian.',
-        pasteDestination:
-            'Das Thema dieser Präsentation passt nicht zu diesen Folien. Kopiere sie in der MarkdownPoint-App und füge sie dort ein.',
+        pasteDestination: 'Diese Folien verwenden ein anderes Thema. Kopiere sie in der MarkdownPoint-App und füge sie dort ein.',
         pasteVault: 'Diese Folien stammen aus einem anderen Vault. Kopiere sie in der MarkdownPoint-App und füge sie dort ein.',
         pasteArtwork:
             'Die Themen der beiden Präsentationen haben unterschiedliche Grafiken. Kopiere die Folien in der MarkdownPoint-App und füge sie dort ein.',
         pasteChanged: 'Die Präsentation hat sich geändert, bevor MarkdownPoint die Folien einfügen konnte. Versuche es erneut.',
         pasteFailed: 'Die Folien konnten nicht eingefügt werden.',
         copyFailed: 'Die Folien konnten nicht kopiert werden.',
-        copyUnavailable: 'Die Präsentation oder die Dateien ihres Themas konnten nicht gelesen werden.',
+        copyUnavailable:
+            'MarkdownPoint konnte die Dateien dieser Präsentation nicht lesen. Öffne die Präsentation in der MarkdownPoint-App, um zu sehen, was zu korrigieren ist.',
         copyChanged: 'Die Präsentation hat sich geändert, bevor MarkdownPoint die Folien kopieren konnte. Versuche es erneut.',
         copyNewer:
             'Diese Präsentation verwendet ein neueres MarkdownPoint-Format. Aktualisiere die MarkdownPoint-Erweiterung, um ihre Folien zu kopieren oder auszuschneiden.',
         delete: 'Folie löschen',
         deleteFailed: 'Die Folien konnten nicht gelöscht werden.',
-        recoveryUnavailable: 'Die Wiederherstellungskopien auf diesem Gerät konnten nicht gelesen werden.',
-        saveFailed: 'Die Präsentationsdaten konnten nicht gespeichert werden.',
+        recoveryUnavailable:
+            'MarkdownPoint kann keine Folien hinzufügen oder entfernen, weil es die Kopien nicht lesen konnte, die es auf diesem Gerät zum Rückgängigmachen speichert. Starte Obsidian neu, um es erneut zu versuchen.',
+        saveFailed: 'Die Präsentation konnte nicht gespeichert werden.',
         retry: 'Wiederholen',
         empty: 'Keine Folien'
     },
     commands: {
-        newPresentation: 'Neue Präsentation',
+        newPresentation: 'Neue Präsentation …',
         openInMarkdownPoint: 'In MarkdownPoint öffnen',
-        newSlide: 'Folie hinzufügen',
+        newSlide: 'Folie hinzufügen …',
         focusOutline: 'Gliederung fokussieren',
         focusEditor: 'Editor fokussieren',
         moveSlidesUp: 'Folie nach oben verschieben',
@@ -138,7 +142,6 @@ export const de: Translations = {
         close: 'Schließen',
         section: 'Versionshinweise',
         setting: ({ version }: { version: string }) => `Neu in MarkdownPoint ${version}`,
-        settingDescription: 'Was sich in den letzten Versionen geändert hat.',
         view: 'Versionshinweise ansehen',
         showOnUpdate: 'Versionshinweise nach Updates anzeigen'
     }

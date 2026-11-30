@@ -21,7 +21,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'vitest';
 import type { Vault } from 'obsidian';
 import { embeddedThemePaths, themeDocument } from '../src/format/embedded-theme.ts';
-import { readEmbeddedTheme } from '../src/presentation/theme-reader.ts';
+import { readEmbeddedTheme, readEmbeddedThemeOrChange } from '../src/presentation/theme-reader.ts';
 import { memoryApp } from './support/obsidian.ts';
 
 const id = '11111111-1111-4111-8111-111111111111';
@@ -116,15 +116,27 @@ test('malformed or ambiguous JSON and wrong document envelopes are no theme docu
 test('read failures and keys no theme has return no partial Theme', async () => {
     const failing = vault();
     failing.files.readBinary = () => Promise.reject(new Error('Unavailable'));
-    assert.equal(await readEmbeddedTheme(failing.host, markdownPath, companion, ['title']), null);
+    // Unread from the start: no change a read again could settle
+    assert.equal(await readEmbeddedThemeOrChange(failing.host, markdownPath, companion, ['title']), null);
     const invalid = vault();
     assert.equal(await readEmbeddedTheme(invalid.host, markdownPath, { theme: '../bad' }, ['title']), null);
     assert.equal(invalid.reads.length, 0);
 });
 
-test('a Theme whose folder changes while its files are read is refused without polling or retry', async () => {
-    for (const change of ['edit', 'replace', 'remove', 'rename a layout', 'empty an unused file', 'add an empty file'] as const) {
+test('a Theme whose folder changes while its files are read is refused as changed, without polling or retry', async () => {
+    const changes = [
+        'edit',
+        'replace',
+        'remove',
+        'rename a layout',
+        'empty an unused file',
+        'add an empty file',
+        'finish the master'
+    ] as const;
+    for (const change of changes) {
         const { files, reads, host } = vault();
+        // A master a sync is still writing, which MarkdownPoint refuses until it is whole
+        if (change === 'finish the master') files.write(`${paths.root}/master.json`, '');
         const readBinary = files.readBinary;
         files.readBinary = async file => {
             const bytes = await readBinary(file);
@@ -139,11 +151,12 @@ test('a Theme whose folder changes while its files are read is refused without p
                 else if (change === 'rename a layout') files.rename(`${paths.root}/title.json`, 'cover.json');
                 // An empty JSON file leaves the theme unread in MarkdownPoint, though the presentation uses none of it
                 else if (change === 'empty an unused file') files.write(`${paths.root}/blank.json`, '');
+                else if (change === 'finish the master') files.write(master, basic('master.json'));
                 else files.write(`${paths.root}/extra.json`, '');
             }
             return bytes;
         };
-        assert.equal(await readEmbeddedTheme(host, markdownPath, companion, ['title']), null, change);
+        assert.equal(await readEmbeddedThemeOrChange(host, markdownPath, companion, ['title']), 'changed', change);
     }
 });
 test('Theme keys and UUID identities are independent; legacy folders are not guessed', () => {

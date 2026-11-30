@@ -71,7 +71,7 @@ export const pt: Translations = {
         failed: 'Não foi possível criar a apresentação. Tente novamente.',
         openFailed: 'O MarkdownPoint criou a apresentação, mas não conseguiu abri-la. Abra o slides.md na pasta da apresentação.',
         openChanged: 'A apresentação foi alterada antes de o MarkdownPoint conseguir abri-la. Tente novamente.',
-        handoffFailed: 'Não foi possível guardar e abrir a apresentação.',
+        handoffFailed: 'Não foi possível guardar a apresentação e abri-la no MarkdownPoint. Tente novamente.',
         themeChanged:
             'Não foi possível criar uma apresentação a partir do tema escolhido. Volte a abrir esta caixa de diálogo e escolha o tema novamente.',
         newerFormat: ({ version }: { version: string }) =>
@@ -89,7 +89,9 @@ export const pt: Translations = {
             'Prima o atalho de uma disposição para a escolher. Clique com o botão direito numa disposição para lhe atribuir um atalho.',
         shortcutFailed: 'Não foi possível guardar o atalho.',
         layoutShortcutLabel: ({ name, digit }: { name: string; digit: string | null }) => (digit ? `${name}, atalho ${digit}` : name),
-        layoutsUnavailable: 'Não há disposições disponíveis nesta apresentação.',
+        layoutsUnavailable:
+            'O MarkdownPoint não conseguiu ler as disposições desta apresentação. Abra-a na aplicação MarkdownPoint para ver o que corrigir.',
+        noLayouts: 'O tema desta apresentação não tem disposições. Adicione uma com “Edit theme” na aplicação MarkdownPoint.',
         layoutChanged: 'A disposição foi alterada antes de o MarkdownPoint conseguir adicionar o diapositivo. Tente novamente.',
         newFailed: 'A apresentação foi alterada antes de o MarkdownPoint conseguir adicionar o diapositivo. Tente novamente.',
         actions: 'Ações do diapositivo',
@@ -100,27 +102,29 @@ export const pt: Translations = {
         cutFailed: 'Não foi possível cortar os diapositivos. Estão na área de transferência e continuam na apresentação.',
         paste: 'Colar diapositivo',
         pasteEmpty: 'Copie primeiro um diapositivo no Obsidian.',
-        pasteDestination: 'O tema desta apresentação não corresponde a estes diapositivos. Copie-os e cole-os na aplicação MarkdownPoint.',
+        pasteDestination: 'Estes diapositivos usam outro tema. Copie-os e cole-os na aplicação MarkdownPoint.',
         pasteVault: 'Estes diapositivos são de outro cofre. Copie-os e cole-os na aplicação MarkdownPoint.',
         pasteArtwork: 'Os temas das duas apresentações têm grafismos diferentes. Copie e cole os diapositivos na aplicação MarkdownPoint.',
         pasteChanged: 'A apresentação foi alterada antes de o MarkdownPoint conseguir colar os diapositivos. Tente novamente.',
         pasteFailed: 'Não foi possível colar os diapositivos.',
         copyFailed: 'Não foi possível copiar os diapositivos.',
-        copyUnavailable: 'Não foi possível ler a apresentação ou os ficheiros do tema.',
+        copyUnavailable:
+            'O MarkdownPoint não conseguiu ler os ficheiros desta apresentação. Abra-a na aplicação MarkdownPoint para ver o que corrigir.',
         copyChanged: 'A apresentação foi alterada antes de o MarkdownPoint conseguir copiar os diapositivos. Tente novamente.',
         copyNewer:
             'Esta apresentação usa um formato MarkdownPoint mais recente. Atualize o plugin MarkdownPoint para copiar ou cortar os diapositivos.',
         delete: 'Eliminar diapositivo',
         deleteFailed: 'Não foi possível eliminar os diapositivos.',
-        recoveryUnavailable: 'Não foi possível ler as cópias de recuperação neste dispositivo.',
-        saveFailed: 'Não foi possível guardar os dados da apresentação.',
+        recoveryUnavailable:
+            'O MarkdownPoint não pode adicionar nem remover diapositivos porque não conseguiu ler as cópias que guarda neste dispositivo para anular alterações. Reinicie o Obsidian e tente novamente.',
+        saveFailed: 'Não foi possível guardar a apresentação.',
         retry: 'Tentar novamente',
         empty: 'Sem diapositivos'
     },
     commands: {
-        newPresentation: 'Nova apresentação',
+        newPresentation: 'Nova apresentação…',
         openInMarkdownPoint: 'Abrir no MarkdownPoint',
-        newSlide: 'Adicionar diapositivo',
+        newSlide: 'Adicionar diapositivo…',
         focusOutline: 'Focar no índice',
         focusEditor: 'Focar no editor',
         moveSlidesUp: 'Mover diapositivo para cima',
@@ -136,7 +140,6 @@ export const pt: Translations = {
         close: 'Fechar',
         section: 'Notas da versão',
         setting: ({ version }: { version: string }) => `Novidades do MarkdownPoint ${version}`,
-        settingDescription: 'Veja o que mudou nas versões recentes.',
         view: 'Ver notas da versão',
         showOnUpdate: 'Mostrar as notas da versão após uma atualização'
     }
