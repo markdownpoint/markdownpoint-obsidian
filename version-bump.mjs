@@ -17,7 +17,7 @@
  */
 
 import { readFileSync, writeFileSync } from 'fs';
-import { releaseDatePattern, releaseNotesPath } from './scripts/read-release-notes.js';
+import { readReleaseNotes, releaseDatePattern, releaseNotesPath, withNoNotesEntry } from './scripts/read-release-notes.js';
 
 const targetVersion = process.env.npm_package_version;
 
@@ -32,9 +32,15 @@ const versions = JSON.parse(readFileSync('versions.json', 'utf8'));
 versions[targetVersion] = minAppVersion;
 writeFileSync('versions.json', `${JSON.stringify(versions, null, 2)}\n`);
 
-// The release day goes into the version's entry in the release notes, so whoever writes the notes never picks it. The
-// release script refuses a bump whose entry has no date to replace; a bare npm version without an entry leaves the notes
+// The release day goes into the version's entry in the release notes, so whoever writes the notes never picks it. A
+// version with no entry, as a nightly release of code with no notes has, gets one that says it has none. The release
+// script refuses a release by hand without an entry, and a bump whose entry has no date to replace
 const now = new Date();
 const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(part => String(part).padStart(2, '0')).join('-');
 const releaseNotes = readFileSync(releaseNotesPath, 'utf8');
-writeFileSync(releaseNotesPath, releaseNotes.replace(releaseDatePattern(targetVersion), `$1${today}$2`));
+writeFileSync(
+    releaseNotesPath,
+    readReleaseNotes().some(release => release.version === targetVersion)
+        ? releaseNotes.replace(releaseDatePattern(targetVersion), `$1${today}$2`)
+        : withNoNotesEntry(releaseNotes, targetVersion, today)
+);
