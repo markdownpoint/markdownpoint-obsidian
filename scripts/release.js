@@ -24,18 +24,22 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createInterface } from 'node:readline/promises';
 import { stdin, stdout } from 'node:process';
-import { hasNotes, readReleaseNotes, releaseDatePattern, releaseNotesPath } from './read-release-notes.js';
+import { noNotes, readReleaseNotes, releaseDatePattern, releaseNotesPath } from './read-release-notes.js';
 
 // One level up, because this script lives in scripts/ while every path it touches, and the
 // working directory every git command needs, is the repository root
 const projectRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 // "current" publishes the version already in the files when it has never been tagged, such as the first release.
-// "nightly" publishes the newest release notes as the next patch when they are untagged, finishes a release that
-// GitHub's public repository is missing, and otherwise does nothing
+// "nightly" finishes a release that GitHub's public repository is missing, and otherwise releases the next patch when
+// the plugin's code changed since the current version's tag or the newest release notes are that patch's, untagged
 const releaseTypes = new Set(['current', 'patch', 'minor', 'major', 'nightly']);
 const versionFiles = ['manifest.json', 'package.json', 'package-lock.json', 'versions.json'];
-// version-bump.mjs writes the release day into the released entry, so a release commit carries this file unless the entry had that day
+// version-bump.mjs writes the release day into the released entry, or an entry that says it has no notes when the
+// version has none, so a release commit carries this file unless the entry had that day
 const releaseNotesFile = 'src/release-notes.ts';
+// The plugin's code: what the release's main.js, styles.css and manifest.json are built from. A change to any other
+// file, such as the README, a test or a dependency update, reaches users with the next release of a code change
+const codePaths = ['src', 'styles.css', 'manifest.json', 'esbuild.config.mjs', 'tsconfig.json', 'THIRD_PARTY_NOTICES.md'];
 // origin is the working repository, which every session pushes to. GitHub's public repository takes each release
 // as one commit on its main, holding the release tag's files, with a tag of its own on that commit, so the working
 // repository's history never reaches it. It is reached by its URL rather than as a remote, and its main is fetched
@@ -149,6 +153,19 @@ function remoteTag(remote, version) {
 function isTagged(version) {
     if (git(['tag', '--list', version], { capture: true })) return true;
     return remoteTag('origin', version);
+}
+
+// Whether main changed the plugin's code since the tag of `version`. The release notes aren't code: an edit to a
+// released entry ships with the next release
+function codeChanged(version) {
+    try {
+        git(['diff', '--quiet', `refs/tags/${version}`, 'HEAD', '--', ...codePaths, `:(exclude)${releaseNotesFile}`], { capture: true });
+        return false;
+    } catch (error) {
+        // git diff --quiet exits 1 for a difference, and with another code when it can't compare
+        if (error?.status === 1) return true;
+        throw error;
+    }
 }
 
 // Whether every URL the remote `remote` fetches from and pushes to, as git rewrites them, is the GitHub repository
@@ -295,14 +312,18 @@ then takes the release as one commit on its main, titled with the version and ho
 the tag's files, with its own tag of the version, and GitHub Actions publishes the
 release there.
 
-"nightly" releases the newest entry in src/release-notes.ts as the next patch, without
-asking, when that entry holds notes and is not tagged yet. When origin has the current
-version tagged and the public repository doesn't, as after a failed public push, it
-publishes that release there instead. Otherwise, or when the entry is the next minor or
-major, it prints "Nothing to release" and changes nothing. npm version writes the
-release day into the entry. A release by hand waits for that publishing. A release
-refuses while the public main holds commits no release made; merge them into main and
-push it to origin first:
+"nightly" asks nothing. When origin has the current version tagged and the public
+repository doesn't, as after a failed public push, it publishes that release there.
+Otherwise it releases the next patch when the newest entry in src/release-notes.ts is
+that patch and not tagged yet, or when the plugin's code changed since the current
+version's tag: ${codePaths.join(', ')},
+the release notes aside. A release of code with no entry gets one that says only
+"${noNotes}"
+and never opens the What's new dialog by itself. When neither holds, or when the newest
+entry is the next minor or major, it prints "Nothing to release" and changes nothing.
+npm version writes the release day into the entry. A release by hand needs its entry,
+and waits for that publishing. A release refuses while the public main holds commits no
+release made; merge them into main and push it to origin first:
   git pull --no-rebase --no-tags ${publicUrl} main`);
 }
 
@@ -362,8 +383,11 @@ async function main() {
         }
         if (pending && !publicBase('HEAD', publicMain)) throw new Error(unreleasedPublicMain);
 
+        // The next patch's notes, untagged, release it. Otherwise a change to the code does, with an entry that says it has
+        // no notes, which version-bump.mjs writes
         const newest = readReleaseNotes()[0];
-        if (!hasNotes(newest) || isTagged(newest.version)) {
+        const untagged = !isTagged(newest.version);
+        if (!untagged && !codeChanged(currentVersion)) {
             // A pending release left here waits, as its tag lacks the public main's commits merged into main since
             console.log(
                 pending
@@ -374,11 +398,11 @@ async function main() {
         }
 
         const patchVersion = nextVersion(currentVersion, releaseType);
-        if ([nextVersion(currentVersion, 'minor'), nextVersion(currentVersion, 'major')].includes(newest.version)) {
+        if (untagged && [nextVersion(currentVersion, 'minor'), nextVersion(currentVersion, 'major')].includes(newest.version)) {
             console.log(`Nothing to release: ${newest.version} is released by hand`);
             return;
         }
-        if (newest.version !== patchVersion) {
+        if (untagged && newest.version !== patchVersion) {
             throw new Error(
                 `The newest entry in ${releaseNotesFile} is ${newest.version}, which is neither the next patch, ${patchVersion}, nor the next minor or major`
             );
@@ -386,10 +410,13 @@ async function main() {
     }
 
     const targetVersion = nextVersion(currentVersion, releaseType);
-    assertReleaseNotes(targetVersion);
+    // A nightly release of code with no notes has no entry yet, which version-bump.mjs writes. A release by hand needs
+    // its entry
+    const withoutNotes = nightly && !readReleaseNotes().some(release => release.version === targetVersion);
+    if (!withoutNotes) assertReleaseNotes(targetVersion);
     // A bump records its compatibility through npm version; the current version must already have its entry
     if (releaseType === 'current') assertCompatibility(targetVersion);
-    else assertReleaseDate(targetVersion);
+    else if (!withoutNotes) assertReleaseDate(targetVersion);
     if (isTagged(targetVersion)) throw new Error(`Tag ${targetVersion} already exists`);
     if (remoteTag(publicUrl, targetVersion)) throw new Error(`GitHub's public repository already has the tag ${targetVersion}`);
     // The release commit holds the public main when main here does
@@ -397,6 +424,8 @@ async function main() {
     if (!base) throw new Error(unreleasedPublicMain);
 
     console.log(releaseType === 'current' ? `Release ${targetVersion}` : `Release ${currentVersion} -> ${targetVersion}`);
+    if (withoutNotes)
+        console.log(`The code changed since ${currentVersion}, and ${targetVersion} has no release notes, so they say "${noNotes}"`);
     console.log('Release notes, versions, clean main, origin/main, the public main and tag availability are valid.');
 
     if (dryRun) {

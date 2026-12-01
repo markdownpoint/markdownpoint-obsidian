@@ -43,14 +43,22 @@ test('a stored marker that is not a plain version is discarded', () => {
     for (const value of ['1.0.0-beta', 'latest', '', 7, null, undefined]) assert.equal(normalizeVersion(value), '', String(value));
 });
 
-test('releases are listed newest first with dates the dialog can read, the newest at the manifest version or past it', () => {
+test('releases are listed newest first with dates the dialog can read and notes, the newest at the manifest version or past it', () => {
     const notes = getLatestReleaseNotes(50);
     const versions = notes.map(note => note.version);
     assert.deepEqual(
         [...versions].sort((a, b) => compareVersions(b, a)),
         versions
     );
-    for (const note of notes) assert.match(note.date, /^\d{4}-\d{2}-\d{2}$/, note.version);
+    for (const note of notes) {
+        assert.match(note.date, /^\d{4}-\d{2}-\d{2}$/, note.version);
+        // A release of code with no notes gets an entry that says so from its release (scripts/read-release-notes.js)
+        const said = [note.info, ...(note.new ?? []), ...(note.improved ?? []), ...(note.changed ?? []), ...(note.fixed ?? [])];
+        assert.ok(
+            said.some(text => text !== undefined && text.trim() !== ''),
+            `Give ${note.version} its notes, or delete its entry and the release says it has none`
+        );
+    }
     assert.ok(typeof manifest === 'object' && manifest !== null && 'version' in manifest);
     // Earlier releases' entries may be gone, and the release needs only the entry of the version it releases
     assert.ok(versions[0] !== undefined && compareVersions(versions[0], String(manifest.version)) >= 0);

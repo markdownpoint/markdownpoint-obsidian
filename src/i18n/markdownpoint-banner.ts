@@ -48,7 +48,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'ضع نماذج ثلاثية الأبعاد على شرائحك.',
-                subtext: 'افتح ملف GLB أو glTF، أو ولّد نموذجًا باستخدام Meshy.'
+                subtext: 'استورد ملف GLB أو glTF، أو ولّد نموذجًا باستخدام Meshy.'
             },
             {
                 headline: 'تعاون كما في Google Slides.',
@@ -83,7 +83,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
                 subtext: 'انشره على الإنترنت بحساب مجاني.'
             },
             {
-                headline: 'إضاءة ثلاثية الأبعاد كما في Blender.',
+                headline: 'أضئ المشاهد ثلاثية الأبعاد كما يفعل Blender.',
                 subtext: 'أضواء نقطية واتجاهية وبقعية ومساحية مع ظلال.'
             },
             {
@@ -92,14 +92,14 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'تصفّح السمات دون مغادرة التطبيق.',
-                subtext: 'ثبّت سمة مجانية بنقرة واحدة.'
+                subtext: 'أضف سمة مجانية لتستخدمها في عرضك التالي.'
             },
             {
                 headline: 'احفظ عروضك في مجلد متزامن.',
                 subtext: 'تعمل مع Dropbox وiCloud Drive وOneDrive.'
             },
             {
-                headline: 'ثلاثي الأبعاد بفيزياء الأجسام الصلبة.',
+                headline: 'أجسام ثلاثية الأبعاد تسقط كأجسام صلبة.',
                 subtext: 'أسقِط الأجسام أو اقلبها أو كدّسها.'
             },
             {
@@ -142,7 +142,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Bring 3D-Modelle auf deine Folien.',
-                subtext: 'Öffne GLB- oder glTF-Dateien oder nutze Meshy.'
+                subtext: 'Importiere GLB und glTF oder generiere mit Meshy.'
             },
             {
                 headline: 'Arbeite zusammen wie in Google Slides.',
@@ -177,7 +177,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
                 subtext: 'Stell sie mit einem Gratis-Konto online.'
             },
             {
-                headline: '3D-Beleuchtung wie in Blender.',
+                headline: 'Beleuchte 3D-Szenen wie in Blender.',
                 subtext: 'Punkt, Spot, Fläche, gerichtetes Licht mit Schatten.'
             },
             {
@@ -186,14 +186,14 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Stöbere in Themes direkt in der App.',
-                subtext: 'Installiere ein Gratis-Theme mit einem Klick.'
+                subtext: 'Füge Gratis-Themes für neue Präsentationen hinzu.'
             },
             {
                 headline: 'Nutze einen synchronisierten Ordner.',
                 subtext: 'Dropbox, iCloud Drive und OneDrive funktionieren.'
             },
             {
-                headline: '3D mit Starrkörperphysik.',
+                headline: 'Gib 3D-Objekten Starrkörperphysik.',
                 subtext: 'Lass Objekte fallen, kippen oder sich stapeln.'
             },
             {
@@ -236,7 +236,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Put 3D models on your slides.',
-                subtext: 'Open a GLB or glTF file, or generate one with Meshy.'
+                subtext: 'Import a GLB or glTF, or generate one with Meshy.'
             },
             {
                 headline: 'Collaborate like Google Slides.',
@@ -271,7 +271,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
                 subtext: 'Publish it online with a free account.'
             },
             {
-                headline: '3D lighting like Blender.',
+                headline: 'Light 3D scenes the way Blender does.',
                 subtext: 'Point, directional, spot, and area lights with shadows.'
             },
             {
@@ -280,14 +280,14 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Browse themes without leaving the app.',
-                subtext: 'Install a free theme in one click.'
+                subtext: 'Add a free theme for your next presentation.'
             },
             {
                 headline: 'Keep presentations in a synced folder.',
                 subtext: 'Dropbox, iCloud Drive, and OneDrive all work.'
             },
             {
-                headline: '3D with rigid-body physics.',
+                headline: 'Let 3D objects fall with rigid-body physics.',
                 subtext: 'Drop, tip, or pile objects.'
             },
             {
@@ -330,7 +330,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Pon modelos 3D en tus diapositivas.',
-                subtext: 'Abre un GLB o glTF, o genera uno con Meshy.'
+                subtext: 'Importa un GLB o glTF, o genera uno con Meshy.'
             },
             {
                 headline: 'Colabora como en Google Slides.',
@@ -365,7 +365,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
                 subtext: 'Publícalas en línea con una cuenta gratis.'
             },
             {
-                headline: 'Iluminación 3D como en Blender.',
+                headline: 'Ilumina escenas 3D como en Blender.',
                 subtext: 'Luz direccional, de punto, foco y área con sombras.'
             },
             {
@@ -374,14 +374,14 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Explora temas sin salir de la app.',
-                subtext: 'Instala un tema gratis con un clic.'
+                subtext: 'Añade un tema gratis para tu próxima presentación.'
             },
             {
                 headline: 'Usa una carpeta sincronizada.',
                 subtext: 'Funcionan Dropbox, iCloud Drive y OneDrive.'
             },
             {
-                headline: '3D con física de cuerpos rígidos.',
+                headline: 'Simula física de cuerpos rígidos en 3D.',
                 subtext: 'Deja caer, vuelca o apila objetos.'
             },
             {
@@ -424,7 +424,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'مدل‌های سه‌بعدی را روی اسلایدها بگذارید.',
-                subtext: 'یک فایل GLB یا glTF باز کنید یا با Meshy یکی تولید کنید.'
+                subtext: 'یک فایل GLB یا glTF وارد کنید یا با Meshy یکی تولید کنید.'
             },
             {
                 headline: 'مثل Google Slides همکاری کنید.',
@@ -459,7 +459,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
                 subtext: 'با یک حساب رایگان آن را آنلاین منتشر کنید.'
             },
             {
-                headline: 'نورپردازی سه‌بعدی مثل Blender.',
+                headline: 'صحنهٔ سه‌بعدی را مثل Blender نورپردازی کنید.',
                 subtext: 'نورهای نقطه‌ای، جهت‌دار، نورافکن و سطحی با سایه.'
             },
             {
@@ -468,14 +468,14 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'تم‌ها را بدون خروج از برنامه مرور کنید.',
-                subtext: 'یک تم رایگان را با یک کلیک نصب کنید.'
+                subtext: 'یک تم رایگان برای ارائهٔ بعدی‌تان اضافه کنید.'
             },
             {
                 headline: 'ارائه‌هایتان را در یک پوشهٔ همگام نگه دارید.',
                 subtext: 'Dropbox، iCloud Drive و OneDrive همه کار می‌کنند.'
             },
             {
-                headline: 'سه‌بعدی با فیزیک اجسام صلب.',
+                headline: 'اشیای سه‌بعدی مثل اجسام صلب می‌افتند.',
                 subtext: 'اشیا را بیندازید، واژگون کنید یا روی هم بچینید.'
             },
             {
@@ -518,7 +518,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Mettez des modèles 3D sur vos diapos.',
-                subtext: 'Ouvrez un GLB ou glTF, ou utilisez Meshy.'
+                subtext: 'Importez un GLB ou glTF, ou générez avec Meshy.'
             },
             {
                 headline: 'Collaborez comme sur Google Slides.',
@@ -553,7 +553,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
                 subtext: 'Publiez-la en ligne avec un compte gratuit.'
             },
             {
-                headline: 'Éclairage 3D comme dans Blender.',
+                headline: 'Éclairez vos scènes 3D comme Blender.',
                 subtext: 'Point, directionnelle, spot et surface avec ombres.'
             },
             {
@@ -562,14 +562,14 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Parcourez les thèmes sans quitter l’app.',
-                subtext: 'Installez un thème gratuit en un clic.'
+                subtext: 'Ajoutez un thème gratuit aux présentations à venir.'
             },
             {
                 headline: 'Utilisez un dossier synchronisé.',
                 subtext: 'Dropbox, iCloud Drive et OneDrive fonctionnent.'
             },
             {
-                headline: 'La 3D avec la physique des solides.',
+                headline: 'Faites tomber des corps rigides en 3D.',
                 subtext: 'Lâchez, basculez ou empilez des objets.'
             },
             {
@@ -612,7 +612,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Taruh model 3D di slide Anda.',
-                subtext: 'Buka file GLB atau glTF, atau hasilkan dengan Meshy.'
+                subtext: 'Impor GLB atau glTF, atau hasilkan dengan Meshy.'
             },
             {
                 headline: 'Berkolaborasi ala Google Slides.',
@@ -647,7 +647,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
                 subtext: 'Terbitkan online dengan akun gratis.'
             },
             {
-                headline: 'Pencahayaan 3D ala Blender.',
+                headline: 'Terangi adegan 3D seperti di Blender.',
                 subtext: 'Cahaya titik, terarah, sorot, dan area berbayang.'
             },
             {
@@ -656,14 +656,14 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Jelajahi tema di dalam aplikasi.',
-                subtext: 'Pasang tema gratis dengan sekali klik.'
+                subtext: 'Tambahkan tema gratis untuk presentasi berikutnya.'
             },
             {
                 headline: 'Simpan presentasi di folder tersinkron.',
                 subtext: 'Bisa dengan Dropbox, iCloud Drive, atau OneDrive.'
             },
             {
-                headline: '3D dengan fisika benda tegar.',
+                headline: 'Objek 3D jatuh dengan fisika benda tegar.',
                 subtext: 'Jatuhkan, robohkan, atau tumpuk objek.'
             },
             {
@@ -706,7 +706,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Metti modelli 3D nelle tue slide.',
-                subtext: 'Apri un file GLB o glTF, o generane uno con Meshy.'
+                subtext: 'Importa un GLB o glTF, o generane uno con Meshy.'
             },
             {
                 headline: 'Collabora come su Google Slides.',
@@ -741,7 +741,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
                 subtext: 'Pubblicala online con un account gratuito.'
             },
             {
-                headline: 'Illuminazione 3D come in Blender.',
+                headline: 'Illumina le scene 3D come fa Blender.',
                 subtext: 'Luci puntiformi, direzionali, spot e d’area con ombre.'
             },
             {
@@ -750,14 +750,14 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Sfoglia i temi senza uscire dall’app.',
-                subtext: 'Installa un tema gratis con un clic.'
+                subtext: 'Aggiungi un tema gratis alla prossima presentazione.'
             },
             {
                 headline: 'Usa una cartella sincronizzata.',
                 subtext: 'Dropbox, iCloud Drive e OneDrive funzionano.'
             },
             {
-                headline: '3D con fisica dei corpi rigidi.',
+                headline: 'Oggetti 3D che cadono come corpi rigidi.',
                 subtext: 'Fai cadere, ribalta o impila oggetti.'
             },
             {
@@ -800,7 +800,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'スライドに 3D モデルを置けます。',
-                subtext: 'GLB や glTF を開くか、Meshy で生成します。'
+                subtext: 'GLB や glTF を読み込むか、Meshy で生成します。'
             },
             {
                 headline: 'Google Slides のように共同編集できます。',
@@ -835,8 +835,8 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
                 subtext: '無料アカウントでウェブに公開できます。'
             },
             {
-                headline: 'Blender のような 3D ライティング。',
-                subtext: 'ポイント、指向性、スポット、エリアと影。'
+                headline: 'Blender のように 3D シーンを照らせます。',
+                subtext: 'ポイント、指向性、スポット、エリアライトと影。'
             },
             {
                 headline: 'プレゼンを Git で管理できます。',
@@ -844,14 +844,14 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'アプリを離れずにテーマを探せます。',
-                subtext: '無料テーマをワンクリックで追加できます。'
+                subtext: '次のプレゼン用に無料テーマを追加できます。'
             },
             {
                 headline: 'プレゼンは同期フォルダに置けます。',
                 subtext: 'Dropbox、iCloud Drive、OneDrive で使えます。'
             },
             {
-                headline: '剛体物理演算つきの 3D。',
+                headline: '3D に剛体物理演算を使えます。',
                 subtext: 'オブジェクトを落とし、倒し、積み上げます。'
             },
             {
@@ -894,7 +894,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: '슬라이드에 3D 모델을 넣으세요.',
-                subtext: 'GLB나 glTF 파일을 열거나 Meshy로 생성하세요.'
+                subtext: 'GLB나 glTF를 가져오거나 Meshy로 생성하세요.'
             },
             {
                 headline: 'Google Slides처럼 공동 작업하세요.',
@@ -929,7 +929,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
                 subtext: '무료 계정으로 웹에 게시할 수 있습니다.'
             },
             {
-                headline: 'Blender 같은 3D 조명.',
+                headline: 'Blender처럼 3D 장면에 조명을 비추세요.',
                 subtext: '포인트, 디렉셔널, 스폿, 영역 조명과 그림자.'
             },
             {
@@ -938,14 +938,14 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: '앱 안에서 테마를 둘러보세요.',
-                subtext: '무료 테마를 클릭 한 번으로 설치하세요.'
+                subtext: '다음 프레젠테이션에 쓸 무료 테마를 추가하세요.'
             },
             {
                 headline: '프레젠테이션을 동기화 폴더에 두세요.',
                 subtext: 'Dropbox, iCloud Drive, OneDrive 모두 됩니다.'
             },
             {
-                headline: '강체 물리가 있는 3D.',
+                headline: '3D 개체를 강체 물리로 낙하시키세요.',
                 subtext: '개체를 떨어뜨리고, 넘어뜨리고, 쌓으세요.'
             },
             {
@@ -988,7 +988,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Zet 3D-modellen op je slides.',
-                subtext: 'Open een GLB- of glTF-bestand of gebruik Meshy.'
+                subtext: 'Importeer een GLB of glTF, of gebruik Meshy.'
             },
             {
                 headline: 'Werk samen zoals in Google Slides.',
@@ -1023,7 +1023,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
                 subtext: 'Zet hem online met een gratis account.'
             },
             {
-                headline: '3D-belichting zoals in Blender.',
+                headline: 'Belicht 3D-scènes zoals in Blender.',
                 subtext: 'Punt-, richtings-, spot- en vlaklicht met schaduw.'
             },
             {
@@ -1032,14 +1032,14 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Blader door thema’s in de app.',
-                subtext: 'Installeer een gratis thema met één klik.'
+                subtext: 'Voeg een gratis thema toe voor je presentatie.'
             },
             {
                 headline: 'Gebruik een gesynchroniseerde map.',
                 subtext: 'Dropbox, iCloud Drive en OneDrive werken.'
             },
             {
-                headline: '3D met starre-lichamenfysica.',
+                headline: '3D-objecten vallen als starre lichamen.',
                 subtext: 'Laat objecten vallen, kantelen en opstapelen.'
             },
             {
@@ -1082,7 +1082,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Umieść modele 3D na slajdach.',
-                subtext: 'Otwórz plik GLB lub glTF albo użyj Meshy.'
+                subtext: 'Zaimportuj plik GLB lub glTF albo użyj Meshy.'
             },
             {
                 headline: 'Współpracuj jak w Google Slides.',
@@ -1117,7 +1117,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
                 subtext: 'Opublikuj ją online z darmowym kontem.'
             },
             {
-                headline: 'Oświetlenie 3D jak w Blender.',
+                headline: 'Oświetlaj sceny 3D jak w Blenderze.',
                 subtext: 'Cztery rodzaje źródeł światła z cieniami.'
             },
             {
@@ -1126,14 +1126,14 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Przeglądaj motywy w aplikacji.',
-                subtext: 'Zainstaluj darmowy motyw jednym kliknięciem.'
+                subtext: 'Dodaj darmowy motyw do następnej prezentacji.'
             },
             {
                 headline: 'Trzymaj prezentacje w chmurze.',
                 subtext: 'Działa z Dropbox, iCloud Drive i OneDrive.'
             },
             {
-                headline: '3D z fizyką brył sztywnych.',
+                headline: 'Obiekty 3D spadają jak bryły sztywne.',
                 subtext: 'Upuszczaj, przewracaj i układaj obiekty.'
             },
             {
@@ -1176,7 +1176,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Ponha modelos 3D nos diapositivos.',
-                subtext: 'Abra um GLB ou glTF, ou gere um com o Meshy.'
+                subtext: 'Importe um GLB ou glTF, ou gere um com o Meshy.'
             },
             {
                 headline: 'Colabore como no Google Slides.',
@@ -1211,7 +1211,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
                 subtext: 'Publique-a online com uma conta gratuita.'
             },
             {
-                headline: 'Iluminação 3D como no Blender.',
+                headline: 'Ilumine cenas 3D como no Blender.',
                 subtext: 'Luzes ponto, direcionais, foco e área com sombras.'
             },
             {
@@ -1220,14 +1220,14 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Explore temas sem sair da aplicação.',
-                subtext: 'Instale um tema gratuito com um clique.'
+                subtext: 'Adicione um tema gratuito às novas apresentações.'
             },
             {
                 headline: 'Guarde tudo numa pasta sincronizada.',
                 subtext: 'Funciona com Dropbox, iCloud Drive e OneDrive.'
             },
             {
-                headline: '3D com física de corpos rígidos.',
+                headline: 'Objetos 3D caem como corpos rígidos.',
                 subtext: 'Deixe cair, tombe ou empilhe objetos.'
             },
             {
@@ -1270,7 +1270,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Coloque modelos 3D nos seus slides.',
-                subtext: 'Abra um GLB ou glTF, ou gere um com o Meshy.'
+                subtext: 'Importe um GLB ou glTF, ou gere um com o Meshy.'
             },
             {
                 headline: 'Colabore como no Google Slides.',
@@ -1305,7 +1305,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
                 subtext: 'Publique online com uma conta gratuita.'
             },
             {
-                headline: 'Iluminação 3D como no Blender.',
+                headline: 'Ilumine cenas 3D como no Blender.',
                 subtext: 'Luzes ponto, direcionais, spot e área com sombras.'
             },
             {
@@ -1314,14 +1314,14 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Explore temas sem sair do app.',
-                subtext: 'Instale um tema grátis com um clique.'
+                subtext: 'Adicione um tema grátis para novas apresentações.'
             },
             {
                 headline: 'Salve em uma pasta sincronizada.',
                 subtext: 'Funciona com Dropbox, iCloud Drive e OneDrive.'
             },
             {
-                headline: '3D com física de corpos rígidos.',
+                headline: 'Objetos 3D caem como corpos rígidos.',
                 subtext: 'Derrube, tombe ou empilhe objetos.'
             },
             {
@@ -1364,7 +1364,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Добавляйте 3D-модели на слайды.',
-                subtext: 'Откройте GLB или glTF или создайте в Meshy.'
+                subtext: 'Импортируйте GLB и glTF или создайте в Meshy.'
             },
             {
                 headline: 'Работайте вместе как в Google Slides.',
@@ -1399,7 +1399,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
                 subtext: 'Публикуйте её онлайн с бесплатным аккаунтом.'
             },
             {
-                headline: '3D-освещение как в Blender.',
+                headline: 'Освещайте 3D-сцены как в Blender.',
                 subtext: 'Четыре типа источников света с тенями.'
             },
             {
@@ -1408,14 +1408,14 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Выбирайте темы прямо в приложении.',
-                subtext: 'Установите бесплатную тему в один клик.'
+                subtext: 'Добавьте бесплатную тему в новые презентации.'
             },
             {
                 headline: 'Держите слайды в облачной папке.',
                 subtext: 'Работает с Dropbox, iCloud Drive и OneDrive.'
             },
             {
-                headline: '3D с физикой твёрдых тел.',
+                headline: '3D-объекты падают как твёрдые тела.',
                 subtext: 'Роняйте, опрокидывайте и ставьте в стопку.'
             },
             {
@@ -1458,7 +1458,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'ใส่โมเดล 3D ลงในสไลด์ของคุณ',
-                subtext: 'เปิดไฟล์ GLB หรือ glTF หรือใช้ Meshy สร้างขึ้นมา'
+                subtext: 'นำเข้าไฟล์ GLB หรือ glTF หรือใช้ Meshy สร้างขึ้นมา'
             },
             {
                 headline: 'ทำงานร่วมกันแบบ Google Slides',
@@ -1493,7 +1493,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
                 subtext: 'เผยแพร่ออนไลน์ด้วยบัญชีฟรี'
             },
             {
-                headline: 'แสงไฟ 3D แบบ Blender',
+                headline: 'จัดแสงฉาก 3D แบบที่ Blender ทำ',
                 subtext: 'ไฟแบบจุด แบบทิศทาง สปอต และพื้นที่ พร้อมเงา'
             },
             {
@@ -1502,14 +1502,14 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'เลือกดูธีมได้โดยไม่ต้องออกจากแอป',
-                subtext: 'ติดตั้งธีมฟรีได้ในคลิกเดียว'
+                subtext: 'เพิ่มธีมฟรีไว้ใช้ในงานนำเสนอครั้งถัดไป'
             },
             {
                 headline: 'เก็บงานนำเสนอไว้ในโฟลเดอร์ที่ซิงค์',
                 subtext: 'ใช้ได้ทั้ง Dropbox, iCloud Drive และ OneDrive'
             },
             {
-                headline: '3D พร้อมฟิสิกส์วัตถุแข็งเกร็ง',
+                headline: 'ให้วัตถุ 3D ตกด้วยฟิสิกส์วัตถุแข็งเกร็ง',
                 subtext: 'ทำให้วัตถุตก ล้ม หรือกองทับกัน'
             },
             {
@@ -1552,7 +1552,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Slaytlarınıza 3D modeller koyun.',
-                subtext: 'GLB veya glTF dosyası açın ya da Meshy kullanın.'
+                subtext: 'GLB veya glTF içe aktarın ya da Meshy kullanın.'
             },
             {
                 headline: 'Google Slides gibi birlikte çalışın.',
@@ -1587,7 +1587,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
                 subtext: "Ücretsiz bir hesapla web'de yayınlayın."
             },
             {
-                headline: 'Blender gibi 3D ışıklandırma.',
+                headline: '3D sahneleri Blender gibi ışıklandırın.',
                 subtext: 'Gölgeli nokta, yönlü, spot ve alan ışıkları.'
             },
             {
@@ -1596,14 +1596,14 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Temalara uygulamada göz atın.',
-                subtext: 'Ücretsiz bir temayı tek tıkla kurun.'
+                subtext: 'Sonraki sunumunuz için ücretsiz bir tema ekleyin.'
             },
             {
                 headline: 'Sunumlarınızı eşitlenen klasörde tutun.',
                 subtext: 'Dropbox, iCloud Drive ve OneDrive ile çalışır.'
             },
             {
-                headline: 'Katı cisim fiziğiyle 3D.',
+                headline: '3D nesneler katı cisim fiziğiyle düşsün.',
                 subtext: 'Nesneleri düşürün, devirin veya yığın.'
             },
             {
@@ -1646,7 +1646,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Додавайте 3D-моделі на слайди.',
-                subtext: 'Відкрийте GLB або glTF чи створіть у Meshy.'
+                subtext: 'Імпортуйте GLB або glTF чи створіть у Meshy.'
             },
             {
                 headline: 'Співпрацюйте як у Google Slides.',
@@ -1681,7 +1681,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
                 subtext: 'Публікуйте її онлайн з безкоштовним акаунтом.'
             },
             {
-                headline: '3D-освітлення як у Blender.',
+                headline: 'Освітлюйте 3D-сцени як у Blender.',
                 subtext: 'Чотири типи джерел світла з тінями.'
             },
             {
@@ -1690,14 +1690,14 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Обирайте теми просто в застосунку.',
-                subtext: 'Встановіть безкоштовну тему одним кліком.'
+                subtext: 'Додайте безкоштовну тему в нові презентації.'
             },
             {
                 headline: 'Тримайте слайди в хмарній теці.',
                 subtext: 'Працює з Dropbox, iCloud Drive і OneDrive.'
             },
             {
-                headline: '3D з фізикою твердих тіл.',
+                headline: '3D-об’єкти падають як тверді тіла.',
                 subtext: 'Кидайте, перекидайте й складайте об’єкти.'
             },
             {
@@ -1740,7 +1740,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Đưa mô hình 3D lên slide của bạn.',
-                subtext: 'Mở tệp GLB hoặc glTF, hoặc tạo bằng Meshy.'
+                subtext: 'Nhập tệp GLB hoặc glTF, hoặc tạo bằng Meshy.'
             },
             {
                 headline: 'Cộng tác như Google Slides.',
@@ -1775,7 +1775,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
                 subtext: 'Đăng lên mạng với tài khoản miễn phí.'
             },
             {
-                headline: 'Ánh sáng 3D như Blender.',
+                headline: 'Chiếu sáng cảnh 3D như trong Blender.',
                 subtext: 'Đèn điểm, định hướng, spot và vùng có đổ bóng.'
             },
             {
@@ -1784,14 +1784,14 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Duyệt chủ đề ngay trong ứng dụng.',
-                subtext: 'Cài một chủ đề miễn phí chỉ bằng một cú nhấp.'
+                subtext: 'Thêm chủ đề miễn phí cho bài thuyết trình sau.'
             },
             {
                 headline: 'Lưu vào thư mục đồng bộ.',
                 subtext: 'Dùng được với Dropbox, iCloud Drive và OneDrive.'
             },
             {
-                headline: '3D với vật lý vật rắn.',
+                headline: 'Để vật thể 3D rơi theo vật lý vật rắn.',
                 subtext: 'Thả, lật hoặc chồng các vật thể.'
             },
             {
@@ -1834,7 +1834,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: '在幻灯片上放 3D 模型。',
-                subtext: '打开 GLB 或 glTF 文件，或用 Meshy 生成。'
+                subtext: '导入 GLB 或 glTF 文件，或用 Meshy 生成。'
             },
             {
                 headline: '像 Google Slides 一样协作。',
@@ -1869,7 +1869,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
                 subtext: '用免费账号发布到网上。'
             },
             {
-                headline: '像 Blender 一样的 3D 灯光。',
+                headline: '像 Blender 一样给 3D 场景打光。',
                 subtext: '点光、平行光、聚光和面光，都带阴影。'
             },
             {
@@ -1878,14 +1878,14 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: '不用离开应用就能浏览主题。',
-                subtext: '一键安装免费主题。'
+                subtext: '为下一份演示文稿添加免费主题。'
             },
             {
                 headline: '把演示文稿放在同步文件夹里。',
                 subtext: 'Dropbox、iCloud Drive 和 OneDrive 都可以。'
             },
             {
-                headline: '带刚体物理的 3D。',
+                headline: '给 3D 对象加上刚体物理。',
                 subtext: '让物体掉落、倾倒或堆叠。'
             },
             {
@@ -1928,7 +1928,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: '在投影片上放 3D 模型。',
-                subtext: '開啟 GLB 或 glTF 檔案，或用 Meshy 產生。'
+                subtext: '匯入 GLB 或 glTF 檔案，或用 Meshy 產生。'
             },
             {
                 headline: '像 Google Slides 一樣協作。',
@@ -1963,7 +1963,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
                 subtext: '用免費帳號發布到網路上。'
             },
             {
-                headline: '像 Blender 一樣的 3D 燈光。',
+                headline: '像 Blender 一樣為 3D 場景打光。',
                 subtext: '點光、平行光、聚光和面光，都有陰影。'
             },
             {
@@ -1972,14 +1972,14 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: '不必離開應用程式就能瀏覽主題。',
-                subtext: '一鍵安裝免費主題。'
+                subtext: '為下一份簡報新增免費主題。'
             },
             {
                 headline: '把簡報放在同步資料夾裡。',
                 subtext: 'Dropbox、iCloud Drive 和 OneDrive 都可以。'
             },
             {
-                headline: '具備剛體物理的 3D。',
+                headline: '為 3D 物件加上剛體物理。',
                 subtext: '讓物件掉落、傾倒或堆疊。'
             },
             {
