@@ -4,8 +4,8 @@
     "src/themes/basic/blank.json": "121a789a439fb12fb1543e22fbebd9b89d884c69aace6b85ee869529a24a1a4e",
     "src/themes/basic/content-with-header.json": "bd5428c387995e0ae95045ccbd2c92dfd4301e7f55192ab7d7086fafcbd2599f",
     "src/themes/basic/content.json": "3bc78ef8f8ef20aace2b6312be6e7295814659a70c352224859a1a7edb0a22fa",
-    "src/themes/basic/image-text-with-header.json": "57bb65e9be3fe289a639c0540c5c147842a4b82674d4c7d39eb3eec3267a2690",
-    "src/themes/basic/image-text.json": "75dcebd1c94e3cf6009028af21fa28222c9f72aa63303740b2e5c24df0d210c4",
+    "src/themes/basic/image-text-with-header.json": "34bc25797e3d608d7b356580fa3e7da2e9757126beea6b37acd5fcfe669d117f",
+    "src/themes/basic/image-text.json": "038e8eca983ce66ee28fdf5564b2d1eac5472aea0867b2b3079cd4c054420333",
     "src/themes/basic/image-with-header.json": "4808de7744028d045c109614289b27cd6ca129c412127baff205e3a726de9710",
     "src/themes/basic/image.json": "f10370ff3a2f0d75965717d6105dac6e6fb97d808631fa0d2a49c219cfde9838",
     "src/themes/basic/master.json": "22143c3274628666f3256365270026614684315642883f60bf6395704e6a356a",
@@ -13,8 +13,8 @@
     "src/themes/basic/one-liner.json": "87f0e5286d70097dfa055edc429b0cf7c52600be2b87f548b53f1901aa96a09b",
     "src/themes/basic/section.json": "6f315ec3e468e49854781b0964df71eb85e7f986c5098be50cac6604f91060ca",
     "src/themes/basic/solid-color.json": "f263ba638867828ad60e6b63bc924c2137b5ce880ba61c798b7524b8d714ccc2",
-    "src/themes/basic/text-image-with-header.json": "30b619c49394c41f82626bcfed95b49c49ff042ae0f828ec34244e09ea572f0e",
-    "src/themes/basic/text-image.json": "ced9ead4e05255c79f99417bdb797d6c7246baec5e01e71dc16acbb14e377864",
+    "src/themes/basic/text-image-with-header.json": "1606ef6a922bf3171719bb46ae528cdb68e125bdfa637593b407a22f7a685a40",
+    "src/themes/basic/text-image.json": "d62d52db287d1623036cc276979f040d1a6944b5b720a55814b3c900c95d48e6",
     "src/themes/basic/title.json": "7f528649cf293de86e2d14ce7129d1fc8c98c90502913580f859a4c42d47424d"
   }
 }
