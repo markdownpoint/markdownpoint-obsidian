@@ -46,6 +46,12 @@ export interface ReleaseNote {
 /** Newest first. A new release goes at the top. */
 const RELEASE_NOTES: ReleaseNote[] = [
     {
+        version: '1.0.8',
+        date: '2026-12-04',
+        showOnUpdate: false,
+        info: 'This update includes stability improvements and bug fixes.'
+    },
+    {
         version: '1.0.7',
         date: '2026-12-03',
         showOnUpdate: false,

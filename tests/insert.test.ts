@@ -108,7 +108,34 @@ test('EOF separation preserves authored blank-line counts on both sides of the i
     }
     const source = first.replaceAll('\n', '\r\n');
     const result = plan(source, '{"slides":{"a":{}}}', [prepared('b')], 'a')!;
-    assert.equal(apply(source, result), source + '\r\n\r\n' + block('b'));
+    assert.equal(apply(source, result), source + '\r\n\r\n' + block('b').replaceAll('\n', '\r\n'));
+});
+
+test("an insertion writes the file's own line end, CR, LF or CRLF, whatever line ends its slides came with", () => {
+    const last = '<!-- slide: b -->\n<!-- text: body -->\nLast words.';
+    const added = block('new').trimEnd();
+    for (const newline of ['\n', '\r\n', '\r']) {
+        const lines = (text: string) => text.replaceAll('\n', newline);
+        for (const incoming of ['\n', '\r\n', '\r']) {
+            // A slide that ends with a blank line, with one line end and with none
+            for (const ending of ['\n\n', '\n', '']) {
+                const part = { ...prepared('new'), markdown: (added + ending).replaceAll('\n', incoming) };
+                for (const [source, after, expected] of [
+                    [block('a') + last, 'a', block('a') + block('new') + last],
+                    [block('a') + last, 'b', block('a') + last + '\n\n' + added + ending],
+                    [block('a') + last + '\n', 'b', block('a') + last + '\n\n' + added + ending]
+                ] as const) {
+                    const result = plan(lines(source), '{"slides":{"a":{},"b":{}}}', [part], after)!;
+                    assert.ok(result, JSON.stringify([newline, incoming, ending, after]));
+                    assert.equal(apply(lines(source), result), lines(expected), JSON.stringify([newline, incoming, ending, source]));
+                }
+            }
+        }
+    }
+    // In a file of mixed line ends, the blank line after a slide's last bare CR is another CR
+    const mixed = '<!-- slide: a -->\n<!-- text: title -->\r\nFirst words.\r' + last;
+    const result = plan(mixed, '{"slides":{"a":{},"b":{}}}', [prepared('new')], 'a')!;
+    assert.equal(apply(mixed, result), mixed.replace('\r<!-- slide: b', '\r\r' + block('new') + '<!-- slide: b'));
 });
 
 test("a cut's pending identical record can regain its text without overwriting external metadata", () => {

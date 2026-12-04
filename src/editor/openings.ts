@@ -16,7 +16,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { indexPresentation } from '../format/document.ts';
+import { fileLineEnd, indexPresentation } from '../format/document.ts';
 import type { DocumentSlide, PresentationDocument } from '../format/document.ts';
 import type { MissingPlaceholder, WritingField } from './writing-fields.ts';
 
@@ -138,7 +138,7 @@ export function openingWrite(
     const slide = opening?.slide;
     if (!slide || slide.blocks.length || opening.to !== slide.to || to > opening.to) return null;
     const placeholder = missing.find(placeholder => placeholder.slideId === slide.id);
-    const newline = markdown.includes('\r\n') ? '\r\n' : '\n';
+    const newline = fileLineEnd(markdown);
     // The opening holds only spaces, so the caret's line starts after the last line break before it
     const at = Math.max(markdown.lastIndexOf('\n', from - 1) + 1, slide.markerTo);
     const preceding = markdown.slice(0, at);
@@ -169,7 +169,7 @@ export function compositionWrite(
     const write = openingWrite(markdown, document, bodyStart, missing, head, head);
     if (!write || head === write.at) return write;
     // A line break ends the spaces' line, which then stands as the blank line before the marker
-    const gap = markdown.includes('\r\n') ? '\r\n' : '\n';
+    const gap = fileLineEnd(markdown);
     return { ...write, at: head, before: gap + write.before.slice(write.markerOffset), markerOffset: gap.length };
 }
 

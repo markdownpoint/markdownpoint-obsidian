@@ -134,6 +134,18 @@ test('CRLF fragments use native normalized offsets without splitting compact mar
     }
 });
 
+test('a slide copied from a file of bare CR line ends keeps the blank line before the next slide', () => {
+    for (const ending of ['\r', '\r\r', '']) {
+        const source = `<!-- slide: copy -->\r<!-- text: title -->\rCopied words${ending}`;
+        const state = insert(EditorState.create({ doc: markdown }), [prepared('copy', source)], 'one', false);
+        assert.equal(
+            state.doc.toString(),
+            block('one') + '<!-- slide: copy -->\n<!-- text: title -->\nCopied words\n\n' + block('two'),
+            JSON.stringify(ending)
+        );
+    }
+});
+
 test('insertion into an empty draft and a textless slide has a valid native caret', () => {
     for (const source of [block('first'), '<!-- slide: first -->\n']) {
         const state = insert(EditorState.create({ doc: '' }), [prepared('first', source)], null);

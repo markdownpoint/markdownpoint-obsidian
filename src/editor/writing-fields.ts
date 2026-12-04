@@ -17,7 +17,7 @@
  */
 
 import type { ChangeSet, ChangeSpec, Text } from '@codemirror/state';
-import { indexPresentation } from '../format/document.ts';
+import { fileLineEnd, indexPresentation } from '../format/document.ts';
 import type { DocumentBlock, DocumentSlide, PresentationDocument } from '../format/document.ts';
 import { payloadContentEnd } from '../format/payload.ts';
 import { textBindingLabel, textBindingName } from '../format/text-binding.ts';
@@ -190,7 +190,7 @@ export interface BlockInsertion {
  * `emptyEnd` says the file ends with an empty writing's marker, whose line break is that marker's own.
  */
 export function blockInsertion(markdown: string, at: number, marker: string, emptyEnd = false): BlockInsertion {
-    const newline = markdown.includes('\r\n') ? '\r\n' : '\n';
+    const newline = fileLineEnd(markdown);
     // That empty writing first gets the line break entering it writes, which the block then takes as its writable line,
     // so undo leaves the caret on the writing's own line and the line break with it, as entering it does
     if (emptyEnd && at === markdown.length) return { ...blockInsertion(markdown + newline, at + newline.length, marker), endLine: newline };
