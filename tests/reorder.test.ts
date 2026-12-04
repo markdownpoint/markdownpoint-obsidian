@@ -85,20 +85,22 @@ test('several selected slides can cross different section starts in one replacem
     );
 });
 
-test('CRLF and literal code markers survive a move', () => {
+test('CRLF, bare CR and literal code markers survive a move', () => {
     const first = '<!-- slide: alpha -->\n<!-- text: body -->\n```md\n<!-- slide: example -->\n```\n\n';
-    const markdown = (first + slide('bravo')).replace(/\n/g, '\r\n');
-    assert.equal(moved(markdown, ['bravo'], 'up'), (slide('bravo') + first).replace(/\n/g, '\r\n'));
-    assert.equal(stepSlideSource(markdown, indexPresentation(markdown, 0)!, ['bravo'], 'down'), null);
+    for (const newline of ['\r\n', '\r']) {
+        const markdown = (first + slide('bravo')).replace(/\n/g, newline);
+        assert.equal(moved(markdown, ['bravo'], 'up'), (slide('bravo') + first).replace(/\n/g, newline));
+        assert.equal(stepSlideSource(markdown, indexPresentation(markdown, 0)!, ['bravo'], 'down'), null);
+    }
 });
 
-test('a final text without a line feed gets only the newline needed before its new neighbor', () => {
+test("a final text without a line end gets only the file's own line end before its new neighbor", () => {
     const last = '<!-- slide: bravo -->\n<!-- text: body -->\nFinal words.';
     assert.equal(moved(slide('alpha') + last, ['bravo'], 'up'), last + '\n' + slide('alpha'));
-    assert.equal(
-        moved(slide('alpha') + last.replace(/\n/g, '\r\n'), ['bravo'], 'up'),
-        last.replace(/\n/g, '\r\n') + '\r\n' + slide('alpha')
-    );
+    for (const newline of ['\r\n', '\r']) {
+        const lines = (text: string) => text.replace(/\n/g, newline);
+        assert.equal(moved(lines(slide('alpha') + last), ['bravo'], 'up'), lines(last + '\n' + slide('alpha')));
+    }
 });
 
 test('an unterminated whitespace-only EOF tail stays organizational when moved before another block', () => {

@@ -33,7 +33,7 @@ export function slideInsertionTransaction(
 ): TransactionSpec | null {
     let changes = state.changes(plan.changes);
     // CodeMirror normalizes incoming line endings. Resolve caret offsets from its
-    // actual document, not the format plan's possibly mixed LF/CRLF source.
+    // actual document, not the format plan's source.
     const document = indexPresentation(changes.apply(state.doc).toString(), bodyStart);
     const first = document?.slides.find(slide => slide.id === firstId);
     if (!first) return null;

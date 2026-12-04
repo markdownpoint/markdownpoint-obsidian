@@ -68,6 +68,17 @@ export function lineEnd(source: string, from: number): { at: number; next: numbe
     return found ? { at: found.index, next: found.index + found[0].length } : null;
 }
 
+/** The line end a file writes, as its first line ends: CRLF, a bare LF or a bare CR, and LF in a file of one line. */
+export function fileLineEnd(source: string): string {
+    const found = lineEnd(source, 0);
+    return found ? source.slice(found.at, found.next) : '\n';
+}
+
+/** Words with each of their line ends written as `newline`. */
+export function withLineEnds(words: string, newline: string): string {
+    return words.replace(/\r\n|\r|\n/g, newline);
+}
+
 /**
  * A slide's source after its marker, each block's words as `spell` gives them, and null where it gives none: what stands
  * between the blocks stays as written.

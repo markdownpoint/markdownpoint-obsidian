@@ -17,7 +17,7 @@
  */
 
 import { CompanionDocument } from './companion.ts';
-import { indexPresentation } from './document.ts';
+import { fileLineEnd, indexPresentation, withLineEnds } from './document.ts';
 import type { PresentationDocument } from './document.ts';
 import { isStableId } from './recognition.ts';
 import { terminateSourceBlock } from './payload.ts';
@@ -38,7 +38,10 @@ export interface SlideInsertion {
 function sourceInsertion(markdown: string, at: number, parts: readonly PreparedPart[], newline: string) {
     const separated = (source: string) => {
         const closed = terminateSourceBlock(source, newline);
-        return !closed || /\n[ \t]*\r?\n$/.test(closed) ? closed : closed + newline;
+        // A blank line ends it, at any line end: the LF of a CRLF starts no line of its own
+        if (!closed || /(?:\r\n|\n|\r(?!\n))[ \t]*(?:\r\n|\r|\n)$/.test(closed)) return closed;
+        // The blank line repeats the line end before it, which it can't join into one, as an LF after a bare CR would
+        return closed + (closed.endsWith('\r\n') ? '\r\n' : closed.slice(-1));
     };
     const prefix = markdown.slice(0, at);
     const closed = separated(prefix);
@@ -87,8 +90,11 @@ export function planSlideInsertion(
     const nextCompanion = data.change(new Map(slides.map(slide => [slide.id, slide.record])));
     if (nextCompanion === null) return null;
     const at = after?.to ?? document.sections.at(-1)?.to ?? markdown.length;
-    const newline = markdown.includes('\r\n') ? '\r\n' : '\n';
-    const change = sourceInsertion(markdown, at, slides, newline);
+    const newline = fileLineEnd(markdown);
+    // A slide from a file with other line ends takes this file's, so the line end after it starts no blank line by joining
+    // its last one, as an LF after a CR would make one CRLF
+    const parts = slides.map(slide => ({ ...slide, markdown: withLineEnds(slide.markdown, newline) }));
+    const change = sourceInsertion(markdown, at, parts, newline);
     const proposed = markdown.slice(0, change.from) + change.insert + markdown.slice(change.to);
     const indexed = indexPresentation(proposed, bodyStart);
     const insertionIndex = after ? document.slides.indexOf(after) + 1 : 0;

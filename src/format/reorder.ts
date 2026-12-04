@@ -17,7 +17,7 @@
  */
 
 import { gatheredOrder, steppedOrder } from '../selection/list-selection.ts';
-import { indexPresentation } from './document.ts';
+import { fileLineEnd, indexPresentation } from './document.ts';
 import type { PresentationDocument } from './document.ts';
 import { terminateSourceBlock } from './payload.ts';
 
@@ -75,7 +75,7 @@ export function reorderSlideSource(
     while (next[last] === blocks[last]) last--;
     const from = blocks[first]!.from;
     const to = blocks[last]!.to;
-    const newline = markdown.includes('\r\n') ? '\r\n' : '\n';
+    const newline = fileLineEnd(markdown);
     const insert = next
         .slice(first, last + 1)
         .map((block, index) => {
