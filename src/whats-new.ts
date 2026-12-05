@@ -227,6 +227,9 @@ class WhatsNewModal extends Modal {
         // The notes are written in English only, so they keep its direction in a right-to-left interface
         const english = { dir: 'ltr', lang: 'en' };
         if (note.info) renderNoteText(section.createEl('p', { cls: 'markdownpoint-release-info', attr: english }), note.info);
+        // A release with no notes says so in the reader's language. The GitHub release says it in English
+        else if (!CATEGORIES.some(category => note[category.key]?.length))
+            section.createEl('p', { cls: 'markdownpoint-release-info', text: uiText.whatsNew.none });
         for (const category of CATEGORIES) {
             const items = note[category.key];
             if (!items?.length) continue;

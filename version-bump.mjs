@@ -33,8 +33,8 @@ versions[targetVersion] = minAppVersion;
 writeFileSync('versions.json', `${JSON.stringify(versions, null, 2)}\n`);
 
 // The release day goes into the version's entry in the release notes, so whoever writes the notes never picks it. A
-// version with no entry, as a nightly release of code with no notes has, gets one that says it has none. The release
-// script refuses a release by hand without an entry, and a bump whose entry has no date to replace
+// nightly release of code with no notes has no entry. It gets one with no notes here. The release script refuses a
+// release by hand without an entry, and a bump whose entry has no date to replace
 const now = new Date();
 const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(part => String(part).padStart(2, '0')).join('-');
 const releaseNotes = readFileSync(releaseNotesPath, 'utf8');

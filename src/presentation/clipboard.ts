@@ -29,7 +29,7 @@ import type { SlideData } from './slide-data.ts';
 import { SlideCopy } from './copy.ts';
 import type { SlideCopyResult } from './copy.ts';
 import type { PresentationReader } from './reader.ts';
-import { readEmbeddedTheme, readEmbeddedThemeOrChange } from './theme-reader.ts';
+import { readEmbeddedThemeOrChange } from './theme-reader.ts';
 import { ThemeArtworkMismatch, transferSlideFiles } from './transfer-files.ts';
 import type { TransferredSlides } from './transfer-files.ts';
 
@@ -140,11 +140,15 @@ export class PresentationClipboard extends Component {
                 const companion = snapshot && this.reader.companionFor(input.file, snapshot);
                 const metadata = companion && readJsonObject(companion);
                 if (!snapshot || !companion || !metadata || !this.current(context)) return;
-                const theme = await readEmbeddedTheme(this.app.vault, context.path, metadata, packet.theme.layouts.keys());
+                const theme = await readEmbeddedThemeOrChange(this.app.vault, context.path, metadata, packet.theme.layouts.keys());
                 if (!this.current(context)) return;
                 const origin = { vault: clipboardVaultId(this.app), path: context.path, presentationId: snapshot.id };
                 if (packet.origin.vault !== origin.vault) {
                     new Notice(uiText.slides.pasteVault);
+                    return;
+                }
+                if (theme === 'changed') {
+                    new Notice(uiText.slides.pasteChanged);
                     return;
                 }
                 if (!theme || !sameClipboardTheme(packet, theme)) {

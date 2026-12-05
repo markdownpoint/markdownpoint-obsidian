@@ -18,7 +18,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { readReleaseNotes } from './read-release-notes.js';
+import { noNotes, readReleaseNotes } from './read-release-notes.js';
 
 let releases;
 try {
@@ -47,7 +47,10 @@ const printSection = (title, items) => {
     console.log();
 };
 
-if (typeof release.info === 'string') console.log(`${convertMarkdown(release.info)}\n`);
+const kinds = ['new', 'improved', 'changed', 'fixed'];
+if (typeof release.info === 'string' && release.info) console.log(`${convertMarkdown(release.info)}\n`);
+// A release with no notes says so here and in the What's new dialog
+else if (!kinds.some(kind => Array.isArray(release[kind]) && release[kind].length > 0)) console.log(`${noNotes}\n`);
 
 printSection('New', release.new);
 printSection('Improved', release.improved);

@@ -24,6 +24,7 @@ import {
     getLatestReleaseNotes,
     getReleaseNotesForUpdate,
     normalizeVersion,
+    opensOnUpdate,
     shouldAutoDisplayReleaseNotesForUpdate
 } from '../src/release-notes.ts';
 import { SharedSettings } from '../src/settings/shared.ts';
@@ -43,7 +44,8 @@ test('a stored marker that is not a plain version is discarded', () => {
     for (const value of ['1.0.0-beta', 'latest', '', 7, null, undefined]) assert.equal(normalizeVersion(value), '', String(value));
 });
 
-test('releases are listed newest first with dates the dialog can read and notes, the newest at the manifest version or past it', () => {
+test('releases are listed newest first with dates the dialog can read and no blank notes, the newest at the manifest version or past it', () => {
+    assert.ok(typeof manifest === 'object' && manifest !== null && 'version' in manifest);
     const notes = getLatestReleaseNotes(50);
     const versions = notes.map(note => note.version);
     assert.deepEqual(
@@ -52,14 +54,23 @@ test('releases are listed newest first with dates the dialog can read and notes,
     );
     for (const note of notes) {
         assert.match(note.date, /^\d{4}-\d{2}-\d{2}$/, note.version);
-        // A release of code with no notes gets an entry that says so from its release (scripts/read-release-notes.js)
-        const said = [note.info, ...(note.new ?? []), ...(note.improved ?? []), ...(note.changed ?? []), ...(note.fixed ?? [])];
+        // A released entry may have no notes, as the release of code with none writes it (scripts/read-release-notes.js),
+        // but a note says something, and an entry written ahead of its release, which asks the nightly for it, has notes
+        const said = [
+            ...(note.info === undefined ? [] : [note.info]),
+            ...(note.new ?? []),
+            ...(note.improved ?? []),
+            ...(note.changed ?? []),
+            ...(note.fixed ?? [])
+        ];
         assert.ok(
-            said.some(text => text !== undefined && text.trim() !== ''),
-            `Give ${note.version} its notes, or delete its entry and the release says it has none`
+            said.every(text => text.trim() !== ''),
+            `Write ${note.version}'s blank note, or leave it out`
         );
+        if (compareVersions(note.version, String(manifest.version)) > 0) {
+            assert.ok(said.length > 0, `Give ${note.version} its notes, or delete its entry and the release says it has none`);
+        }
     }
-    assert.ok(typeof manifest === 'object' && manifest !== null && 'version' in manifest);
     // Earlier releases' entries may be gone, and the release needs only the entry of the version it releases
     assert.ok(versions[0] !== undefined && compareVersions(versions[0], String(manifest.version)) >= 0);
 });
@@ -141,6 +152,23 @@ test('a fix names its posts only by links to the feedback board at its end', () 
     );
 });
 
+test('a release opens the dialog by itself for its Info, or an item under New, Improved, or Changed, never for fixes alone or no notes', () => {
+    const release = { version: '1.0.0', date: '2026-12-05' };
+    const fix = 'The outline scrolls again. [#12](https://markdownpoint.com/feedback/12/)';
+    const opening = [
+        { info: 'Welcome.' },
+        { new: ['Slides.'] },
+        { improved: ['Faster.'] },
+        { changed: ['Moved.'] },
+        { changed: ['Moved.'], fixed: [fix] }
+    ];
+    const closed = [{}, { fixed: [fix] }, { info: '', new: [], improved: [], changed: [] }];
+    assert.deepEqual(
+        [...opening, ...closed].map(notes => opensOnUpdate({ ...release, ...notes })),
+        [...opening.map(() => true), ...closed.map(() => false)]
+    );
+});
+
 test('an upgrade shows the releases since the marker and none newer than the running version', () => {
     // The oldest release listed, since earlier releases' entries may be gone
     const oldest = getLatestReleaseNotes(50).at(-1);
@@ -150,7 +178,7 @@ test('an upgrade shows the releases since the marker and none newer than the run
         [oldest.version]
     );
     assert.deepEqual(getReleaseNotesForUpdate('0.9.0', '0.9.5'), []);
-    assert.equal(shouldAutoDisplayReleaseNotesForUpdate('0.9.0', oldest.version), oldest.showOnUpdate !== false);
+    assert.equal(shouldAutoDisplayReleaseNotesForUpdate('0.9.0', oldest.version), opensOnUpdate(oldest));
     assert.equal(shouldAutoDisplayReleaseNotesForUpdate(oldest.version, oldest.version), false);
 });
 

@@ -22,8 +22,7 @@ export const ru: Translations = {
     name: 'MarkdownPoint',
     outline: 'Структура',
     sidebar: 'Боковая панель',
-    sidebarDescription:
-        'Боковая панель, в которой отображается структура. Если вы используете Notebook Navigator, разместите структуру справа.',
+    sidebarDescription: 'Где показывать структуру. Если вы используете Notebook Navigator, выберите «Правая».',
     left: 'Левая',
     right: 'Правая',
     emptySlide: 'Слайд без названия',
@@ -138,6 +137,7 @@ export const ru: Translations = {
         improved: 'Улучшено',
         changed: 'Изменено',
         fixed: 'Исправлено',
+        none: 'Повышение стабильности и исправление ошибок.',
         close: 'Закрыть',
         section: 'Примечания к выпуску',
         setting: ({ version }: { version: string }) => `Что нового в MarkdownPoint ${version}`,
