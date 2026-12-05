@@ -22,8 +22,7 @@ export const fa: Translations = {
     name: 'MarkdownPoint',
     outline: 'نمای کلی',
     sidebar: 'نوار کناری',
-    sidebarDescription:
-        'نوار کناری‌ای که نمای کلی در آن نمایش داده می‌شود. اگر از Notebook Navigator استفاده می‌کنید، نمای کلی را در سمت راست بگذارید.',
+    sidebarDescription: 'محل نمایش نمای کلی. اگر از Notebook Navigator استفاده می‌کنید، «راست» را انتخاب کنید.',
     left: 'چپ',
     right: 'راست',
     emptySlide: 'اسلاید بی‌عنوان',
@@ -136,6 +135,7 @@ export const fa: Translations = {
         improved: 'بهبودیافته',
         changed: 'تغییریافته',
         fixed: 'رفع‌شده',
+        none: 'بهبود پایداری و رفع اشکال‌ها.',
         close: 'بستن',
         section: 'یادداشت‌های انتشار',
         setting: ({ version }: { version: string }) => `تازه‌های MarkdownPoint ${version}`,

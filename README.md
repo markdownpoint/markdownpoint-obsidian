@@ -112,7 +112,7 @@ The plugin sets no hotkeys, so assign your own under **Settings → Hotkeys**:
 
 The move commands work while the outline has focus.
 
-After an update, MarkdownPoint shows its release notes once. Turn this off with **Show release notes after updating**, or read them any time with **View release notes**.
+After an update that brings something new, MarkdownPoint shows its release notes once. Turn this off with **Show release notes after updating**, or read them any time with **View release notes**.
 
 Sidebar placement and open notes are stored on each device. Layout shortcuts, **Show images** and **Show release notes after updating** are plugin settings, and they sync when your vault syncs plugin settings.
 

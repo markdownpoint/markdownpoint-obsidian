@@ -31,92 +31,88 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
         credit: 'من تطوير Johan Sanneblad',
         messages: [
             {
-                headline: 'اكتب شرائحك بـ Markdown.',
-                subtext: 'اسحب النصوص والصور إلى حيث تريد.'
+                headline: 'اكتب شرائحك في Obsidian.',
+                subtext: 'ثم نسّقها وأضف الحركة في MarkdownPoint.'
             },
             {
-                headline: 'اصنع عروضك التقديمية مجانًا.',
-                subtext: 'المشاركة والتحرير المشترك مجانيان أيضًا.'
+                headline: 'عروض تقديمية جميلة مجانًا.',
+                subtext: 'لا اشتراك ولا إعلانات. مجاني فحسب.'
             },
             {
                 headline: 'كل عرض تقديمي مجلد على حاسوبك.',
-                subtext: 'لا تحتاج إلى حساب لإنشاء الشرائح.'
+                subtext: 'كل ما تصنعه ملكك.'
             },
             {
                 headline: 'أضف الحركة كما في Apple Motion.',
-                subtext: 'استخدم الإطارات المفتاحية والمسارات والتحويلات.'
+                subtext: 'بالإطارات المفتاحية والمسارات والتحويلات.'
             },
             {
-                headline: 'ضع نماذج ثلاثية الأبعاد على شرائحك.',
-                subtext: 'استورد ملف GLB أو glTF، أو ولّد نموذجًا باستخدام Meshy.'
+                headline: 'استخدم نماذج ثلاثية الأبعاد في شرائحك.',
+                subtext: 'استورد GLB أو glTF، أو ولّد نموذجًا بـ Meshy.'
             },
             {
-                headline: 'تعاون كما في Google Slides.',
-                subtext: 'شاهد مؤشرات الجميع وتعليقاتهم.'
+                headline: 'حرّر مع الآخرين في Dropbox أو OneDrive.',
+                subtext: 'في الوقت الفعلي مع المؤشرات والتعليقات.'
             },
             {
                 headline: 'شاهد نصوص كل الشرائح في مكان واحد.',
-                subtext: 'اختر «View › Outline» وحرّر النص بـ Markdown.'
+                subtext: 'اختر «View › Outline» وحرّر Markdown مباشرةً.'
             },
             {
-                headline: 'حاذِ العناصر في مكانها تلقائيًا.',
-                subtext: 'صُفّها حسب المسافات والأحجام والزوايا.'
+                headline: 'محاذاة تلقائية تعمل كما يجب.',
+                subtext: 'صُفّ العناصر حسب المسافات والأحجام والزوايا.'
             },
             {
-                headline: 'صدّر عرضك فيديو بدقة 4K.',
-                subtext: 'لا تحتاج إلى After Effects لتحريك الشرائح.'
+                headline: 'صدّر عروضك مقاطع فيديو بدقة 4K.',
+                subtext: 'مع الحركات والأصوات والموسيقى.'
             },
             {
-                headline: 'اجعل الشخصيات ثلاثية الأبعاد تمشي أو تركض.',
-                subtext: 'استخدم Meshy لبناء الهيكل والتحريك.'
+                headline: 'شخصيات ثلاثية الأبعاد تستطيع المشي والركض.',
+                subtext: 'استخدم Agent المدمج لتحريك أي عنصر.'
             },
             {
                 headline: 'ميّز الكلمات بـ ==علامات التساوي==.',
-                subtext: '**الغامق** و*المائل* يعملان كما في Obsidian.'
+                subtext: '**العريض** و*المائل* يعملان أيضًا.'
             },
             {
-                headline: 'ارسم مخططات من جدول أرقام.',
-                subtext: 'أعمدة أو أشرطة أو خطوط أو مخطط دائري أو عدّاد.'
+                headline: 'دعم كامل للمخططات والجداول.',
+                subtext: 'أعمدة وأشرطة وخطوط ومخططات دائرية والمزيد.'
             },
             {
-                headline: 'شارك عرضك كصفحة ويب.',
-                subtext: 'انشره على الإنترنت بحساب مجاني.'
+                headline: 'شارك عروضك كصفحات ويب.',
+                subtext: 'انشرها بحساب مجاني.'
             },
             {
-                headline: 'أضئ المشاهد ثلاثية الأبعاد كما يفعل Blender.',
-                subtext: 'أضواء نقطية واتجاهية وبقعية ومساحية مع ظلال.'
+                headline: 'إضاءة ثلاثية الأبعاد متقدمة مثل Blender.',
+                subtext: 'أضواء نقطية واتجاهية وبقعية ومساحية.'
             },
             {
                 headline: 'تتبّع عروضك في Git.',
-                subtext: 'العروض ملفات نصية بصيغة Markdown وJSON.'
+                subtext: 'العرض ملف MD وملف JSON.'
             },
             {
-                headline: 'تصفّح السمات دون مغادرة التطبيق.',
-                subtext: 'أضف سمة مجانية لتستخدمها في عرضك التالي.'
+                headline: 'ركّز على المحتوى دون تشتيت.',
+                subtext: 'حرّر في Obsidian، ورتّب في MarkdownPoint.'
             },
             {
-                headline: 'احفظ عروضك في مجلد متزامن.',
-                subtext: 'تعمل مع Dropbox وiCloud Drive وOneDrive.'
+                headline: 'دعم متقدم للسمات.',
+                subtext: 'اصنع سمتك الخاصة أو تصفّح المعرض على الإنترنت.'
             },
             {
-                headline: 'أجسام ثلاثية الأبعاد تسقط كأجسام صلبة.',
-                subtext: 'أسقِط الأجسام أو اقلبها أو كدّسها.'
+                headline: 'فيزياء مدمجة للأجسام الصلبة.',
+                subtext: 'اجعل مشاهدك ثلاثية الأبعاد تنبض بالحياة.'
             },
             {
-                headline: 'ملاحظات المتحدث بـ Markdown أيضًا.',
-                subtext: 'تُحفظ في ملف الشرائح نفسه.'
+                headline: 'عمليات متقدمة على الأشكال.',
+                subtext: 'وحّد أو اطرح أو قاطع أو استبعد الأشكال.'
             },
             {
-                headline: 'ادمج الأشكال لتصنع أشكالًا جديدة.',
-                subtext: 'وحّد أو اطرح أو قاطع أو استبعد.'
-            },
-            {
-                headline: 'ضع الكود على شرائحك.',
-                subtext: 'كتل الكود ملوّنة لـ 21 لغة برمجة.'
+                headline: 'دعم الكود وLaTeX وMermaid.',
+                subtext: 'كل ما تتوقعه من محرر Markdown.'
             },
             {
                 headline: 'مجاني للاستخدام الشخصي والتجاري.',
-                subtext: 'نزّله لـ Mac أو Windows.'
+                subtext: 'متاح لـ Mac أو Windows.'
             }
         ]
     },
@@ -125,92 +121,88 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
         credit: 'von Johan Sanneblad',
         messages: [
             {
-                headline: 'Schreib deine Folien in Markdown.',
-                subtext: 'Zieh Text und Bilder an die richtige Stelle.'
+                headline: 'Schreib deine Folien in Obsidian.',
+                subtext: 'Dann gestalte und animiere sie in MarkdownPoint.'
             },
             {
-                headline: 'Erstelle gratis Präsentationen.',
-                subtext: 'Auch Teilen und Zusammenarbeit sind gratis.'
+                headline: 'Schöne Präsentationen gratis.',
+                subtext: 'Kein Abo, keine Werbung. Einfach gratis.'
             },
             {
-                headline: 'Deine Folien liegen auf deinem Rechner.',
-                subtext: 'Du brauchst kein Konto, um Folien zu erstellen.'
+                headline: 'Jede Präsentation ist ein lokaler Ordner.',
+                subtext: 'Alles, was du erstellst, gehört dir.'
             },
             {
-                headline: 'Animiere wie mit Apple Motion.',
-                subtext: 'Nutze Keyframes, Pfade und Morphs.'
+                headline: 'Animiere wie in Apple Motion.',
+                subtext: 'Mit Keyframes, Pfaden und Morphs.'
             },
             {
-                headline: 'Bring 3D-Modelle auf deine Folien.',
-                subtext: 'Importiere GLB und glTF oder generiere mit Meshy.'
+                headline: 'Nutze 3D-Modelle auf deinen Folien.',
+                subtext: 'Importiere GLB oder glTF, oder generiere mit Meshy.'
             },
             {
-                headline: 'Arbeite zusammen wie in Google Slides.',
-                subtext: 'Du siehst alle Zeiger und Kommentare.'
+                headline: 'Bearbeite live in Dropbox oder OneDrive.',
+                subtext: 'Mit Zeigern und Kommentaren der anderen.'
             },
             {
                 headline: 'Sieh alle Folientexte an einem Ort.',
-                subtext: 'Öffne die Gliederung und bearbeite in Markdown.'
+                subtext: 'Öffne die Gliederung, bearbeite Markdown direkt.'
             },
             {
-                headline: 'Lass Objekte einrasten.',
+                headline: 'Einrasten, das einfach funktioniert.',
                 subtext: 'Ausrichten nach Abstand, Größe und Winkel.'
             },
             {
-                headline: 'Exportiere deine Folien als 4K-Video.',
-                subtext: 'Zum Animieren brauchst du kein After Effects.'
+                headline: 'Exportiere Präsentationen als 4K-Videos.',
+                subtext: 'Mit Animationen, Tönen und Musik.'
             },
             {
-                headline: 'Lass 3D-Figuren gehen oder rennen.',
-                subtext: 'Nutze Meshy für Rigging und Animation.'
+                headline: '3D-Figuren, die gehen und laufen können.',
+                subtext: 'Animiere jedes Objekt mit dem eingebauten Agent.'
             },
             {
                 headline: 'Markieren mit ==Gleichheitszeichen==.',
-                subtext: '**Fett** und *kursiv* gehen genau wie in Obsidian.'
+                subtext: '**Fett** und *kursiv* gehen auch.'
             },
             {
-                headline: 'Zeichne Diagramme aus Zahlentabellen.',
-                subtext: 'Säulen, Balken, Linien, Kreis oder Zähler.'
+                headline: 'Diagramme und Tabellen voll unterstützt.',
+                subtext: 'Säulen, Balken, Linien, Kreisdiagramme und mehr.'
             },
             {
-                headline: 'Teile Präsentationen per Link.',
-                subtext: 'Stell sie mit einem Gratis-Konto online.'
+                headline: 'Teile Präsentationen als Webseiten.',
+                subtext: 'Veröffentliche sie mit einem Gratis-Account.'
             },
             {
-                headline: 'Beleuchte 3D-Szenen wie in Blender.',
-                subtext: 'Punkt, Spot, Fläche, gerichtetes Licht mit Schatten.'
+                headline: 'Erweiterte 3D-Beleuchtung wie in Blender.',
+                subtext: 'Punktlicht, gerichtetes Licht, Spot- und Flächenlicht.'
             },
             {
                 headline: 'Verwalte deine Präsentationen in Git.',
-                subtext: 'Es sind Markdown- und JSON-Textdateien.'
+                subtext: 'Eine Präsentation ist eine MD- und eine JSON-Datei.'
             },
             {
-                headline: 'Stöbere in Themes direkt in der App.',
-                subtext: 'Füge Gratis-Themes für neue Präsentationen hinzu.'
+                headline: 'Konzentrier dich ungestört auf den Inhalt.',
+                subtext: 'In Obsidian bearbeiten, in MarkdownPoint anordnen.'
             },
             {
-                headline: 'Nutze einen synchronisierten Ordner.',
-                subtext: 'Dropbox, iCloud Drive und OneDrive funktionieren.'
+                headline: 'Erweiterte Unterstützung für Themen.',
+                subtext: 'Erstelle eigene oder durchsuche die Online-Galerie.'
             },
             {
-                headline: 'Gib 3D-Objekten Starrkörperphysik.',
-                subtext: 'Lass Objekte fallen, kippen oder sich stapeln.'
+                headline: 'Eingebaute Starrkörperphysik.',
+                subtext: 'Bring Leben in deine 3D-Szenen.'
             },
             {
-                headline: 'Sprechernotizen sind auch Markdown.',
-                subtext: 'Sie stehen in derselben Datei wie die Folien.'
+                headline: 'Erweiterte Formoperationen.',
+                subtext: 'Verbinde, subtrahiere, überschneide, schließ aus.'
             },
             {
-                headline: 'Kombiniere Formen zu neuen.',
-                subtext: 'Vereinen, abziehen, schneiden oder ausschließen.'
-            },
-            {
-                headline: 'Zeig Code auf deinen Folien.',
-                subtext: 'Code wird in 21 Sprachen hervorgehoben.'
+                headline: 'Code, LaTeX und Mermaid unterstützt.',
+                subtext: 'Alles, was du von einem Markdown-Editor erwartest.'
             },
             {
                 headline: 'Privat und beruflich gratis.',
-                subtext: 'Lade es für Mac oder Windows herunter.'
+                subtext: 'Verfügbar für Mac oder Windows.'
             }
         ]
     },
@@ -219,92 +211,88 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
         credit: 'by Johan Sanneblad',
         messages: [
             {
-                headline: 'Write your slides in Markdown.',
-                subtext: 'Drag text and images where you want them.'
+                headline: 'Write your slides in Obsidian.',
+                subtext: 'Then lay out and animate in MarkdownPoint.'
             },
             {
-                headline: 'Make presentations for free.',
-                subtext: 'Sharing and editing together are free too.'
+                headline: 'Beautiful presentations for free.',
+                subtext: 'No subscription, no ads. Just free.'
             },
             {
-                headline: 'Each presentation is a local folder.',
-                subtext: 'You don’t need an account to make slides.'
+                headline: 'Every presentation is a local folder.',
+                subtext: 'You own everything you create.'
             },
             {
-                headline: 'Animate like Apple Motion.',
-                subtext: 'Use keyframes, paths, and morphs.'
+                headline: 'Animate like in Apple Motion.',
+                subtext: 'With keyframes, paths, and morphs.'
             },
             {
-                headline: 'Put 3D models on your slides.',
-                subtext: 'Import a GLB or glTF, or generate one with Meshy.'
+                headline: 'Use 3D models in your slides.',
+                subtext: 'Import GLB or glTF, or generate one with Meshy.'
             },
             {
-                headline: 'Collaborate like Google Slides.',
-                subtext: 'See everyone’s pointer and comments.'
+                headline: 'Edit together in Dropbox or OneDrive.',
+                subtext: 'Real-time with pointers and comments.'
             },
             {
                 headline: 'See every slide’s text in one place.',
-                subtext: 'Choose “View › Outline” and edit the Markdown.'
+                subtext: 'View outline and edit Markdown directly.'
             },
             {
-                headline: 'Snap objects into place.',
-                subtext: 'Line them up by spacing, size, and angle.'
+                headline: 'Snapping that just works.',
+                subtext: 'Line up by spacing, size, and angle.'
             },
             {
-                headline: 'Export your presentation as a 4K video.',
-                subtext: 'You don’t need After Effects to animate the slides.'
+                headline: 'Export presentations as 4K videos.',
+                subtext: 'With animations, sounds and music.'
             },
             {
-                headline: 'Make 3D characters walk or run.',
-                subtext: 'Use Meshy for rigging and animation.'
+                headline: '3D characters that can walk and run.',
+                subtext: 'Use the built-in agent to animate any object.'
             },
             {
                 headline: 'Highlight words with ==equal signs==.',
-                subtext: '**Bold** and *italic* work as they do in Obsidian.'
+                subtext: '**Bold** and *italic* work fine too.'
             },
             {
-                headline: 'Draw charts from a table of numbers.',
-                subtext: 'Columns, bars, lines, a pie, or a counter.'
+                headline: 'Full support for charts and tables.',
+                subtext: 'Columns, bars, lines, pie charts and more.'
             },
             {
-                headline: 'Share a presentation as a web page.',
-                subtext: 'Publish it online with a free account.'
+                headline: 'Share presentations as web pages.',
+                subtext: 'Publish them with a free account.'
             },
             {
-                headline: 'Light 3D scenes the way Blender does.',
-                subtext: 'Point, directional, spot, and area lights with shadows.'
+                headline: 'Advanced 3D lighting like Blender.',
+                subtext: 'Point, directional, spot, and area lights.'
             },
             {
                 headline: 'Track your presentations in Git.',
-                subtext: 'They’re Markdown and JSON text files.'
+                subtext: 'A presentation is an MD file and a JSON file.'
             },
             {
-                headline: 'Browse themes without leaving the app.',
-                subtext: 'Add a free theme for your next presentation.'
+                headline: 'Focus on content without distractions.',
+                subtext: 'Edit in Obsidian, arrange in MarkdownPoint.'
             },
             {
-                headline: 'Keep presentations in a synced folder.',
-                subtext: 'Dropbox, iCloud Drive, and OneDrive all work.'
+                headline: 'Advanced theming support.',
+                subtext: 'Build your own or browse the online gallery.'
             },
             {
-                headline: 'Let 3D objects fall with rigid-body physics.',
-                subtext: 'Drop, tip, or pile objects.'
+                headline: 'Rigid-body physics built-in.',
+                subtext: 'Make your 3D scenes come alive.'
             },
             {
-                headline: 'Presenter notes are Markdown too.',
-                subtext: 'They’re saved in the same file as the slides.'
+                headline: 'Advanced shape operations.',
+                subtext: 'Unite, subtract, intersect, or exclude shapes.'
             },
             {
-                headline: 'Combine shapes into new ones.',
-                subtext: 'Unite, subtract, intersect, or exclude.'
-            },
-            {
-                headline: 'Put code on your slides.',
-                subtext: 'Code blocks are highlighted in 21 languages.'
+                headline: 'Code, LaTeX and Mermaid support.',
+                subtext: 'Everything you expect from a Markdown editor.'
             },
             {
                 headline: 'Free for personal and commercial use.',
-                subtext: 'Download it for Mac or Windows.'
+                subtext: 'Available for Mac or Windows.'
             }
         ]
     },
@@ -313,92 +301,88 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
         credit: 'por Johan Sanneblad',
         messages: [
             {
-                headline: 'Escribe tus diapositivas en Markdown.',
-                subtext: 'Arrastra textos e imágenes adonde quieras.'
+                headline: 'Escribe tus diapositivas en Obsidian.',
+                subtext: 'Luego maqueta y anima en MarkdownPoint.'
             },
             {
-                headline: 'Crea presentaciones gratis.',
-                subtext: 'Compartir y colaborar también es gratis.'
+                headline: 'Presentaciones bonitas, gratis.',
+                subtext: 'Sin suscripción ni anuncios. Gratis, sin más.'
             },
             {
-                headline: 'Tus diapos están en tu ordenador.',
-                subtext: 'No necesitas una cuenta para crear diapos.'
+                headline: 'Cada presentación es una carpeta local.',
+                subtext: 'Todo lo que creas es tuyo.'
             },
             {
                 headline: 'Anima como en Apple Motion.',
-                subtext: 'Usa fotogramas clave, trayectorias y morphs.'
+                subtext: 'Con fotogramas clave, trayectorias y morphs.'
             },
             {
-                headline: 'Pon modelos 3D en tus diapositivas.',
-                subtext: 'Importa un GLB o glTF, o genera uno con Meshy.'
+                headline: 'Usa modelos 3D en tus diapositivas.',
+                subtext: 'Importa GLB o glTF, o genera uno con Meshy.'
             },
             {
-                headline: 'Colabora como en Google Slides.',
-                subtext: 'Ve los punteros y comentarios de todos.'
+                headline: 'Edita con otros en Dropbox o OneDrive.',
+                subtext: 'En tiempo real con punteros y comentarios.'
             },
             {
                 headline: 'Ve todo el texto en un solo lugar.',
-                subtext: 'Abre el esquema y edita el texto en Markdown.'
+                subtext: 'Abre el esquema y edita el Markdown directamente.'
             },
             {
-                headline: 'Ajusta los objetos a su sitio.',
-                subtext: 'Alinéalos por espaciado, tamaño y ángulo.'
+                headline: 'Ajuste magnético sin complicaciones.',
+                subtext: 'Alinea por espaciado, tamaño y ángulo.'
             },
             {
-                headline: 'Exporta tu presentación en vídeo 4K.',
-                subtext: 'No necesitas After Effects para animarla.'
+                headline: 'Exporta presentaciones en vídeo 4K.',
+                subtext: 'Con animaciones, sonidos y música.'
             },
             {
                 headline: 'Personajes 3D que caminan y corren.',
-                subtext: 'Usa Meshy para el rigging y la animación.'
+                subtext: 'Anima cualquier objeto con el agente integrado.'
             },
             {
                 headline: 'Resalta con ==signos de igual==.',
-                subtext: '**Negrita** y *cursiva* van como en Obsidian.'
+                subtext: '**Negrita** y *cursiva* también funcionan bien.'
             },
             {
-                headline: 'Dibuja gráficas de tablas de números.',
-                subtext: 'Columnas, barras, líneas, sectores o un contador.'
+                headline: 'Compatibilidad total con gráficas y tablas.',
+                subtext: 'Columnas, barras, líneas, sectores y más.'
             },
             {
-                headline: 'Comparte tus diapos con un enlace.',
-                subtext: 'Publícalas en línea con una cuenta gratis.'
+                headline: 'Comparte presentaciones en la web.',
+                subtext: 'Publícalas con una cuenta gratis.'
             },
             {
-                headline: 'Ilumina escenas 3D como en Blender.',
-                subtext: 'Luz direccional, de punto, foco y área con sombras.'
+                headline: 'Iluminación 3D avanzada como Blender.',
+                subtext: 'Luces de tipo punto, direccional, foco y área.'
             },
             {
                 headline: 'Versiona tus presentaciones con Git.',
-                subtext: 'Son archivos de texto Markdown y JSON.'
+                subtext: 'Una presentación es un archivo MD y otro JSON.'
             },
             {
-                headline: 'Explora temas sin salir de la app.',
-                subtext: 'Añade un tema gratis para tu próxima presentación.'
+                headline: 'Céntrate en el contenido sin distracciones.',
+                subtext: 'Edita en Obsidian, organiza en MarkdownPoint.'
             },
             {
-                headline: 'Usa una carpeta sincronizada.',
-                subtext: 'Funcionan Dropbox, iCloud Drive y OneDrive.'
+                headline: 'Funciones avanzadas de temas.',
+                subtext: 'Crea el tuyo o explora la galería en línea.'
             },
             {
-                headline: 'Simula física de cuerpos rígidos en 3D.',
-                subtext: 'Deja caer, vuelca o apila objetos.'
+                headline: 'Física de cuerpos rígidos integrada.',
+                subtext: 'Da vida a tus escenas 3D.'
             },
             {
-                headline: 'Las notas del orador son Markdown.',
-                subtext: 'Se guardan en el mismo archivo que las diapos.'
+                headline: 'Operaciones avanzadas con figuras.',
+                subtext: 'Unir, restar, intersecar o excluir figuras.'
             },
             {
-                headline: 'Combina formas para crear otras nuevas.',
-                subtext: 'Une, resta, interseca o excluye.'
-            },
-            {
-                headline: 'Pon código en tus diapositivas.',
-                subtext: 'El código se resalta en 21 lenguajes.'
+                headline: 'Compatible con código, LaTeX y Mermaid.',
+                subtext: 'Todo lo que esperas de un editor de Markdown.'
             },
             {
                 headline: 'Gratis para uso personal y comercial.',
-                subtext: 'Descárgalo para Mac o Windows.'
+                subtext: 'Disponible para Mac o Windows.'
             }
         ]
     },
@@ -407,92 +391,88 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
         credit: 'ساختهٔ Johan Sanneblad',
         messages: [
             {
-                headline: 'اسلایدهایتان را با Markdown بنویسید.',
-                subtext: 'متن و تصاویر را به هر جا که می‌خواهید بکشید.'
+                headline: 'اسلایدهایتان را در Obsidian بنویسید.',
+                subtext: 'سپس در MarkdownPoint چیدمان و متحرک‌سازی کنید.'
             },
             {
-                headline: 'رایگان ارائه بسازید.',
-                subtext: 'اشتراک‌گذاری و ویرایش گروهی هم رایگان است.'
+                headline: 'ارائه‌های زیبا به‌رایگان.',
+                subtext: 'نه اشتراکی، نه تبلیغی. کاملاً رایگان.'
             },
             {
                 headline: 'هر ارائه یک پوشه روی رایانهٔ شماست.',
-                subtext: 'برای ساختن اسلاید به حساب کاربری نیاز ندارید.'
+                subtext: 'هر چه می‌سازید مال خودتان است.'
             },
             {
                 headline: 'مثل Apple Motion متحرک‌سازی کنید.',
-                subtext: 'از کی‌فریم، مسیر و مورف استفاده کنید.'
+                subtext: 'با کی‌فریم، مسیر و مورف.'
             },
             {
-                headline: 'مدل‌های سه‌بعدی را روی اسلایدها بگذارید.',
-                subtext: 'یک فایل GLB یا glTF وارد کنید یا با Meshy یکی تولید کنید.'
+                headline: 'از مدل‌های سه‌بعدی در اسلایدها استفاده کنید.',
+                subtext: 'فایل GLB یا glTF وارد کنید یا با Meshy یکی تولید کنید.'
             },
             {
-                headline: 'مثل Google Slides همکاری کنید.',
-                subtext: 'نشانگر و نظرهای همه را می‌بینید.'
+                headline: 'در Dropbox یا OneDrive با هم ویرایش کنید.',
+                subtext: 'هم‌زمان، با نشانگرها و نظرها.'
             },
             {
                 headline: 'متن همهٔ اسلایدها را یکجا ببینید.',
-                subtext: 'View > Outline را باز کنید و با Markdown ویرایش کنید.'
+                subtext: 'در View > Outline مستقیم Markdown را ویرایش کنید.'
             },
             {
-                headline: 'اشیا را سر جایشان بچسبانید.',
-                subtext: 'آن‌ها را بر اساس فاصله، اندازه و زاویه تراز کنید.'
+                headline: 'چسبیدنی که بی‌دردسر کار می‌کند.',
+                subtext: 'بر اساس فاصله، اندازه و زاویه تراز کنید.'
             },
             {
-                headline: 'از ارائه‌تان ویدیوی 4K خروجی بگیرید.',
-                subtext: 'برای متحرک‌سازی اسلایدها به After Effects نیاز ندارید.'
+                headline: 'از ارائه‌ها ویدیوی 4K خروجی بگیرید.',
+                subtext: 'با انیمیشن‌ها، صداها و موسیقی.'
             },
             {
                 headline: 'شخصیت‌های سه‌بعدی راه می‌روند و می‌دوند.',
-                subtext: 'برای ریگ‌کردن و متحرک‌سازی از Meshy استفاده کنید.'
+                subtext: 'با Agent داخلی هر شیئی را متحرک کنید.'
             },
             {
                 headline: 'کلمه‌ها را با ==علامت مساوی== هایلایت کنید.',
-                subtext: '**پررنگ** و *ایتالیک* درست مثل Obsidian کار می‌کنند.'
+                subtext: '**درشت‌نویس** و *کج‌نویس* هم به‌خوبی کار می‌کنند.'
             },
             {
-                headline: 'از یک جدول اعداد نمودار رسم کنید.',
-                subtext: 'ستونی، میله‌ای، خطی، دایره‌ای یا شمارنده.'
+                headline: 'پشتیبانی کامل از نمودار و جدول.',
+                subtext: 'ستونی، میله‌ای، خطی، دایره‌ای و انواع دیگر.'
             },
             {
                 headline: 'ارائه را به‌صورت صفحهٔ وب به اشتراک بگذارید.',
-                subtext: 'با یک حساب رایگان آن را آنلاین منتشر کنید.'
+                subtext: 'با یک حساب رایگان منتشر کنید.'
             },
             {
-                headline: 'صحنهٔ سه‌بعدی را مثل Blender نورپردازی کنید.',
-                subtext: 'نورهای نقطه‌ای، جهت‌دار، نورافکن و سطحی با سایه.'
+                headline: 'نورپردازی پیشرفتهٔ سه‌بعدی مثل Blender.',
+                subtext: 'نورهای نقطه‌ای، جهت‌دار، نورافکن و سطحی.'
             },
             {
                 headline: 'ارائه‌هایتان را با Git مدیریت کنید.',
-                subtext: 'ارائه‌ها فایل‌های متنی Markdown و JSON هستند.'
+                subtext: 'هر ارائه یک فایل MD و یک فایل JSON است.'
             },
             {
-                headline: 'تم‌ها را بدون خروج از برنامه مرور کنید.',
-                subtext: 'یک تم رایگان برای ارائهٔ بعدی‌تان اضافه کنید.'
+                headline: 'بدون حواس‌پرتی روی محتوا تمرکز کنید.',
+                subtext: 'در Obsidian ویرایش کنید، در MarkdownPoint بچینید.'
             },
             {
-                headline: 'ارائه‌هایتان را در یک پوشهٔ همگام نگه دارید.',
-                subtext: 'Dropbox، iCloud Drive و OneDrive همه کار می‌کنند.'
+                headline: 'پشتیبانی پیشرفته از پوسته‌ها.',
+                subtext: 'پوستهٔ خودتان را بسازید یا گالری آنلاین را مرور کنید.'
             },
             {
-                headline: 'اشیای سه‌بعدی مثل اجسام صلب می‌افتند.',
-                subtext: 'اشیا را بیندازید، واژگون کنید یا روی هم بچینید.'
+                headline: 'فیزیک اجسام صلب در خود برنامه.',
+                subtext: 'صحنه‌های سه‌بعدی‌تان را زنده کنید.'
             },
             {
-                headline: 'یادداشت‌های سخنران هم Markdown هستند.',
-                subtext: 'در همان فایل اسلایدها ذخیره می‌شوند.'
+                headline: 'عملیات پیشرفته روی شکل‌ها.',
+                subtext: 'ادغام، تفریق، اشتراک یا استثنای شکل‌ها.'
             },
             {
-                headline: 'شکل‌ها را ترکیب کنید و شکل تازه بسازید.',
-                subtext: 'ادغام، تفریق، اشتراک یا استثنا.'
-            },
-            {
-                headline: 'کد را روی اسلایدها بگذارید.',
-                subtext: 'بلوک‌های کد در ۲۱ زبان رنگ‌بندی نحوی دارند.'
+                headline: 'پشتیبانی از کد، LaTeX و Mermaid.',
+                subtext: 'هر آنچه از یک ویرایشگر Markdown انتظار دارید.'
             },
             {
                 headline: 'رایگان برای استفادهٔ شخصی و تجاری.',
-                subtext: 'نسخهٔ Mac یا Windows را دانلود کنید.'
+                subtext: 'برای Mac یا Windows موجود است.'
             }
         ]
     },
@@ -501,92 +481,88 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
         credit: 'par Johan Sanneblad',
         messages: [
             {
-                headline: 'Écrivez vos diapos en Markdown.',
-                subtext: 'Glissez textes et images là où vous voulez.'
+                headline: 'Écrivez vos diapos dans Obsidian.',
+                subtext: 'Puis mettez en page et animez dans MarkdownPoint.'
             },
             {
-                headline: 'Créez des présentations gratuitement.',
-                subtext: 'Partage et collaboration sont aussi gratuits.'
+                headline: 'De belles présentations, gratuitement.',
+                subtext: 'Ni abonnement ni pub. Tout simplement gratuit.'
             },
             {
                 headline: 'Chaque présentation est un dossier local.',
-                subtext: 'Créez des diapos sans aucun compte.'
+                subtext: 'Tout ce que vous créez vous appartient.'
             },
             {
-                headline: 'Animez comme avec Apple Motion.',
-                subtext: 'Utilisez keyframes, tracés et morphs.'
+                headline: 'Animez comme dans Apple Motion.',
+                subtext: 'Avec images clés, tracés et morphs.'
             },
             {
-                headline: 'Mettez des modèles 3D sur vos diapos.',
+                headline: 'Utilisez des modèles 3D dans vos diapos.',
                 subtext: 'Importez un GLB ou glTF, ou générez avec Meshy.'
             },
             {
-                headline: 'Collaborez comme sur Google Slides.',
-                subtext: 'Voyez les curseurs et commentaires de chacun.'
+                headline: 'Collaborez dans Dropbox ou OneDrive.',
+                subtext: 'En temps réel, avec pointeurs et commentaires.'
             },
             {
                 headline: 'Voyez tout le texte en un seul endroit.',
-                subtext: 'Ouvrez la structure et modifiez-la en Markdown.'
+                subtext: 'Dans la structure, modifiez directement le Markdown.'
             },
             {
-                headline: 'Aimantez les objets à leur place.',
+                headline: 'Un magnétisme qui marche tout seul.',
                 subtext: 'Alignez par espacement, taille et angle.'
             },
             {
                 headline: 'Exportez vos présentations en vidéo 4K.',
-                subtext: 'Pas besoin d’After Effects pour les animer.'
+                subtext: 'Avec animations, sons et musique.'
             },
             {
-                headline: 'Faites marcher des personnages 3D.',
-                subtext: 'Utilisez Meshy pour le rigging et l’animation.'
+                headline: 'Personnages 3D qui marchent et courent.',
+                subtext: 'Animez tout objet avec Agent, intégré à l’app.'
             },
             {
                 headline: 'Surlignez avec des ==signes égal==.',
-                subtext: '**Gras** et *italique* sont comme dans Obsidian.'
+                subtext: '**Gras** et *italique* fonctionnent aussi.'
             },
             {
-                headline: 'Tracez un graphique d’après un tableau.',
-                subtext: 'Colonnes, barres, courbes, secteurs ou compteur.'
+                headline: 'Graphiques et tableaux entièrement gérés.',
+                subtext: 'Colonnes, barres, courbes, secteurs et plus encore.'
             },
             {
-                headline: 'Partagez une présentation par lien.',
-                subtext: 'Publiez-la en ligne avec un compte gratuit.'
+                headline: 'Partagez vos présentations en pages web.',
+                subtext: 'Publiez-les avec un compte gratuit.'
             },
             {
-                headline: 'Éclairez vos scènes 3D comme Blender.',
-                subtext: 'Point, directionnelle, spot et surface avec ombres.'
+                headline: 'Éclairage 3D avancé comme dans Blender.',
+                subtext: 'Lumières point, directionnelle, spot et surface.'
             },
             {
                 headline: 'Versionnez vos présentations avec Git.',
-                subtext: 'Ce sont des fichiers texte Markdown et JSON.'
+                subtext: 'Une présentation est un fichier MD et un JSON.'
             },
             {
-                headline: 'Parcourez les thèmes sans quitter l’app.',
-                subtext: 'Ajoutez un thème gratuit aux présentations à venir.'
+                headline: 'Restez concentré sur le contenu.',
+                subtext: 'Obsidian pour écrire, MarkdownPoint pour agencer.'
             },
             {
-                headline: 'Utilisez un dossier synchronisé.',
-                subtext: 'Dropbox, iCloud Drive et OneDrive fonctionnent.'
+                headline: 'Prise en charge avancée des thèmes.',
+                subtext: 'Créez le vôtre ou parcourez la galerie en ligne.'
             },
             {
-                headline: 'Faites tomber des corps rigides en 3D.',
-                subtext: 'Lâchez, basculez ou empilez des objets.'
+                headline: 'Physique des corps rigides intégrée.',
+                subtext: 'Donnez vie à vos scènes 3D.'
             },
             {
-                headline: 'Vos notes d’orateur sont en Markdown.',
-                subtext: 'Elles sont dans le même fichier que les diapos.'
+                headline: 'Opérations avancées sur les figures.',
+                subtext: 'Unir, soustraire, croiser ou exclure des figures.'
             },
             {
-                headline: 'Combinez des formes en une seule.',
-                subtext: 'Union, soustraction, intersection ou exclusion.'
-            },
-            {
-                headline: 'Mettez du code sur vos diapos.',
-                subtext: 'Les blocs de code sont colorés en 21 langages.'
+                headline: 'Code, LaTeX et Mermaid pris en charge.',
+                subtext: 'Tout ce que vous attendez d’un éditeur Markdown.'
             },
             {
                 headline: 'Gratuit pour un usage perso et pro.',
-                subtext: 'Téléchargez-le pour Mac ou Windows.'
+                subtext: 'Disponible pour Mac ou Windows.'
             }
         ]
     },
@@ -595,92 +571,88 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
         credit: 'oleh Johan Sanneblad',
         messages: [
             {
-                headline: 'Tulis slide Anda dalam Markdown.',
-                subtext: 'Seret teks dan gambar ke posisi yang Anda mau.'
+                headline: 'Tulis slide Anda di Obsidian.',
+                subtext: 'Lalu tata dan animasikan di MarkdownPoint.'
             },
             {
-                headline: 'Buat presentasi secara gratis.',
-                subtext: 'Berbagi dan mengedit bersama juga gratis.'
+                headline: 'Presentasi indah secara gratis.',
+                subtext: 'Tanpa langganan, tanpa iklan. Gratis saja.'
             },
             {
-                headline: 'Presentasi tersimpan di komputer Anda.',
-                subtext: 'Anda tidak perlu akun untuk membuat slide.'
+                headline: 'Setiap presentasi adalah folder lokal.',
+                subtext: 'Semua yang Anda buat adalah milik Anda.'
             },
             {
-                headline: 'Buat animasi ala Apple Motion.',
-                subtext: 'Gunakan keyframe, jalur, dan morph.'
+                headline: 'Buat animasi seperti di Apple Motion.',
+                subtext: 'Dengan keyframe, jalur, dan morph.'
             },
             {
-                headline: 'Taruh model 3D di slide Anda.',
+                headline: 'Gunakan model 3D di slide Anda.',
                 subtext: 'Impor GLB atau glTF, atau hasilkan dengan Meshy.'
             },
             {
-                headline: 'Berkolaborasi ala Google Slides.',
-                subtext: 'Lihat pointer dan komentar semua orang.'
+                headline: 'Edit bersama di Dropbox atau OneDrive.',
+                subtext: 'Secara real-time dengan pointer dan komentar.'
             },
             {
                 headline: 'Lihat teks semua slide di satu tempat.',
-                subtext: 'Buka View > Outline dan edit sebagai Markdown.'
+                subtext: 'Buka View > Outline dan edit Markdown langsung.'
             },
             {
-                headline: 'Tempelkan objek tepat di tempatnya.',
+                headline: 'Snap yang berfungsi tanpa repot.',
                 subtext: 'Rapikan berdasarkan jarak, ukuran, dan sudut.'
             },
             {
                 headline: 'Ekspor presentasi sebagai video 4K.',
-                subtext: 'Tidak perlu After Effects untuk animasinya.'
+                subtext: 'Dengan animasi, suara, dan musik.'
             },
             {
-                headline: 'Buat karakter 3D berjalan atau berlari.',
-                subtext: 'Gunakan Meshy untuk rigging dan animasi.'
+                headline: 'Karakter 3D yang bisa berjalan dan berlari.',
+                subtext: 'Animasikan objek apa pun dengan Agent bawaan.'
             },
             {
                 headline: 'Sorot dengan ==tanda sama dengan==.',
-                subtext: '**Tebal** dan *miring* sama seperti di Obsidian.'
+                subtext: '**Tebal** dan *miring* juga berfungsi.'
             },
             {
-                headline: 'Gambar grafik dari tabel angka.',
-                subtext: 'Kolom, batang, garis, pai, atau penghitung.'
+                headline: 'Dukungan penuh untuk grafik dan tabel.',
+                subtext: 'Kolom, batang, garis, grafik pai, dan lainnya.'
             },
             {
                 headline: 'Bagikan presentasi sebagai halaman web.',
-                subtext: 'Terbitkan online dengan akun gratis.'
+                subtext: 'Terbitkan dengan akun gratis.'
             },
             {
-                headline: 'Terangi adegan 3D seperti di Blender.',
-                subtext: 'Cahaya titik, terarah, sorot, dan area berbayang.'
+                headline: 'Pencahayaan 3D lanjutan seperti Blender.',
+                subtext: 'Cahaya titik, terarah, sorot, dan area.'
             },
             {
                 headline: 'Lacak presentasi Anda di Git.',
-                subtext: 'Presentasi berupa file teks Markdown dan JSON.'
+                subtext: 'Presentasi berupa satu file MD dan satu file JSON.'
             },
             {
-                headline: 'Jelajahi tema di dalam aplikasi.',
-                subtext: 'Tambahkan tema gratis untuk presentasi berikutnya.'
+                headline: 'Fokus pada konten tanpa gangguan.',
+                subtext: 'Edit di Obsidian, tata di MarkdownPoint.'
             },
             {
-                headline: 'Simpan presentasi di folder tersinkron.',
-                subtext: 'Bisa dengan Dropbox, iCloud Drive, atau OneDrive.'
+                headline: 'Dukungan tema lanjutan.',
+                subtext: 'Buat tema sendiri atau telusuri galeri online.'
             },
             {
-                headline: 'Objek 3D jatuh dengan fisika benda tegar.',
-                subtext: 'Jatuhkan, robohkan, atau tumpuk objek.'
+                headline: 'Fisika benda tegar bawaan.',
+                subtext: 'Hidupkan adegan 3D Anda.'
             },
             {
-                headline: 'Catatan pembicara juga Markdown.',
-                subtext: 'Tersimpan di file yang sama dengan slide.'
+                headline: 'Operasi bentuk lanjutan.',
+                subtext: 'Satukan, kurangi, iris, atau kecualikan bentuk.'
             },
             {
-                headline: 'Gabungkan bentuk menjadi bentuk baru.',
-                subtext: 'Satukan, kurangi, iris, atau kecualikan.'
-            },
-            {
-                headline: 'Tampilkan kode di slide Anda.',
-                subtext: 'Blok kode disorot untuk 21 bahasa.'
+                headline: 'Dukungan kode, LaTeX, dan Mermaid.',
+                subtext: 'Semua yang Anda harapkan dari editor Markdown.'
             },
             {
                 headline: 'Gratis untuk pribadi dan komersial.',
-                subtext: 'Unduh untuk Mac atau Windows.'
+                subtext: 'Tersedia untuk Mac atau Windows.'
             }
         ]
     },
@@ -689,92 +661,88 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
         credit: 'di Johan Sanneblad',
         messages: [
             {
-                headline: 'Scrivi le tue slide in Markdown.',
-                subtext: 'Trascina testi e immagini dove vuoi.'
+                headline: 'Scrivi le tue slide in Obsidian.',
+                subtext: 'Poi impagina e anima in MarkdownPoint.'
             },
             {
-                headline: 'Crea presentazioni gratis.',
-                subtext: 'Anche condividere e modificare insieme è gratis.'
+                headline: 'Belle presentazioni gratis.',
+                subtext: 'Niente abbonamento né pubblicità. Gratis e basta.'
             },
             {
-                headline: 'Le tue slide sono cartelle sul computer.',
-                subtext: 'Non ti serve un account per creare slide.'
+                headline: 'Ogni presentazione è una cartella locale.',
+                subtext: 'Tutto ciò che crei è tuo.'
             },
             {
                 headline: 'Anima come in Apple Motion.',
-                subtext: 'Usa keyframe, tracciati e morph.'
+                subtext: 'Con keyframe, tracciati e morph.'
             },
             {
-                headline: 'Metti modelli 3D nelle tue slide.',
-                subtext: 'Importa un GLB o glTF, o generane uno con Meshy.'
+                headline: 'Usa modelli 3D nelle tue slide.',
+                subtext: 'Importa GLB o glTF, o generane uno con Meshy.'
             },
             {
-                headline: 'Collabora come su Google Slides.',
-                subtext: 'Vedi i puntatori e i commenti di tutti.'
+                headline: 'Modifica in gruppo su Dropbox o OneDrive.',
+                subtext: 'In tempo reale con puntatori e commenti.'
             },
             {
                 headline: 'Vedi tutto il testo in un unico posto.',
-                subtext: 'Apri View > Outline e modificalo in Markdown.'
+                subtext: 'Modifica il Markdown direttamente in View > Outline.'
             },
             {
-                headline: 'Aggancia gli oggetti al posto giusto.',
-                subtext: 'Allineali per spaziatura, dimensione e angolo.'
+                headline: 'Aggancio che funziona e basta.',
+                subtext: 'Allinea per spaziatura, dimensione e angolo.'
             },
             {
-                headline: 'Esporta la presentazione in video 4K.',
-                subtext: 'Per animare le slide non ti serve After Effects.'
+                headline: 'Esporta le presentazioni in video 4K.',
+                subtext: 'Con animazioni, suoni e musica.'
             },
             {
-                headline: 'Fai camminare o correre personaggi 3D.',
-                subtext: 'Usa Meshy per rigging e animazione.'
+                headline: 'Personaggi 3D che camminano e corrono.',
+                subtext: 'Usa l’Agent integrato per animare qualsiasi oggetto.'
             },
             {
                 headline: 'Evidenzia con i ==segni di uguale==.',
-                subtext: '**Grassetto** e *corsivo* vanno come in Obsidian.'
+                subtext: 'Anche **grassetto** e *corsivo* funzionano bene.'
             },
             {
-                headline: 'Crea grafici da una tabella di numeri.',
-                subtext: 'Colonne, barre, linee, una torta o un contatore.'
+                headline: 'Supporto completo per grafici e tabelle.',
+                subtext: 'Colonne, barre, linee, grafici a torta e altro.'
             },
             {
-                headline: 'Condividi la presentazione sul web.',
-                subtext: 'Pubblicala online con un account gratuito.'
+                headline: 'Condividi presentazioni come pagine web.',
+                subtext: 'Pubblicale con un account gratuito.'
             },
             {
-                headline: 'Illumina le scene 3D come fa Blender.',
-                subtext: 'Luci puntiformi, direzionali, spot e d’area con ombre.'
+                headline: 'Illuminazione 3D avanzata come Blender.',
+                subtext: 'Luci puntiformi, direzionali, spot e d’area.'
             },
             {
                 headline: 'Versiona le presentazioni con Git.',
-                subtext: 'Sono file di testo Markdown e JSON.'
+                subtext: 'Una presentazione è un file MD e un file JSON.'
             },
             {
-                headline: 'Sfoglia i temi senza uscire dall’app.',
-                subtext: 'Aggiungi un tema gratis alla prossima presentazione.'
+                headline: 'Dedicati al contenuto senza distrazioni.',
+                subtext: 'Modifica in Obsidian, impagina in MarkdownPoint.'
             },
             {
-                headline: 'Usa una cartella sincronizzata.',
-                subtext: 'Dropbox, iCloud Drive e OneDrive funzionano.'
+                headline: 'Supporto avanzato per i temi.',
+                subtext: 'Crea il tuo o sfoglia la galleria online.'
             },
             {
-                headline: 'Oggetti 3D che cadono come corpi rigidi.',
-                subtext: 'Fai cadere, ribalta o impila oggetti.'
+                headline: 'Fisica dei corpi rigidi integrata.',
+                subtext: 'Dai vita alle tue scene 3D.'
             },
             {
-                headline: 'Le note del relatore sono in Markdown.',
-                subtext: 'Stanno nello stesso file delle slide.'
+                headline: 'Operazioni avanzate sulle forme.',
+                subtext: 'Unisci, sottrai, interseca o escludi forme.'
             },
             {
-                headline: 'Combina forme per crearne di nuove.',
-                subtext: 'Unisci, sottrai, interseca o escludi.'
-            },
-            {
-                headline: 'Metti del codice nelle tue slide.',
-                subtext: 'Il codice è evidenziato in 21 linguaggi.'
+                headline: 'Supporto per codice, LaTeX e Mermaid.',
+                subtext: 'Tutto ciò che ti aspetti da un editor Markdown.'
             },
             {
                 headline: 'Gratis per uso personale e commerciale.',
-                subtext: 'Scaricala per Mac o Windows.'
+                subtext: 'Disponibile per Mac o Windows.'
             }
         ]
     },
@@ -783,92 +751,88 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
         credit: '作者：Johan Sanneblad',
         messages: [
             {
-                headline: 'スライドは Markdown で書けます。',
-                subtext: 'テキストや画像はドラッグで動かせます。'
+                headline: 'スライドは Obsidian で書けます。',
+                subtext: 'あとは MarkdownPoint で配置して動かします。'
             },
             {
-                headline: 'プレゼンを無料で作れます。',
-                subtext: '共有も共同編集も無料です。'
+                headline: '美しいプレゼンを無料で。',
+                subtext: 'サブスクも広告もなし。シンプルに無料です。'
             },
             {
                 headline: 'プレゼンはパソコン上のフォルダです。',
-                subtext: 'スライド作成にアカウントは要りません。'
+                subtext: '作ったものはすべてあなたのものです。'
             },
             {
                 headline: 'Apple Motion のように動かせます。',
-                subtext: 'キーフレーム、パス、モーフを使えます。'
+                subtext: 'キーフレーム、パス、モーフで。'
             },
             {
-                headline: 'スライドに 3D モデルを置けます。',
+                headline: 'スライドで 3D モデルを使えます。',
                 subtext: 'GLB や glTF を読み込むか、Meshy で生成します。'
             },
             {
-                headline: 'Google Slides のように共同編集できます。',
-                subtext: 'みんなのポインターとコメントが見えます。'
+                headline: 'Dropbox か OneDrive で共同編集できます。',
+                subtext: 'リアルタイムで、ポインタとコメント付き。'
             },
             {
                 headline: '全スライドのテキストを一覧できます。',
-                subtext: '“表示 › アウトライン”では Markdown で書けます。'
+                subtext: '“表示 › アウトライン”で Markdown を直接編集。'
             },
             {
-                headline: 'オブジェクトをスナップで配置できます。',
+                headline: 'ちゃんと効くスナップ。',
                 subtext: '間隔、サイズ、角度で揃います。'
             },
             {
-                headline: 'プレゼンを 4K 動画で書き出せます。',
-                subtext: 'アニメーションに After Effects は要りません。'
+                headline: 'プレゼンを 4K ムービーで書き出せます。',
+                subtext: 'アニメーション、オーディオ、音楽付きで。'
             },
             {
-                headline: '3D キャラクターが歩いて走ります。',
-                subtext: 'リギングとアニメーションには Meshy を使います。'
+                headline: '歩けて走れる 3D キャラクター。',
+                subtext: '内蔵エージェントで何でも動かせます。'
             },
             {
                 headline: '==等号== でハイライトできます。',
-                subtext: '**太字** と *斜体* も Obsidian と同じです。'
+                subtext: '**ボールド** と *イタリック* も使えます。'
             },
             {
-                headline: '数値の表からグラフを描けます。',
-                subtext: '縦棒、横棒、折れ線、円、カウンターが使えます。'
+                headline: 'グラフと表に完全対応。',
+                subtext: '縦棒、横棒、折れ線、円グラフなど。'
             },
             {
-                headline: 'プレゼンをリンクで共有できます。',
-                subtext: '無料アカウントでウェブに公開できます。'
+                headline: 'プレゼンをウェブページで共有できます。',
+                subtext: '無料アカウントで公開できます。'
             },
             {
-                headline: 'Blender のように 3D シーンを照らせます。',
-                subtext: 'ポイント、指向性、スポット、エリアライトと影。'
+                headline: 'Blender のような高度な 3D 照明。',
+                subtext: 'ポイント、指向性、スポット、エリアライト。'
             },
             {
                 headline: 'プレゼンを Git で管理できます。',
-                subtext: 'Markdown と JSON のテキストファイルです。'
+                subtext: 'プレゼンは MD ファイルと JSON ファイルです。'
             },
             {
-                headline: 'アプリを離れずにテーマを探せます。',
-                subtext: '次のプレゼン用に無料テーマを追加できます。'
+                headline: '気が散らずに内容に集中できます。',
+                subtext: 'Obsidian で編集、MarkdownPoint で配置。'
             },
             {
-                headline: 'プレゼンは同期フォルダに置けます。',
-                subtext: 'Dropbox、iCloud Drive、OneDrive で使えます。'
+                headline: '高度なテーマ機能。',
+                subtext: '自作するか、オンラインギャラリーをブラウズ。'
             },
             {
-                headline: '3D に剛体物理演算を使えます。',
-                subtext: 'オブジェクトを落とし、倒し、積み上げます。'
+                headline: '剛体物理演算を内蔵。',
+                subtext: '3D シーンを生き生きと動かせます。'
             },
             {
-                headline: '発表者ノートも Markdown です。',
-                subtext: 'スライドと同じファイルに保存されます。'
+                headline: '高度な図形操作。',
+                subtext: '図形を結合、減算、交差、除外できます。'
             },
             {
-                headline: '図形を組み合わせて新しい形を作れます。',
-                subtext: '結合、型抜き、交差、中マドが使えます。'
-            },
-            {
-                headline: 'スライドにコードを載せられます。',
-                subtext: 'コードは21言語でハイライトされます。'
+                headline: 'コード、LaTeX、Mermaid に対応。',
+                subtext: 'Markdown エディタに期待するものはすべて。'
             },
             {
                 headline: '個人でも商用でも無料です。',
-                subtext: 'Mac 版か Windows 版をダウンロードできます。'
+                subtext: 'Mac と Windows に対応。'
             }
         ]
     },
@@ -877,92 +841,88 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
         credit: '제작: Johan Sanneblad',
         messages: [
             {
-                headline: '슬라이드를 Markdown으로 쓰세요.',
-                subtext: '텍스트와 이미지는 원하는 곳으로 드래그하세요.'
+                headline: '슬라이드를 Obsidian에서 쓰세요.',
+                subtext: '그 후 MarkdownPoint에서 배치하고 애니메이션하세요.'
             },
             {
-                headline: '프레젠테이션을 무료로 만드세요.',
-                subtext: '공유와 공동 작업도 무료입니다.'
+                headline: '아름다운 프레젠테이션을 무료로.',
+                subtext: '구독도 광고도 없습니다. 그냥 무료입니다.'
             },
             {
                 headline: '프레젠테이션은 컴퓨터 속 폴더 하나입니다.',
-                subtext: '슬라이드를 만드는 데 계정이 필요 없습니다.'
+                subtext: '만든 것은 모두 본인의 것입니다.'
             },
             {
-                headline: 'Apple Motion처럼 애니메이션을 만드세요.',
-                subtext: '키프레임, 경로, 모핑을 사용할 수 있습니다.'
+                headline: 'Apple Motion에서처럼 애니메이션하세요.',
+                subtext: '키프레임, 패스, 모프로.'
             },
             {
-                headline: '슬라이드에 3D 모델을 넣으세요.',
+                headline: '슬라이드에서 3D 모델을 사용하세요.',
                 subtext: 'GLB나 glTF를 가져오거나 Meshy로 생성하세요.'
             },
             {
-                headline: 'Google Slides처럼 공동 작업하세요.',
-                subtext: '모두의 포인터와 댓글이 보입니다.'
+                headline: 'Dropbox나 OneDrive에서 함께 편집하세요.',
+                subtext: '포인터와 주석이 보이는 실시간 편집.'
             },
             {
                 headline: '모든 슬라이드의 글을 한곳에서 보세요.',
-                subtext: '‘보기 › 개요’를 선택하고 Markdown으로 편집하세요.'
+                subtext: '‘보기 › 개요’를 선택하고 Markdown을 직접 편집하세요.'
             },
             {
-                headline: '개체를 제자리에 스냅하세요.',
+                headline: '제대로 작동하는 스냅.',
                 subtext: '간격, 크기, 각도에 맞춰 정렬됩니다.'
             },
             {
                 headline: '프레젠테이션을 4K 동영상으로 내보내세요.',
-                subtext: '애니메이션에 After Effects가 필요 없습니다.'
+                subtext: '애니메이션, 사운드, 음악과 함께.'
             },
             {
-                headline: '3D 캐릭터를 걷거나 뛰게 하세요.',
-                subtext: '리깅과 애니메이션에는 Meshy를 사용하세요.'
+                headline: '걷고 달릴 수 있는 3D 캐릭터.',
+                subtext: '내장 에이전트로 어떤 대상체든 애니메이션하세요.'
             },
             {
                 headline: '==등호==로 감싸면 하이라이트됩니다.',
-                subtext: '**굵게**와 *기울임*도 Obsidian과 같습니다.'
+                subtext: '**볼드체**와 *이탤릭체*도 잘 됩니다.'
             },
             {
-                headline: '숫자 표로 차트를 그리세요.',
-                subtext: '세로형 막대, 가로형 막대, 선, 원형 또는 카운터.'
+                headline: '차트와 표 완벽 지원.',
+                subtext: '세로형 막대, 가로형 막대, 선, 원형 차트 등.'
             },
             {
                 headline: '프레젠테이션을 웹 페이지로 공유하세요.',
-                subtext: '무료 계정으로 웹에 게시할 수 있습니다.'
+                subtext: '무료 계정으로 게시하세요.'
             },
             {
-                headline: 'Blender처럼 3D 장면에 조명을 비추세요.',
-                subtext: '포인트, 디렉셔널, 스폿, 영역 조명과 그림자.'
+                headline: 'Blender 같은 고급 3D 조명.',
+                subtext: '포인트, 디렉셔널, 스폿, 영역 조명.'
             },
             {
                 headline: '프레젠테이션을 Git으로 관리하세요.',
-                subtext: 'Markdown과 JSON 텍스트 파일입니다.'
+                subtext: '프레젠테이션은 MD 파일과 JSON 파일입니다.'
             },
             {
-                headline: '앱 안에서 테마를 둘러보세요.',
-                subtext: '다음 프레젠테이션에 쓸 무료 테마를 추가하세요.'
+                headline: '방해 없이 내용에 집중하세요.',
+                subtext: '편집은 Obsidian에서, 배치는 MarkdownPoint에서.'
             },
             {
-                headline: '프레젠테이션을 동기화 폴더에 두세요.',
-                subtext: 'Dropbox, iCloud Drive, OneDrive 모두 됩니다.'
+                headline: '고급 테마 지원.',
+                subtext: '직접 만들거나 온라인 갤러리를 둘러보세요.'
             },
             {
-                headline: '3D 개체를 강체 물리로 낙하시키세요.',
-                subtext: '개체를 떨어뜨리고, 넘어뜨리고, 쌓으세요.'
+                headline: '강체 물리 내장.',
+                subtext: '3D 장면이 살아 움직이게 하세요.'
             },
             {
-                headline: '발표자 노트도 Markdown입니다.',
-                subtext: '슬라이드와 같은 파일에 저장됩니다.'
+                headline: '고급 도형 연산.',
+                subtext: '도형 합치기, 빼기, 교차 또는 제외.'
             },
             {
-                headline: '도형을 결합해 새 도형을 만드세요.',
-                subtext: '합집합, 빼기, 교집합, 제외를 쓸 수 있습니다.'
-            },
-            {
-                headline: '슬라이드에 코드를 넣으세요.',
-                subtext: '코드 블록은 21개 언어의 구문 강조를 지원합니다.'
+                headline: '코드, LaTeX, Mermaid 지원.',
+                subtext: 'Markdown 편집기에 기대하는 모든 것.'
             },
             {
                 headline: '개인용과 상업용 모두 무료입니다.',
-                subtext: 'Mac 또는 Windows용으로 내려받으세요.'
+                subtext: 'Mac 또는 Windows에서 사용할 수 있습니다.'
             }
         ]
     },
@@ -971,92 +931,88 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
         credit: 'door Johan Sanneblad',
         messages: [
             {
-                headline: 'Schrijf je slides in Markdown.',
-                subtext: 'Sleep tekst en afbeeldingen waar je ze wilt.'
+                headline: 'Schrijf je slides in Obsidian.',
+                subtext: 'Daarna opmaken en animeren in MarkdownPoint.'
             },
             {
-                headline: 'Maak gratis presentaties.',
-                subtext: 'Delen en samen bewerken zijn ook gratis.'
+                headline: 'Mooie presentaties, gratis.',
+                subtext: 'Geen abonnement, geen reclame. Gewoon gratis.'
             },
             {
-                headline: 'Je slides zijn mappen op je computer.',
-                subtext: 'Je hebt geen account nodig voor slides.'
+                headline: 'Elke presentatie is een lokale map.',
+                subtext: 'Alles wat je maakt is van jou.'
             },
             {
                 headline: 'Animeer zoals in Apple Motion.',
-                subtext: 'Gebruik keyframes, paden en morphs.'
+                subtext: 'Met keyframes, paden en morphs.'
             },
             {
-                headline: 'Zet 3D-modellen op je slides.',
-                subtext: 'Importeer een GLB of glTF, of gebruik Meshy.'
+                headline: 'Gebruik 3D-modellen in je slides.',
+                subtext: 'Importeer GLB of glTF, of genereer met Meshy.'
             },
             {
-                headline: 'Werk samen zoals in Google Slides.',
-                subtext: 'Zie ieders cursor en reacties.'
+                headline: 'Bewerk samen in Dropbox of OneDrive.',
+                subtext: 'Realtime met cursors en reacties.'
             },
             {
                 headline: 'Zie alle slidetekst op één plek.',
-                subtext: 'Open View > Outline en bewerk in Markdown.'
+                subtext: 'Open View > Outline en bewerk de Markdown direct.'
             },
             {
-                headline: 'Snap objecten op hun plek.',
-                subtext: 'Lijn ze uit op afstand, grootte en hoek.'
+                headline: 'Snapfunctie die gewoon werkt.',
+                subtext: 'Uitlijnen op afstand, grootte en hoek.'
             },
             {
-                headline: 'Exporteer je presentatie als 4K-video.',
-                subtext: 'Je hebt geen After Effects nodig om te animeren.'
+                headline: 'Exporteer presentaties als 4K-video’s.',
+                subtext: 'Met animaties, geluiden en muziek.'
             },
             {
-                headline: 'Laat 3D-personages lopen of rennen.',
-                subtext: 'Gebruik Meshy voor rigging en animatie.'
+                headline: '3D-personages die lopen en rennen.',
+                subtext: 'Animeer elk object met de ingebouwde Agent.'
             },
             {
                 headline: 'Markeer met ==isgelijktekens==.',
-                subtext: '**Vet** en *cursief* werken zoals in Obsidian.'
+                subtext: '**Vet** en *cursief* werken ook prima.'
             },
             {
-                headline: 'Teken grafieken uit een getallentabel.',
-                subtext: 'Kolommen, staven, lijnen, een cirkel of een teller.'
+                headline: 'Grafieken en tabellen geheel ondersteund.',
+                subtext: 'Kolommen, staven, lijnen, cirkeldiagrammen en meer.'
             },
             {
-                headline: 'Deel een presentatie als webpagina.',
-                subtext: 'Zet hem online met een gratis account.'
+                headline: 'Deel presentaties als webpagina’s.',
+                subtext: 'Publiceer ze met een gratis account.'
             },
             {
-                headline: 'Belicht 3D-scènes zoals in Blender.',
-                subtext: 'Punt-, richtings-, spot- en vlaklicht met schaduw.'
+                headline: 'Geavanceerd 3D-licht zoals in Blender.',
+                subtext: 'Punt-, richtings-, spot- en vlaklicht.'
             },
             {
                 headline: 'Beheer je presentaties in Git.',
-                subtext: 'Het zijn Markdown- en JSON-tekstbestanden.'
+                subtext: 'Een presentatie is een MD- en een JSON-bestand.'
             },
             {
-                headline: 'Blader door thema’s in de app.',
-                subtext: 'Voeg een gratis thema toe voor je presentatie.'
+                headline: 'Focus op de inhoud zonder afleiding.',
+                subtext: 'Bewerken in Obsidian, opmaken in MarkdownPoint.'
             },
             {
-                headline: 'Gebruik een gesynchroniseerde map.',
-                subtext: 'Dropbox, iCloud Drive en OneDrive werken.'
+                headline: 'Geavanceerde thema-ondersteuning.',
+                subtext: 'Maak er zelf een of blader door de online galerij.'
             },
             {
-                headline: '3D-objecten vallen als starre lichamen.',
-                subtext: 'Laat objecten vallen, kantelen en opstapelen.'
+                headline: 'Ingebouwde fysica voor starre lichamen.',
+                subtext: 'Breng je 3D-scènes tot leven.'
             },
             {
-                headline: 'Sprekersnotities zijn ook Markdown.',
-                subtext: 'Ze staan in hetzelfde bestand als de slides.'
+                headline: 'Geavanceerde vormbewerkingen.',
+                subtext: 'Vormen verenigen, aftrekken, snijden of uitsluiten.'
             },
             {
-                headline: 'Combineer vormen tot nieuwe vormen.',
-                subtext: 'Verenigen, aftrekken, snijden of uitsluiten.'
-            },
-            {
-                headline: 'Zet code op je slides.',
-                subtext: 'Code krijgt syntaxiskleuring in 21 talen.'
+                headline: 'Code, LaTeX en Mermaid ondersteund.',
+                subtext: 'Alles wat je van een Markdown-editor verwacht.'
             },
             {
                 headline: 'Gratis voor privé en zakelijk gebruik.',
-                subtext: 'Download het voor Mac of Windows.'
+                subtext: 'Beschikbaar voor Mac of Windows.'
             }
         ]
     },
@@ -1065,92 +1021,88 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
         credit: 'od Johana Sanneblada',
         messages: [
             {
-                headline: 'Pisz slajdy w Markdown.',
-                subtext: 'Przeciągaj tekst i obrazy tam, gdzie chcesz.'
+                headline: 'Pisz slajdy w Obsidian.',
+                subtext: 'Potem układaj i animuj w MarkdownPoint.'
             },
             {
-                headline: 'Twórz prezentacje za darmo.',
-                subtext: 'Udostępnianie i wspólna edycja też są darmowe.'
+                headline: 'Piękne prezentacje za darmo.',
+                subtext: 'Bez abonamentu, bez reklam. Po prostu za darmo.'
             },
             {
-                headline: 'Prezentacja to folder na komputerze.',
-                subtext: 'Do tworzenia slajdów nie potrzebujesz konta.'
+                headline: 'Każda prezentacja to lokalny folder.',
+                subtext: 'Wszystko, co tworzysz, jest twoje.'
             },
             {
                 headline: 'Animuj jak w Apple Motion.',
-                subtext: 'Używaj klatek kluczowych, ścieżek i morfingu.'
+                subtext: 'Z klatkami kluczowymi, ścieżkami i morfingiem.'
             },
             {
-                headline: 'Umieść modele 3D na slajdach.',
-                subtext: 'Zaimportuj plik GLB lub glTF albo użyj Meshy.'
+                headline: 'Używaj modeli 3D na slajdach.',
+                subtext: 'Importuj GLB lub glTF albo generuj w Meshy.'
             },
             {
-                headline: 'Współpracuj jak w Google Slides.',
-                subtext: 'Widzisz kursory i komentarze wszystkich.'
+                headline: 'Edytuj wspólnie w Dropbox lub OneDrive.',
+                subtext: 'Na żywo z kursorami i komentarzami.'
             },
             {
                 headline: 'Cały tekst slajdów w jednym miejscu.',
-                subtext: 'Wybierz „View › Outline” i edytuj tekst w Markdown.'
+                subtext: 'W „View › Outline” edytuj Markdown bezpośrednio.'
             },
             {
-                headline: 'Przyciągaj obiekty na miejsce.',
-                subtext: 'Wyrównuj je według odstępów, rozmiaru i kąta.'
+                headline: 'Przyciąganie, które po prostu działa.',
+                subtext: 'Wyrównuj według odstępów, rozmiaru i kąta.'
             },
             {
-                headline: 'Eksportuj prezentację jako wideo 4K.',
-                subtext: 'Do animacji nie potrzebujesz After Effects.'
+                headline: 'Eksportuj prezentacje jako wideo 4K.',
+                subtext: 'Z animacjami, dźwiękami i muzyką.'
             },
             {
-                headline: 'Postacie 3D chodzą i biegają.',
-                subtext: 'Użyj Meshy do riggingu i animacji.'
+                headline: 'Postacie 3D, które chodzą i biegają.',
+                subtext: 'Animuj dowolny obiekt z wbudowanym Agentem.'
             },
             {
                 headline: 'Wyróżniaj słowa ==znakami równości==.',
-                subtext: '**Pogrubienie** i *kursywa* są jak w Obsidian.'
+                subtext: '**Pogrubienie** i *kursywa* też działają dobrze.'
             },
             {
-                headline: 'Rysuj wykresy z tabeli liczb.',
-                subtext: 'Kolumny, słupki, linie, wykres kołowy lub licznik.'
+                headline: 'Pełna obsługa wykresów i tabel.',
+                subtext: 'Kolumny, słupki, linie, wykresy kołowe i inne.'
             },
             {
-                headline: 'Udostępnij prezentację linkiem.',
-                subtext: 'Opublikuj ją online z darmowym kontem.'
+                headline: 'Udostępnij prezentacje jako strony WWW.',
+                subtext: 'Opublikuj je z darmowym kontem.'
             },
             {
-                headline: 'Oświetlaj sceny 3D jak w Blenderze.',
-                subtext: 'Cztery rodzaje źródeł światła z cieniami.'
+                headline: 'Zaawansowane światło 3D jak z Blendera.',
+                subtext: 'Punktowe, kierunkowe, stożkowe i obszarowe.'
             },
             {
                 headline: 'Śledź zmiany prezentacji w Git.',
-                subtext: 'Prezentacje to pliki tekstowe Markdown i JSON.'
+                subtext: 'Prezentacja to plik MD i plik JSON.'
             },
             {
-                headline: 'Przeglądaj motywy w aplikacji.',
-                subtext: 'Dodaj darmowy motyw do następnej prezentacji.'
+                headline: 'Skup się na treści bez rozpraszaczy.',
+                subtext: 'Edytuj w Obsidian, układaj w MarkdownPoint.'
             },
             {
-                headline: 'Trzymaj prezentacje w chmurze.',
-                subtext: 'Działa z Dropbox, iCloud Drive i OneDrive.'
+                headline: 'Zaawansowana obsługa motywów.',
+                subtext: 'Stwórz własny albo przeglądaj galerię online.'
             },
             {
-                headline: 'Obiekty 3D spadają jak bryły sztywne.',
-                subtext: 'Upuszczaj, przewracaj i układaj obiekty.'
+                headline: 'Wbudowana fizyka brył sztywnych.',
+                subtext: 'Ożyw swoje sceny 3D.'
             },
             {
-                headline: 'Notatki prelegenta to też Markdown.',
-                subtext: 'Są zapisane w tym samym pliku co slajdy.'
-            },
-            {
-                headline: 'Łącz kształty w nowe formy.',
+                headline: 'Zaawansowane operacje na kształtach.',
                 subtext: 'Suma, różnica, część wspólna lub wykluczenie.'
             },
             {
-                headline: 'Umieść kod na slajdach.',
-                subtext: 'Bloki kodu są podświetlane w 21 językach.'
+                headline: 'Obsługa kodu, LaTeX i Mermaid.',
+                subtext: 'Wszystko, czego oczekujesz od edytora Markdown.'
             },
             {
                 headline: 'Darmowy w domu i w pracy.',
-                subtext: 'Pobierz na Mac lub Windows.'
+                subtext: 'Dostępny na Mac lub Windows.'
             }
         ]
     },
@@ -1159,92 +1111,88 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
         credit: 'por Johan Sanneblad',
         messages: [
             {
-                headline: 'Escreva diapositivos em Markdown.',
-                subtext: 'Arraste texto e imagens para onde quiser.'
+                headline: 'Escreva os diapositivos no Obsidian.',
+                subtext: 'Depois, faça o layout e anime no MarkdownPoint.'
             },
             {
-                headline: 'Crie apresentações gratuitamente.',
-                subtext: 'Partilhar e editar em conjunto também é gratuito.'
+                headline: 'Apresentações bonitas, de graça.',
+                subtext: 'Sem subscrição, sem anúncios. Grátis e pronto.'
             },
             {
-                headline: 'Tudo fica guardado no seu computador.',
-                subtext: 'Não precisa de conta para criar diapositivos.'
+                headline: 'Cada apresentação é uma pasta local.',
+                subtext: 'Tudo o que cria é seu.'
             },
             {
                 headline: 'Anime como no Apple Motion.',
-                subtext: 'Use keyframes, trajetórias e morphs.'
+                subtext: 'Com keyframes, trajetórias e morphs.'
             },
             {
-                headline: 'Ponha modelos 3D nos diapositivos.',
-                subtext: 'Importe um GLB ou glTF, ou gere um com o Meshy.'
+                headline: 'Use modelos 3D nos diapositivos.',
+                subtext: 'Importe GLB ou glTF, ou gere um com o Meshy.'
             },
             {
-                headline: 'Colabore como no Google Slides.',
-                subtext: 'Veja os ponteiros e comentários de todos.'
+                headline: 'Edite em equipa no Dropbox ou OneDrive.',
+                subtext: 'Em tempo real com ponteiros e comentários.'
             },
             {
                 headline: 'Veja todo o texto num só sítio.',
-                subtext: 'Abra View > Outline e edite em Markdown.'
+                subtext: 'Abra View > Outline e edite Markdown diretamente.'
             },
             {
-                headline: 'Encaixe objetos no lugar certo.',
-                subtext: 'Alinhe-os por espaçamento, tamanho e ângulo.'
+                headline: 'Encaixe que simplesmente funciona.',
+                subtext: 'Alinhe por espaçamento, tamanho e ângulo.'
             },
             {
-                headline: 'Exporte a apresentação em vídeo 4K.',
-                subtext: 'Não precisa do After Effects para a animar.'
+                headline: 'Exporte apresentações em vídeo 4K.',
+                subtext: 'Com animações, sons e música.'
             },
             {
                 headline: 'Personagens 3D que andam e correm.',
-                subtext: 'Use o Meshy para rigging e animação.'
+                subtext: 'Use o Agent integrado para animar qualquer objeto.'
             },
             {
                 headline: 'Realce com ==sinais de igual==.',
-                subtext: '**Negrito** e *itálico* são como no Obsidian.'
+                subtext: '**Negrito** e *itálico* também funcionam bem.'
             },
             {
-                headline: 'Desenhe gráficos a partir de tabelas.',
-                subtext: 'Colunas, barras, linhas, uma tarte ou um contador.'
+                headline: 'Suporte completo para gráficos e tabelas.',
+                subtext: 'Colunas, barras, linhas, gráficos de tarte e outros.'
             },
             {
-                headline: 'Partilhe com uma ligação.',
-                subtext: 'Publique-a online com uma conta gratuita.'
+                headline: 'Partilhe apresentações na web.',
+                subtext: 'Publique-as com uma conta gratuita.'
             },
             {
-                headline: 'Ilumine cenas 3D como no Blender.',
-                subtext: 'Luzes ponto, direcionais, foco e área com sombras.'
+                headline: 'Iluminação 3D avançada como no Blender.',
+                subtext: 'Luzes ponto, direcionais, foco e área.'
             },
             {
                 headline: 'Controle versões no Git.',
-                subtext: 'São ficheiros de texto Markdown e JSON.'
+                subtext: 'Uma apresentação é um ficheiro MD e outro JSON.'
             },
             {
-                headline: 'Explore temas sem sair da aplicação.',
-                subtext: 'Adicione um tema gratuito às novas apresentações.'
+                headline: 'Foque-se no conteúdo sem distrações.',
+                subtext: 'Edite no Obsidian, faça o layout no MarkdownPoint.'
             },
             {
-                headline: 'Guarde tudo numa pasta sincronizada.',
-                subtext: 'Funciona com Dropbox, iCloud Drive e OneDrive.'
+                headline: 'Suporte avançado a temas.',
+                subtext: 'Crie o seu ou procure na galeria online.'
             },
             {
-                headline: 'Objetos 3D caem como corpos rígidos.',
-                subtext: 'Deixe cair, tombe ou empilhe objetos.'
+                headline: 'Física de corpos rígidos integrada.',
+                subtext: 'Dê vida às suas cenas 3D.'
             },
             {
-                headline: 'As notas do orador são Markdown.',
-                subtext: 'Ficam no mesmo ficheiro que os diapositivos.'
+                headline: 'Operações avançadas com formas.',
+                subtext: 'Una, subtraia, intersete ou exclua formas.'
             },
             {
-                headline: 'Combine formas para criar novas.',
-                subtext: 'Una, subtraia, intersete ou exclua.'
-            },
-            {
-                headline: 'Ponha código nos seus diapositivos.',
-                subtext: 'O código é realçado em 21 linguagens.'
+                headline: 'Suporte para código, LaTeX e Mermaid.',
+                subtext: 'Tudo o que espera de um editor de Markdown.'
             },
             {
                 headline: 'Gratuito para uso pessoal e comercial.',
-                subtext: 'Descarregue-o para Mac ou Windows.'
+                subtext: 'Disponível para Mac ou Windows.'
             }
         ]
     },
@@ -1253,92 +1201,88 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
         credit: 'por Johan Sanneblad',
         messages: [
             {
-                headline: 'Escreva seus slides em Markdown.',
-                subtext: 'Arraste textos e imagens para onde quiser.'
+                headline: 'Escreva seus slides no Obsidian.',
+                subtext: 'Depois, organize e anime no MarkdownPoint.'
             },
             {
-                headline: 'Crie apresentações grátis.',
-                subtext: 'Compartilhar e colaborar também é grátis.'
+                headline: 'Apresentações bonitas e grátis.',
+                subtext: 'Sem assinatura, sem anúncios. Simplesmente grátis.'
             },
             {
-                headline: 'Tudo fica salvo no seu computador.',
-                subtext: 'Você não precisa de conta para criar slides.'
+                headline: 'Cada apresentação é uma pasta local.',
+                subtext: 'Tudo o que você cria é seu.'
             },
             {
                 headline: 'Anime como no Apple Motion.',
-                subtext: 'Use keyframes, caminhos e morphs.'
+                subtext: 'Com quadros principais, caminhos e morphs.'
             },
             {
-                headline: 'Coloque modelos 3D nos seus slides.',
-                subtext: 'Importe um GLB ou glTF, ou gere um com o Meshy.'
+                headline: 'Use modelos 3D nos seus slides.',
+                subtext: 'Importe GLB ou glTF, ou gere um com o Meshy.'
             },
             {
-                headline: 'Colabore como no Google Slides.',
-                subtext: 'Veja os cursores e comentários de todos.'
+                headline: 'Edite em equipe no Dropbox ou OneDrive.',
+                subtext: 'Em tempo real, com cursores e comentários.'
             },
             {
                 headline: 'Veja todo o texto em um só lugar.',
-                subtext: 'Abra o Esboço e edite o texto em Markdown.'
+                subtext: 'Abra o Esboço e edite o Markdown diretamente.'
             },
             {
-                headline: 'Encaixe os objetos no lugar.',
+                headline: 'Encaixe que simplesmente funciona.',
                 subtext: 'Alinhe por espaçamento, tamanho e ângulo.'
             },
             {
-                headline: 'Exporte seus slides em vídeo 4K.',
-                subtext: 'Você não precisa do After Effects para animar.'
+                headline: 'Exporte apresentações como vídeos 4K.',
+                subtext: 'Com animações, sons e música.'
             },
             {
                 headline: 'Personagens 3D que andam e correm.',
-                subtext: 'Use o Meshy para rigging e animação.'
+                subtext: 'Use o Agente integrado para animar qualquer objeto.'
             },
             {
                 headline: 'Destaque com ==sinais de igual==.',
-                subtext: '**Negrito** e *itálico* são iguais ao Obsidian.'
+                subtext: '**Negrito** e *itálico* também funcionam bem.'
             },
             {
-                headline: 'Desenhe gráficos a partir de tabelas.',
-                subtext: 'Colunas, barras, linhas, uma pizza ou um contador.'
+                headline: 'Suporte completo a gráficos e tabelas.',
+                subtext: 'Colunas, barras, linhas, gráficos de pizza e mais.'
             },
             {
-                headline: 'Compartilhe com um link.',
-                subtext: 'Publique online com uma conta gratuita.'
+                headline: 'Compartilhe apresentações na web.',
+                subtext: 'Publique com uma conta gratuita.'
             },
             {
-                headline: 'Ilumine cenas 3D como no Blender.',
-                subtext: 'Luzes ponto, direcionais, spot e área com sombras.'
+                headline: 'Iluminação 3D avançada como no Blender.',
+                subtext: 'Luzes de ponto, direcionais, de foco e de área.'
             },
             {
                 headline: 'Versione suas apresentações no Git.',
-                subtext: 'São arquivos de texto Markdown e JSON.'
+                subtext: 'Uma apresentação é um arquivo MD e um JSON.'
             },
             {
-                headline: 'Explore temas sem sair do app.',
-                subtext: 'Adicione um tema grátis para novas apresentações.'
+                headline: 'Foque no conteúdo sem distrações.',
+                subtext: 'Edite no Obsidian, organize no MarkdownPoint.'
             },
             {
-                headline: 'Salve em uma pasta sincronizada.',
-                subtext: 'Funciona com Dropbox, iCloud Drive e OneDrive.'
+                headline: 'Suporte avançado a temas.',
+                subtext: 'Crie o seu ou explore a galeria online.'
             },
             {
-                headline: 'Objetos 3D caem como corpos rígidos.',
-                subtext: 'Derrube, tombe ou empilhe objetos.'
+                headline: 'Física de corpos rígidos integrada.',
+                subtext: 'Dê vida às suas cenas 3D.'
             },
             {
-                headline: 'Notas do apresentador são Markdown.',
-                subtext: 'Elas ficam salvas no mesmo arquivo dos slides.'
+                headline: 'Operações avançadas com formas.',
+                subtext: 'Unir, subtrair, interseccionar ou excluir formas.'
             },
             {
-                headline: 'Combine formas para criar novas.',
-                subtext: 'Una, subtraia, intersecte ou exclua.'
-            },
-            {
-                headline: 'Coloque código nos seus slides.',
-                subtext: 'O código é destacado em 21 linguagens.'
+                headline: 'Suporte a código, LaTeX e Mermaid.',
+                subtext: 'Tudo o que você espera de um editor de Markdown.'
             },
             {
                 headline: 'Grátis para uso pessoal e comercial.',
-                subtext: 'Baixe para Mac ou Windows.'
+                subtext: 'Disponível para Mac ou Windows.'
             }
         ]
     },
@@ -1347,92 +1291,88 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
         credit: 'от Johan Sanneblad',
         messages: [
             {
-                headline: 'Пишите слайды в Markdown.',
-                subtext: 'Перетаскивайте текст и картинки куда нужно.'
+                headline: 'Пишите слайды в Obsidian.',
+                subtext: 'Затем верстайте и анимируйте в MarkdownPoint.'
             },
             {
-                headline: 'Делайте презентации бесплатно.',
-                subtext: 'Общий доступ и совместная работа бесплатны.'
+                headline: 'Красивые презентации бесплатно.',
+                subtext: 'Без подписки, без рекламы. Просто бесплатно.'
             },
             {
-                headline: 'Всё хранится на вашем компьютере.',
-                subtext: 'Для работы со слайдами аккаунт не нужен.'
+                headline: 'Презентация — это локальная папка.',
+                subtext: 'Всё, что вы создаёте, принадлежит вам.'
             },
             {
                 headline: 'Анимируйте как в Apple Motion.',
-                subtext: 'Есть ключевые кадры, траектории и морфинг.'
+                subtext: 'Ключевые кадры, траектории и морфинг.'
             },
             {
-                headline: 'Добавляйте 3D-модели на слайды.',
+                headline: 'Используйте 3D-модели в слайдах.',
                 subtext: 'Импортируйте GLB и glTF или создайте в Meshy.'
             },
             {
-                headline: 'Работайте вместе как в Google Slides.',
-                subtext: 'Видны курсоры и комментарии всех.'
+                headline: 'Правьте вместе в Dropbox или OneDrive.',
+                subtext: 'Курсоры и комментарии в реальном времени.'
             },
             {
                 headline: 'Весь текст слайдов в одном месте.',
-                subtext: 'Откройте View > Outline и правьте Markdown.'
+                subtext: 'Правьте Markdown прямо в View > Outline.'
             },
             {
-                headline: 'Ставьте объекты точно на место.',
-                subtext: 'Выравнивайте их по отступам, размеру и углу.'
+                headline: 'Привязка, которая просто работает.',
+                subtext: 'Выравнивайте по отступам, размеру и углу.'
             },
             {
                 headline: 'Экспортируйте слайды в видео 4K.',
-                subtext: 'After Effects для анимации слайдов не нужен.'
+                subtext: 'С анимацией, звуками и музыкой.'
             },
             {
-                headline: 'Пусть 3D-персонажи ходят и бегают.',
-                subtext: 'Используйте Meshy для риггинга и анимации.'
+                headline: '3D-персонажи умеют ходить и бегать.',
+                subtext: 'Встроенный Agent анимирует любой объект.'
             },
             {
                 headline: 'Выделяйте ==знаками равенства==.',
-                subtext: '**Жирный** и *курсив* работают как в Obsidian.'
+                subtext: '**Жирный** и *курсив* тоже работают.'
             },
             {
-                headline: 'Стройте диаграммы по таблице чисел.',
-                subtext: 'Столбцы, полосы, линии, круг или счётчик.'
+                headline: 'Полная поддержка диаграмм и таблиц.',
+                subtext: 'Столбцы, полосы, линии, круговые диаграммы.'
             },
             {
-                headline: 'Делитесь презентацией по ссылке.',
-                subtext: 'Публикуйте её онлайн с бесплатным аккаунтом.'
+                headline: 'Делитесь веб-версией презентаций.',
+                subtext: 'Публикуйте их с бесплатным аккаунтом.'
             },
             {
-                headline: 'Освещайте 3D-сцены как в Blender.',
-                subtext: 'Четыре типа источников света с тенями.'
+                headline: 'Продвинутый 3D-свет как в Blender.',
+                subtext: 'Точечный, направленный, конусный, площадной.'
             },
             {
                 headline: 'Храните версии презентаций в Git.',
-                subtext: 'Это текстовые файлы Markdown и JSON.'
+                subtext: 'Презентация — это файл MD и файл JSON.'
             },
             {
-                headline: 'Выбирайте темы прямо в приложении.',
-                subtext: 'Добавьте бесплатную тему в новые презентации.'
+                headline: 'Ничто не отвлекает от содержания.',
+                subtext: 'Правьте в Obsidian, верстайте в MarkdownPoint.'
             },
             {
-                headline: 'Держите слайды в облачной папке.',
-                subtext: 'Работает с Dropbox, iCloud Drive и OneDrive.'
+                headline: 'Продвинутая поддержка тем.',
+                subtext: 'Создавайте свои или смотрите онлайн-галерею.'
             },
             {
-                headline: '3D-объекты падают как твёрдые тела.',
-                subtext: 'Роняйте, опрокидывайте и ставьте в стопку.'
+                headline: 'Встроенная физика твёрдых тел.',
+                subtext: 'Оживите свои 3D-сцены.'
             },
             {
-                headline: 'Заметки докладчика в Markdown.',
-                subtext: 'Они хранятся в том же файле, что и слайды.'
-            },
-            {
-                headline: 'Комбинируйте фигуры в новые.',
+                headline: 'Продвинутые операции с фигурами.',
                 subtext: 'Объедините, вычтите, пересеките, исключите.'
             },
             {
-                headline: 'Добавляйте код на слайды.',
-                subtext: 'Блоки кода подсвечиваются для 21 языка.'
+                headline: 'Поддержка кода, LaTeX и Mermaid.',
+                subtext: 'Всё, чего вы ждёте от редактора Markdown.'
             },
             {
                 headline: 'Бесплатно для дома и работы.',
-                subtext: 'Скачайте для Mac или Windows.'
+                subtext: 'Доступно для Mac и Windows.'
             }
         ]
     },
@@ -1441,92 +1381,88 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
         credit: 'โดย Johan Sanneblad',
         messages: [
             {
-                headline: 'เขียนสไลด์ของคุณด้วย Markdown',
-                subtext: 'ลากข้อความและรูปภาพไปวางตรงที่คุณต้องการ'
+                headline: 'เขียนสไลด์ใน Obsidian',
+                subtext: 'จากนั้นจัดวางและทำแอนิเมชันใน MarkdownPoint'
             },
             {
-                headline: 'สร้างงานนำเสนอได้ฟรี',
-                subtext: 'การแชร์และการแก้ไขร่วมกันก็ฟรีด้วย'
+                headline: 'งานนำเสนอสวย ๆ ได้ฟรี',
+                subtext: 'ไม่มีค่าสมาชิก ไม่มีโฆษณา ฟรีเลย'
             },
             {
-                headline: 'งานนำเสนอคือโฟลเดอร์ในเครื่องของคุณ',
-                subtext: 'คุณไม่ต้องมีบัญชีเพื่อสร้างสไลด์'
+                headline: 'ทุกงานนำเสนอคือโฟลเดอร์ในเครื่อง',
+                subtext: 'ทุกอย่างที่คุณสร้างเป็นของคุณ'
             },
             {
-                headline: 'ทำแอนิเมชันได้แบบ Apple Motion',
-                subtext: 'ใช้คีย์เฟรม พาธ และมอร์ฟ'
+                headline: 'ทำแอนิเมชันเหมือนใน Apple Motion',
+                subtext: 'ด้วยคีย์เฟรม พาธ และมอร์ฟ'
             },
             {
-                headline: 'ใส่โมเดล 3D ลงในสไลด์ของคุณ',
-                subtext: 'นำเข้าไฟล์ GLB หรือ glTF หรือใช้ Meshy สร้างขึ้นมา'
+                headline: 'ใช้โมเดล 3D ในสไลด์',
+                subtext: 'นำเข้า GLB หรือ glTF หรือสร้างด้วย Meshy'
             },
             {
-                headline: 'ทำงานร่วมกันแบบ Google Slides',
-                subtext: 'เห็นตัวชี้และความคิดเห็นของทุกคน'
+                headline: 'แก้ไขร่วมกันใน Dropbox หรือ OneDrive',
+                subtext: 'แบบเรียลไทม์ พร้อมตัวชี้และความคิดเห็น'
             },
             {
                 headline: 'ดูข้อความของทุกสไลด์ในที่เดียว',
-                subtext: 'เปิด View > Outline แล้วแก้ไขเป็น Markdown'
+                subtext: 'เปิด View > Outline แล้วแก้ไข Markdown ได้โดยตรง'
             },
             {
-                headline: 'สแนปวัตถุเข้าที่',
-                subtext: 'จัดแนววัตถุตามระยะห่าง ขนาด และมุม'
+                headline: 'การสแนปที่ใช้งานได้จริง',
+                subtext: 'จัดแนวตามระยะห่าง ขนาด และมุม'
             },
             {
                 headline: 'ส่งออกงานนำเสนอเป็นวิดีโอ 4K',
-                subtext: 'คุณไม่ต้องใช้ After Effects เพื่อทำแอนิเมชันให้สไลด์'
+                subtext: 'พร้อมแอนิเมชัน เสียง และเพลง'
             },
             {
-                headline: 'ทำให้ตัวละคร 3D เดินหรือวิ่งได้',
-                subtext: 'ใช้ Meshy ทำริกและแอนิเมชัน'
+                headline: 'ตัวละคร 3D ที่เดินและวิ่งได้',
+                subtext: 'ใช้ Agent ในตัวเพื่อทำแอนิเมชันให้วัตถุใดก็ได้'
             },
             {
                 headline: 'ไฮไลต์คำด้วย ==เครื่องหมายเท่ากับ==',
-                subtext: '**ตัวหนา** และ *ตัวเอียง* ใช้ได้เหมือนใน Obsidian'
+                subtext: '**ตัวหนา** และ *ตัวเอียง* ก็ใช้ได้ดีเหมือนกัน'
             },
             {
-                headline: 'วาดแผนภูมิจากตารางตัวเลข',
-                subtext: 'คอลัมน์ แท่ง เส้น วงกลม หรือตัวนับ'
+                headline: 'รองรับแผนภูมิและตารางเต็มรูปแบบ',
+                subtext: 'คอลัมน์ แท่ง เส้น แผนภูมิวงกลม และอื่น ๆ'
             },
             {
                 headline: 'แชร์งานนำเสนอเป็นหน้าเว็บ',
-                subtext: 'เผยแพร่ออนไลน์ด้วยบัญชีฟรี'
+                subtext: 'เผยแพร่ด้วยบัญชีฟรี'
             },
             {
-                headline: 'จัดแสงฉาก 3D แบบที่ Blender ทำ',
-                subtext: 'ไฟแบบจุด แบบทิศทาง สปอต และพื้นที่ พร้อมเงา'
+                headline: 'การจัดแสง 3D ขั้นสูงแบบ Blender',
+                subtext: 'ไฟแบบจุด แบบทิศทาง แบบสปอต และแบบพื้นที่'
             },
             {
                 headline: 'ติดตามงานนำเสนอของคุณใน Git',
-                subtext: 'งานนำเสนอเป็นไฟล์ข้อความ Markdown และ JSON'
+                subtext: 'งานนำเสนอคือไฟล์ MD และไฟล์ JSON'
             },
             {
-                headline: 'เลือกดูธีมได้โดยไม่ต้องออกจากแอป',
-                subtext: 'เพิ่มธีมฟรีไว้ใช้ในงานนำเสนอครั้งถัดไป'
+                headline: 'โฟกัสที่เนื้อหาโดยไม่มีสิ่งรบกวน',
+                subtext: 'แก้ไขใน Obsidian จัดวางใน MarkdownPoint'
             },
             {
-                headline: 'เก็บงานนำเสนอไว้ในโฟลเดอร์ที่ซิงค์',
-                subtext: 'ใช้ได้ทั้ง Dropbox, iCloud Drive และ OneDrive'
+                headline: 'รองรับธีมขั้นสูง',
+                subtext: 'สร้างธีมเองหรือเลือกดูในแกลเลอรีออนไลน์'
             },
             {
-                headline: 'ให้วัตถุ 3D ตกด้วยฟิสิกส์วัตถุแข็งเกร็ง',
-                subtext: 'ทำให้วัตถุตก ล้ม หรือกองทับกัน'
+                headline: 'ฟิสิกส์วัตถุแข็งเกร็งในตัว',
+                subtext: 'ทำให้ฉาก 3D ของคุณมีชีวิตชีวา'
             },
             {
-                headline: 'โน้ตผู้บรรยายก็เป็น Markdown เหมือนกัน',
-                subtext: 'บันทึกไว้ในไฟล์เดียวกับสไลด์'
+                headline: 'การดำเนินการขั้นสูงกับรูปทรง',
+                subtext: 'รวม ลบ ตัดกัน หรือยกเว้นรูปทรง'
             },
             {
-                headline: 'รวมรูปทรงเป็นรูปทรงใหม่',
-                subtext: 'รวม ลบ ตัดกัน หรือยกเว้น'
-            },
-            {
-                headline: 'ใส่โค้ดลงในสไลด์ของคุณ',
-                subtext: 'บล็อกโค้ดไฮไลต์ไวยากรณ์ได้ 21 ภาษา'
+                headline: 'รองรับโค้ด LaTeX และ Mermaid',
+                subtext: 'ทุกอย่างที่คาดหวังจากตัวแก้ไข Markdown'
             },
             {
                 headline: 'ฟรีทั้งใช้ส่วนตัวและเชิงพาณิชย์',
-                subtext: 'ดาวน์โหลดสำหรับ Mac หรือ Windows'
+                subtext: 'มีให้ใช้บน Mac หรือ Windows'
             }
         ]
     },
@@ -1535,92 +1471,88 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
         credit: "Johan Sanneblad'dan",
         messages: [
             {
-                headline: 'Slaytlarınızı Markdown ile yazın.',
-                subtext: 'Metinleri ve görselleri istediğiniz yere sürükleyin.'
+                headline: "Slaytlarınızı Obsidian'da yazın.",
+                subtext: "Sonra MarkdownPoint'te yerleştirip canlandırın."
             },
             {
-                headline: 'Ücretsiz sunum hazırlayın.',
-                subtext: 'Paylaşmak ve birlikte düzenlemek de ücretsiz.'
+                headline: 'Güzel sunumlar, ücretsiz.',
+                subtext: 'Abonelik yok, reklam yok. Tamamen ücretsiz.'
             },
             {
                 headline: 'Her sunum bilgisayarınızda bir klasördür.',
-                subtext: 'Slayt hazırlamak için hesap gerekmez.'
+                subtext: 'Oluşturduğunuz her şey sizindir.'
             },
             {
-                headline: 'Apple Motion gibi canlandırın.',
-                subtext: 'Anahtar kareler, yollar ve dönüşümler kullanın.'
+                headline: "Apple Motion'daki gibi canlandırın.",
+                subtext: 'Anahtar kareler, yollar ve dönüşümlerle.'
             },
             {
-                headline: 'Slaytlarınıza 3D modeller koyun.',
-                subtext: 'GLB veya glTF içe aktarın ya da Meshy kullanın.'
+                headline: 'Slaytlarınızda 3D modeller kullanın.',
+                subtext: 'GLB veya glTF içe aktarın ya da Meshy ile oluşturun.'
             },
             {
-                headline: 'Google Slides gibi birlikte çalışın.',
-                subtext: 'Herkesin işaretçisini ve yorumlarını görün.'
+                headline: "Dropbox veya OneDrive'da birlikte çalışın.",
+                subtext: 'Gerçek zamanlı, işaretçiler ve yorumlarla.'
             },
             {
                 headline: 'Tüm slaytların metnini tek yerde görün.',
-                subtext: "View > Outline'ı açıp Markdown olarak düzenleyin."
+                subtext: "View > Outline'da doğrudan Markdown düzenleyin."
             },
             {
-                headline: 'Nesneleri yerine oturtun.',
-                subtext: 'Onları aralık, boyut ve açıya göre hizalayın.'
+                headline: 'Sorunsuz çalışan yaslama.',
+                subtext: 'Aralık, boyut ve açıya göre hizalayın.'
             },
             {
-                headline: 'Sunumu 4K video olarak dışa aktarın.',
-                subtext: "Canlandırmak için After Effects'e ihtiyacınız yok."
+                headline: 'Sunumları 4K video olarak dışa aktarın.',
+                subtext: 'Animasyonlar, sesler ve müzikle.'
             },
             {
-                headline: '3D karakterleri yürütün veya koşturun.',
-                subtext: 'Rig ve animasyon için Meshy kullanın.'
+                headline: 'Yürüyüp koşabilen 3D karakterler.',
+                subtext: 'Yerleşik Agent ile istediğiniz nesneyi canlandırın.'
             },
             {
                 headline: '==Eşittir işaretleriyle== vurgulayın.',
-                subtext: "**Kalın** ve *italik* Obsidian'daki gibi çalışır."
+                subtext: '**Kalın** ve *italik* de gayet iyi çalışır.'
             },
             {
-                headline: 'Bir sayı tablosundan grafik çizin.',
-                subtext: 'Sütun, çubuk, çizgi, pasta grafik veya sayaç.'
+                headline: 'Grafik ve tablolar için tam destek.',
+                subtext: 'Sütun, çubuk, çizgi, pasta grafikler ve daha fazlası.'
             },
             {
-                headline: 'Sunumunuzu bir bağlantıyla paylaşın.',
-                subtext: "Ücretsiz bir hesapla web'de yayınlayın."
+                headline: 'Sunumları web sayfası olarak paylaşın.',
+                subtext: 'Ücretsiz bir hesapla yayınlayın.'
             },
             {
-                headline: '3D sahneleri Blender gibi ışıklandırın.',
-                subtext: 'Gölgeli nokta, yönlü, spot ve alan ışıkları.'
+                headline: 'Blender gibi gelişmiş 3D ışıklandırma.',
+                subtext: 'Nokta, yönlü, spot ve alan ışıkları.'
             },
             {
                 headline: "Sunumlarınızı Git'te takip edin.",
-                subtext: 'Sunumlar Markdown ve JSON metin dosyalarıdır.'
+                subtext: 'Bir sunum, bir MD dosyası ve bir JSON dosyasıdır.'
             },
             {
-                headline: 'Temalara uygulamada göz atın.',
-                subtext: 'Sonraki sunumunuz için ücretsiz bir tema ekleyin.'
+                headline: 'Dikkatiniz dağılmadan içeriğe odaklanın.',
+                subtext: "Obsidian'da yazın, MarkdownPoint'te yerleştirin."
             },
             {
-                headline: 'Sunumlarınızı eşitlenen klasörde tutun.',
-                subtext: 'Dropbox, iCloud Drive ve OneDrive ile çalışır.'
+                headline: 'Gelişmiş tema desteği.',
+                subtext: 'Kendi temanızı yapın veya çevrimiçi galeriye göz atın.'
             },
             {
-                headline: '3D nesneler katı cisim fiziğiyle düşsün.',
-                subtext: 'Nesneleri düşürün, devirin veya yığın.'
+                headline: 'Yerleşik katı cisim fiziği.',
+                subtext: '3D sahnelerinize hayat verin.'
             },
             {
-                headline: 'Konuşmacı notları da Markdown.',
-                subtext: 'Slaytlarla aynı dosyada kaydedilir.'
+                headline: 'Gelişmiş şekil işlemleri.',
+                subtext: 'Birleştirin, çıkarın, kesiştirin veya hariç tutun.'
             },
             {
-                headline: 'Şekilleri birleştirip yeni şekiller oluşturun.',
-                subtext: 'Birleşim, çıkarma, kesişim veya hariç tutma.'
-            },
-            {
-                headline: 'Slaytlarınıza kod ekleyin.',
-                subtext: 'Kod blokları 21 dil için renklendirilir.'
+                headline: 'Kod, LaTeX ve Mermaid desteği.',
+                subtext: 'Bir Markdown editöründen beklediğiniz her şey.'
             },
             {
                 headline: 'Kişisel ve ticari kullanım için ücretsiz.',
-                subtext: 'Mac veya Windows için indirin.'
+                subtext: 'Mac veya Windows için mevcut.'
             }
         ]
     },
@@ -1629,92 +1561,88 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
         credit: 'від Johan Sanneblad',
         messages: [
             {
-                headline: 'Пишіть слайди в Markdown.',
-                subtext: 'Перетягуйте текст і зображення куди потрібно.'
+                headline: 'Пишіть слайди в Obsidian.',
+                subtext: 'Потім верстайте й анімуйте в MarkdownPoint.'
             },
             {
-                headline: 'Створюйте презентації безкоштовно.',
-                subtext: 'Спільний доступ і співпраця теж безкоштовні.'
+                headline: 'Гарні презентації безкоштовно.',
+                subtext: 'Без підписки, без реклами. Просто безкоштовно.'
             },
             {
-                headline: 'Усе зберігається на комп’ютері.',
-                subtext: 'Для роботи зі слайдами акаунт не потрібен.'
+                headline: 'Кожна презентація — локальна тека.',
+                subtext: 'Усе, що ви створюєте, належить вам.'
             },
             {
                 headline: 'Анімуйте як у Apple Motion.',
-                subtext: 'Є ключові кадри, траєкторії й морфінг.'
+                subtext: 'Ключові кадри, траєкторії й морфінг.'
             },
             {
-                headline: 'Додавайте 3D-моделі на слайди.',
+                headline: 'Використовуйте 3D-моделі в слайдах.',
                 subtext: 'Імпортуйте GLB або glTF чи створіть у Meshy.'
             },
             {
-                headline: 'Співпрацюйте як у Google Slides.',
-                subtext: 'Видно курсори й коментарі всіх учасників.'
+                headline: 'Редагуйте разом у Dropbox чи OneDrive.',
+                subtext: 'У реальному часі з курсорами й коментарями.'
             },
             {
                 headline: 'Увесь текст слайдів в одному місці.',
-                subtext: 'Відкрийте View > Outline і редагуйте Markdown.'
+                subtext: 'Редагуйте Markdown прямо у View > Outline.'
             },
             {
-                headline: 'Ставте об’єкти точно на місце.',
-                subtext: 'Вирівнюйте їх за відступами, розміром і кутом.'
+                headline: 'Прив’язка, яка просто працює.',
+                subtext: 'Вирівнюйте за відступами, розміром і кутом.'
             },
             {
-                headline: 'Експортуйте презентацію у відео 4K.',
-                subtext: 'After Effects для анімації слайдів не потрібен.'
+                headline: 'Експортуйте презентації у відео 4K.',
+                subtext: 'З анімацією, звуками й музикою.'
             },
             {
-                headline: 'Нехай 3D-персонажі ходять і бігають.',
-                subtext: 'Використовуйте Meshy для ригінгу й анімації.'
+                headline: '3D-персонажі вміють ходити й бігати.',
+                subtext: 'Вбудований Agent анімує будь-який об’єкт.'
             },
             {
                 headline: 'Виділяйте ==знаками рівності==.',
-                subtext: '**Жирний** і *курсив* працюють як в Obsidian.'
+                subtext: '**Жирний** і *курсив* теж працюють.'
             },
             {
-                headline: 'Будуйте діаграми з таблиці чисел.',
-                subtext: 'Стовпці, смуги, лінії, коло або лічильник.'
+                headline: 'Повна підтримка діаграм і таблиць.',
+                subtext: 'Стовпці, смуги, лінії, кругові діаграми й не тільки.'
             },
             {
-                headline: 'Діліться презентацією як вебсторінкою.',
-                subtext: 'Публікуйте її онлайн з безкоштовним акаунтом.'
+                headline: 'Діліться вебверсією презентацій.',
+                subtext: 'Публікуйте їх із безкоштовним акаунтом.'
             },
             {
-                headline: 'Освітлюйте 3D-сцени як у Blender.',
-                subtext: 'Чотири типи джерел світла з тінями.'
+                headline: 'Просунуте 3D-освітлення як у Blender.',
+                subtext: 'Точкове, спрямоване, прожекторне й площинне.'
             },
             {
                 headline: 'Відстежуйте зміни презентацій у Git.',
-                subtext: 'Це текстові файли Markdown і JSON.'
+                subtext: 'Презентація — це файл MD і файл JSON.'
             },
             {
-                headline: 'Обирайте теми просто в застосунку.',
-                subtext: 'Додайте безкоштовну тему в нові презентації.'
+                headline: 'Зосередьтеся на змісті без відволікань.',
+                subtext: 'Редагуйте в Obsidian, верстайте в MarkdownPoint.'
             },
             {
-                headline: 'Тримайте слайди в хмарній теці.',
-                subtext: 'Працює з Dropbox, iCloud Drive і OneDrive.'
+                headline: 'Просунута підтримка тем.',
+                subtext: 'Створюйте свої або дивіться онлайн-галерею.'
             },
             {
-                headline: '3D-об’єкти падають як тверді тіла.',
-                subtext: 'Кидайте, перекидайте й складайте об’єкти.'
+                headline: 'Вбудована фізика твердих тіл.',
+                subtext: 'Оживіть свої 3D-сцени.'
             },
             {
-                headline: 'Нотатки доповідача теж у Markdown.',
-                subtext: 'Вони зберігаються в тому ж файлі, що й слайди.'
-            },
-            {
-                headline: 'Комбінуйте фігури в нові.',
+                headline: 'Просунуті операції з фігурами.',
                 subtext: 'Об’єднання, віднімання, перетин, виключення.'
             },
             {
-                headline: 'Додавайте код на слайди.',
-                subtext: 'Блоки коду підсвічуються для 21 мови.'
+                headline: 'Підтримка коду, LaTeX і Mermaid.',
+                subtext: 'Усе, чого ви очікуєте від редактора Markdown.'
             },
             {
                 headline: 'Безкоштовно для дому й роботи.',
-                subtext: 'Завантажте для Mac або Windows.'
+                subtext: 'Доступно для Mac і Windows.'
             }
         ]
     },
@@ -1723,92 +1651,88 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
         credit: 'bởi Johan Sanneblad',
         messages: [
             {
-                headline: 'Viết slide của bạn bằng Markdown.',
-                subtext: 'Kéo chữ và hình ảnh đến nơi bạn muốn.'
+                headline: 'Viết slide trong Obsidian.',
+                subtext: 'Rồi dàn trang và tạo chuyển động ở MarkdownPoint.'
             },
             {
-                headline: 'Làm bài thuyết trình miễn phí.',
-                subtext: 'Chia sẻ và cùng nhau chỉnh sửa cũng miễn phí.'
+                headline: 'Bài thuyết trình đẹp, miễn phí.',
+                subtext: 'Không thuê bao, không quảng cáo. Miễn phí thôi.'
             },
             {
-                headline: 'Mỗi bài thuyết trình là một thư mục.',
-                subtext: 'Bạn không cần tài khoản để làm slide.'
+                headline: 'Mỗi bài thuyết trình là thư mục trên máy.',
+                subtext: 'Mọi thứ bạn tạo ra đều thuộc về bạn.'
             },
             {
-                headline: 'Tạo chuyển động như Apple Motion.',
-                subtext: 'Dùng keyframe, path và morph.'
+                headline: 'Tạo chuyển động như trong Apple Motion.',
+                subtext: 'Với keyframe, path và morph.'
             },
             {
-                headline: 'Đưa mô hình 3D lên slide của bạn.',
-                subtext: 'Nhập tệp GLB hoặc glTF, hoặc tạo bằng Meshy.'
+                headline: 'Dùng mô hình 3D trong slide.',
+                subtext: 'Nhập GLB hoặc glTF, hoặc tạo bằng Meshy.'
             },
             {
-                headline: 'Cộng tác như Google Slides.',
-                subtext: 'Thấy con trỏ và bình luận của mọi người.'
+                headline: 'Cùng sửa trong Dropbox hoặc OneDrive.',
+                subtext: 'Thời gian thực, kèm con trỏ và bình luận.'
             },
             {
                 headline: 'Xem chữ của mọi slide ở một chỗ.',
-                subtext: 'Chọn “View › Outline” và sửa chữ bằng Markdown.'
+                subtext: 'Chọn “View › Outline” và sửa Markdown trực tiếp.'
             },
             {
-                headline: 'Bắt dính đối tượng vào đúng chỗ.',
-                subtext: 'Căn chúng theo khoảng cách, kích thước và góc.'
+                headline: 'Bắt dính hoạt động trơn tru.',
+                subtext: 'Căn theo khoảng cách, kích thước và góc.'
             },
             {
                 headline: 'Xuất bài thuyết trình thành video 4K.',
-                subtext: 'Bạn không cần After Effects để tạo chuyển động.'
+                subtext: 'Kèm chuyển động, âm thanh và nhạc.'
             },
             {
-                headline: 'Cho nhân vật 3D đi hoặc chạy.',
-                subtext: 'Dùng Meshy để rigging và tạo chuyển động.'
+                headline: 'Nhân vật 3D biết đi và chạy.',
+                subtext: 'Agent có sẵn tạo chuyển động cho mọi đối tượng.'
             },
             {
                 headline: 'Tô sáng chữ bằng ==dấu bằng==.',
-                subtext: '**Đậm** và *nghiêng* dùng như trong Obsidian.'
+                subtext: '**Đậm** và *nghiêng* cũng dùng tốt.'
             },
             {
-                headline: 'Vẽ biểu đồ từ một bảng số.',
-                subtext: 'Cột, thanh, đường, biểu đồ tròn hoặc bộ đếm.'
+                headline: 'Hỗ trợ đầy đủ biểu đồ và bảng.',
+                subtext: 'Cột, thanh, đường, biểu đồ tròn và nhiều loại khác.'
             },
             {
-                headline: 'Chia sẻ dưới dạng trang web.',
-                subtext: 'Đăng lên mạng với tài khoản miễn phí.'
+                headline: 'Chia sẻ bài thuyết trình thành trang web.',
+                subtext: 'Đăng bằng tài khoản miễn phí.'
             },
             {
-                headline: 'Chiếu sáng cảnh 3D như trong Blender.',
-                subtext: 'Đèn điểm, định hướng, spot và vùng có đổ bóng.'
+                headline: 'Ánh sáng 3D nâng cao như trong Blender.',
+                subtext: 'Đèn điểm, định hướng, spot và vùng.'
             },
             {
                 headline: 'Theo dõi bài thuyết trình trong Git.',
-                subtext: 'Chúng là các tệp văn bản Markdown và JSON.'
+                subtext: 'Bài thuyết trình là một tệp MD và một tệp JSON.'
             },
             {
-                headline: 'Duyệt chủ đề ngay trong ứng dụng.',
-                subtext: 'Thêm chủ đề miễn phí cho bài thuyết trình sau.'
+                headline: 'Tập trung vào nội dung, không phân tâm.',
+                subtext: 'Sửa trong Obsidian, sắp xếp trong MarkdownPoint.'
             },
             {
-                headline: 'Lưu vào thư mục đồng bộ.',
-                subtext: 'Dùng được với Dropbox, iCloud Drive và OneDrive.'
+                headline: 'Hỗ trợ chủ đề nâng cao.',
+                subtext: 'Tự tạo chủ đề hoặc duyệt thư viện trực tuyến.'
             },
             {
-                headline: 'Để vật thể 3D rơi theo vật lý vật rắn.',
-                subtext: 'Thả, lật hoặc chồng các vật thể.'
+                headline: 'Vật lý vật rắn tích hợp sẵn.',
+                subtext: 'Làm cảnh 3D của bạn sống động.'
             },
             {
-                headline: 'Ghi chú diễn giả cũng là Markdown.',
-                subtext: 'Chúng được lưu chung tệp với các slide.'
+                headline: 'Phép toán hình nâng cao.',
+                subtext: 'Hợp, trừ, giao hoặc loại trừ hình.'
             },
             {
-                headline: 'Kết hợp các hình thành hình mới.',
-                subtext: 'Hợp, trừ, giao hoặc loại trừ.'
-            },
-            {
-                headline: 'Đưa code lên slide của bạn.',
-                subtext: 'Khối code được tô màu cú pháp cho 21 ngôn ngữ.'
+                headline: 'Hỗ trợ code, LaTeX và Mermaid.',
+                subtext: 'Mọi thứ bạn mong đợi ở trình soạn thảo Markdown.'
             },
             {
                 headline: 'Miễn phí cho cá nhân và thương mại.',
-                subtext: 'Tải về cho Mac hoặc Windows.'
+                subtext: 'Có bản cho Mac và Windows.'
             }
         ]
     },
@@ -1817,92 +1741,88 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
         credit: '作者：Johan Sanneblad',
         messages: [
             {
-                headline: '用 Markdown 写幻灯片。',
-                subtext: '把文字和图片拖到你想要的位置。'
+                headline: '在 Obsidian 中写幻灯片。',
+                subtext: '然后在 MarkdownPoint 中排版和做动画。'
             },
             {
-                headline: '免费制作演示文稿。',
-                subtext: '分享和协作也都免费。'
+                headline: '免费的漂亮演示文稿。',
+                subtext: '不用订阅，没有广告。就是免费。'
             },
             {
                 headline: '每份演示文稿都是电脑上的一个文件夹。',
-                subtext: '做幻灯片不需要账号。'
+                subtext: '你创作的一切都归你所有。'
             },
             {
-                headline: '像 Apple Motion 一样做动画。',
-                subtext: '可以用关键帧、路径和变形。'
+                headline: '像在 Apple Motion 中一样做动画。',
+                subtext: '用关键帧、路径和变形。'
             },
             {
-                headline: '在幻灯片上放 3D 模型。',
+                headline: '在幻灯片中使用 3D 模型。',
                 subtext: '导入 GLB 或 glTF 文件，或用 Meshy 生成。'
             },
             {
-                headline: '像 Google Slides 一样协作。',
-                subtext: '看到每个人的指针和评论。'
+                headline: '在 Dropbox 或 OneDrive 中一起编辑。',
+                subtext: '实时进行，带指针和批注。'
             },
             {
                 headline: '在一处查看每页幻灯片的文字。',
-                subtext: '打开“大纲”，用 Markdown 编辑。'
+                subtext: '打开“大纲”，直接编辑 Markdown。'
             },
             {
-                headline: '把对象吸附到位。',
+                headline: '省心的吸附。',
                 subtext: '按间距、尺寸和角度对齐。'
             },
             {
                 headline: '把演示文稿导出为 4K 视频。',
-                subtext: '做动画不需要 After Effects。'
+                subtext: '带动画、声音和音乐。'
             },
             {
-                headline: '让 3D 角色走路或跑步。',
-                subtext: '用 Meshy 绑定骨骼和制作动画。'
+                headline: '会走会跑的 3D 角色。',
+                subtext: '用内置的 Agent 给任何对象做动画。'
             },
             {
                 headline: '用 ==等号== 包住文字就能高亮。',
-                subtext: '**粗体** 和 *斜体* 的用法和 Obsidian 一样。'
+                subtext: '**粗体** 和 *斜体* 也没问题。'
             },
             {
-                headline: '用数字表格绘制图表。',
-                subtext: '柱形、条形、折线、饼图或计数器。'
+                headline: '全面支持图表和表格。',
+                subtext: '柱形、条形、折线、饼图等。'
             },
             {
-                headline: '用链接分享演示文稿。',
-                subtext: '用免费账号发布到网上。'
+                headline: '以网页形式分享演示文稿。',
+                subtext: '用免费账户发布。'
             },
             {
-                headline: '像 Blender 一样给 3D 场景打光。',
-                subtext: '点光、平行光、聚光和面光，都带阴影。'
+                headline: '像 Blender 一样的高级 3D 光照。',
+                subtext: '点光、平行光、聚光和面光。'
             },
             {
                 headline: '用 Git 管理你的演示文稿。',
-                subtext: '演示文稿就是 Markdown 和 JSON 文本文件。'
+                subtext: '演示文稿就是一个 MD 文件和一个 JSON 文件。'
             },
             {
-                headline: '不用离开应用就能浏览主题。',
-                subtext: '为下一份演示文稿添加免费主题。'
+                headline: '专注于内容，不受干扰。',
+                subtext: '在 Obsidian 中编辑，在 MarkdownPoint 中编排。'
             },
             {
-                headline: '把演示文稿放在同步文件夹里。',
-                subtext: 'Dropbox、iCloud Drive 和 OneDrive 都可以。'
+                headline: '高级主题支持。',
+                subtext: '自己制作，或浏览在线主题库。'
             },
             {
-                headline: '给 3D 对象加上刚体物理。',
-                subtext: '让物体掉落、倾倒或堆叠。'
+                headline: '内置刚体物理。',
+                subtext: '让你的 3D 场景活起来。'
             },
             {
-                headline: '演讲者备注也是 Markdown。',
-                subtext: '它们和幻灯片保存在同一个文件里。'
+                headline: '高级形状操作。',
+                subtext: '联合、减去、相交或排除形状。'
             },
             {
-                headline: '把形状组合成新形状。',
-                subtext: '并集、减去、交集或排除。'
-            },
-            {
-                headline: '把代码放到幻灯片上。',
-                subtext: '代码块支持 21 种语言的语法高亮。'
+                headline: '支持代码、LaTeX 和 Mermaid。',
+                subtext: 'Markdown 编辑器该有的都有。'
             },
             {
                 headline: '个人和商业用途都免费。',
-                subtext: '下载 Mac 版或 Windows 版。'
+                subtext: '有 Mac 版和 Windows 版。'
             }
         ]
     },
@@ -1911,92 +1831,88 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
         credit: '作者：Johan Sanneblad',
         messages: [
             {
-                headline: '用 Markdown 寫投影片。',
-                subtext: '把文字和圖片拖曳到你要的位置。'
+                headline: '在 Obsidian 裡寫投影片。',
+                subtext: '再到 MarkdownPoint 排版和做動畫。'
             },
             {
-                headline: '免費製作簡報。',
-                subtext: '分享和共同編輯也都免費。'
+                headline: '免費做出漂亮的簡報。',
+                subtext: '沒有訂閱，沒有廣告。就是免費。'
             },
             {
-                headline: '每份簡報都是電腦裡的一個資料夾。',
-                subtext: '製作投影片不需要帳號。'
+                headline: '每份簡報都是一個本機資料夾。',
+                subtext: '你建立的一切都屬於你。'
             },
             {
-                headline: '像 Apple Motion 一樣做動畫。',
-                subtext: '可以用關鍵影格、路徑和變形。'
+                headline: '像在 Apple Motion 裡一樣做動畫。',
+                subtext: '用關鍵影格、路徑和變形。'
             },
             {
-                headline: '在投影片上放 3D 模型。',
-                subtext: '匯入 GLB 或 glTF 檔案，或用 Meshy 產生。'
+                headline: '在投影片裡使用 3D 模型。',
+                subtext: '匯入 GLB 或 glTF，或用 Meshy 產生。'
             },
             {
-                headline: '像 Google Slides 一樣協作。',
-                subtext: '看見每個人的指標和留言。'
+                headline: '在 Dropbox 或 OneDrive 裡一起編輯。',
+                subtext: '即時看到指標和留言。'
             },
             {
                 headline: '在同一處檢視每張投影片的文字。',
-                subtext: '選擇「View › Outline」，用 Markdown 編輯文字。'
+                subtext: '選擇「View › Outline」，直接編輯 Markdown。'
             },
             {
-                headline: '讓物件精準貼齊到位。',
+                headline: '就是好用的貼齊功能。',
                 subtext: '依間距、尺寸和角度對齊。'
             },
             {
                 headline: '把簡報匯出成 4K 影片。',
-                subtext: '幫投影片做動畫，不需要 After Effects。'
+                subtext: '包含動畫、音效和音樂。'
             },
             {
-                headline: '讓 3D 角色走路或跑步。',
-                subtext: '用 Meshy 綁定骨架和製作動畫。'
+                headline: '會走路、會跑步的 3D 角色。',
+                subtext: '用內建的 Agent 為任何物件加上動畫。'
             },
             {
                 headline: '用 ==等號== 包住文字就能醒目提示。',
-                subtext: '**粗體** 和 *斜體* 的用法和 Obsidian 一樣。'
+                subtext: '**粗體** 和 *斜體* 也沒問題。'
             },
             {
-                headline: '用數字表格繪製圖表。',
-                subtext: '直條圖、橫條圖、折線圖、圓形圖或計數器。'
+                headline: '完整支援圖表和表格。',
+                subtext: '直條圖、橫條圖、折線圖、圓形圖等等。'
             },
             {
                 headline: '把簡報分享成網頁。',
-                subtext: '用免費帳號發布到網路上。'
+                subtext: '用免費帳號發布。'
             },
             {
-                headline: '像 Blender 一樣為 3D 場景打光。',
-                subtext: '點光、平行光、聚光和面光，都有陰影。'
+                headline: '像 Blender 一樣的進階 3D 打光。',
+                subtext: '點光、平行光、聚光和面光。'
             },
             {
                 headline: '用 Git 管理你的簡報。',
-                subtext: '簡報就是 Markdown 和 JSON 純文字檔。'
+                subtext: '簡報就是一個 MD 檔和一個 JSON 檔。'
             },
             {
-                headline: '不必離開應用程式就能瀏覽主題。',
-                subtext: '為下一份簡報新增免費主題。'
+                headline: '專注於內容，不受干擾。',
+                subtext: '在 Obsidian 編輯，到 MarkdownPoint 編排。'
             },
             {
-                headline: '把簡報放在同步資料夾裡。',
-                subtext: 'Dropbox、iCloud Drive 和 OneDrive 都可以。'
+                headline: '進階主題支援。',
+                subtext: '自己製作，或瀏覽線上藝廊。'
             },
             {
-                headline: '為 3D 物件加上剛體物理。',
-                subtext: '讓物件掉落、傾倒或堆疊。'
+                headline: '內建剛體物理。',
+                subtext: '讓你的 3D 場景活起來。'
             },
             {
-                headline: '演講者備忘稿也是 Markdown。',
-                subtext: '它們和投影片存在同一個檔案裡。'
+                headline: '進階形狀運算。',
+                subtext: '聯集、減去、交集或排除形狀。'
             },
             {
-                headline: '把形狀組合成新形狀。',
-                subtext: '聯集、減去、交集或排除。'
-            },
-            {
-                headline: '把程式碼放上投影片。',
-                subtext: '程式碼區塊支援 21 種語言的語法突顯。'
+                headline: '支援程式碼、LaTeX 和 Mermaid。',
+                subtext: 'Markdown 編輯器該有的都有。'
             },
             {
                 headline: '個人和商業用途都免費。',
-                subtext: '下載 Mac 版或 Windows 版。'
+                subtext: '提供 Mac 和 Windows 版。'
             }
         ]
     }

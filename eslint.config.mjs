@@ -22,9 +22,9 @@ import globals from 'globals';
 
 const sentenceCase = {
     brands: ['MarkdownPoint', 'Notebook Navigator', 'Obsidian'],
-    // "What’s new" is the name of a dialog and “Edit theme” a command of the MarkdownPoint app, so a sentence naming
-    // either keeps its capital
-    ignoreRegex: ['the What’s new dialog', '“Edit theme”'],
+    // "What’s new" is the name of a dialog, “Edit theme” a command of the MarkdownPoint app and “Right” the Sidebar
+    // setting's choice, so a sentence naming one keeps its capital
+    ignoreRegex: ['the What’s new dialog', '“Edit theme”', '“Right”'],
     enforceCamelCaseLower: true
 };
 

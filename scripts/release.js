@@ -317,9 +317,11 @@ repository doesn't, as after a failed public push, it publishes that release the
 Otherwise it releases the next patch when the newest entry in src/release-notes.ts is
 that patch and not tagged yet, or when the plugin's code changed since the current
 version's tag: ${codePaths.join(', ')},
-the release notes aside. A release of code with no entry gets one that says only
+the release notes aside. A release of code with no entry gets one with no notes. The
+What's new dialog doesn't open by itself for that release. The dialog and the GitHub
+release say
 "${noNotes}"
-and never opens the What's new dialog by itself. When neither holds, or when the newest
+in place of notes. When neither holds, or when the newest
 entry is the next minor or major, it prints "Nothing to release" and changes nothing.
 npm version writes the release day into the entry. A release by hand needs its entry,
 and waits for that publishing. A release refuses while the public main holds commits no

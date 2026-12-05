@@ -20,6 +20,11 @@
  * What the What's new dialog shows, and which releases open it by themselves. The release
  * workflow publishes the same entry as the GitHub release notes.
  *
+ * A release opens the dialog by itself when it has an Info, or an item under New,
+ * Improved, or Changed. A release with only fixes, or no notes, leaves it closed. The entry
+ * of a release with no notes has only its version and date. The dialog and the GitHub
+ * release say "Stability improvements and bug fixes." in place of notes.
+ *
  * The version last shown is recorded after the dialog closes, so an upgrade shows every
  * release since that marker rather than only the newest one. A first run, a same-version
  * start and a downgrade never open it.
@@ -33,8 +38,6 @@ export interface ReleaseNote {
     version: string;
     /** ISO date, shown beside the version heading in the reader's own date format. */
     date: string;
-    /** When false, updating to this release does not open the dialog by itself. */
-    showOnUpdate?: boolean;
     /** Lead paragraph above the lists. */
     info?: string;
     new?: string[];
@@ -46,28 +49,24 @@ export interface ReleaseNote {
 /** Newest first. A new release goes at the top. */
 const RELEASE_NOTES: ReleaseNote[] = [
     {
+        version: '1.0.10',
+        date: '2026-12-06'
+    },
+    {
         version: '1.0.9',
-        date: '2026-12-05',
-        showOnUpdate: false,
-        info: 'Stability improvements and bug fixes.'
+        date: '2026-12-05'
     },
     {
         version: '1.0.8',
-        date: '2026-12-04',
-        showOnUpdate: false,
-        info: 'Stability improvements and bug fixes.'
+        date: '2026-12-04'
     },
     {
         version: '1.0.7',
-        date: '2026-12-03',
-        showOnUpdate: false,
-        info: 'Stability improvements and bug fixes.'
+        date: '2026-12-03'
     },
     {
         version: '1.0.6',
-        date: '2026-12-02',
-        showOnUpdate: false,
-        info: 'Stability improvements and bug fixes.'
+        date: '2026-12-02'
     },
     {
         version: '1.0.5',
@@ -132,13 +131,17 @@ export function getReleaseNotesForUpdate(fromVersion: string, toVersion: string,
     return released.slice(0, Math.max(unseen, minimum));
 }
 
+/** Whether a release opens the dialog by itself. It does when it has an Info, or an item under New, Improved, or Changed. */
+export function opensOnUpdate(note: ReleaseNote): boolean {
+    return Boolean(note.info || note.new?.length || note.improved?.length || note.changed?.length);
+}
+
 /**
- * Whether an upgrade should open the dialog on its own.
- *
- * A release marked `showOnUpdate: false` is passed over silently, and because the marker
+ * Whether an upgrade should open the dialog by itself. It should when a release since the
+ * one last shown opens it. A release that doesn't is passed over silently, and because the marker
  * is only advanced once the dialog has actually been shown, its notes still appear later
  * alongside the next release that does open it.
  */
 export function shouldAutoDisplayReleaseNotesForUpdate(fromVersion: string, toVersion: string): boolean {
-    return getReleaseNotesBetweenVersions(fromVersion, toVersion).some(note => note.showOnUpdate !== false);
+    return getReleaseNotesBetweenVersions(fromVersion, toVersion).some(opensOnUpdate);
 }

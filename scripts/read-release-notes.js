@@ -47,18 +47,14 @@ export function readReleaseNotes() {
     return releases;
 }
 
-// What a release with no notes says, in place of notes, wherever they go: the What's new dialog, which it never opens by
-// itself, and the GitHub release
+// What the GitHub release says for a release with no notes. The What's new dialog says it in the reader's language and
+// never opens by itself for such a release
 export const noNotes = 'Stability improvements and bug fixes.';
 
-// The release notes `content` with an entry for `version`, dated `date`, at the top that says only `noNotes`: the entry
-// of a release of code with no notes. Written as every entry is, so Prettier keeps it
+// The release notes `content` with an entry for `version` at the top, dated `date` and with no notes. A release of code
+// with no notes gets this entry. Prettier leaves it alone because it is laid out as every entry is
 export function withNoNotesEntry(content, version, date) {
     const start = /const\s+RELEASE_NOTES[\s\S]*?=\s*\[/;
     if (!start.test(content)) throw new Error('Could not find RELEASE_NOTES in src/release-notes.ts');
-    return content.replace(
-        start,
-        match =>
-            `${match}\n    {\n        version: '${version}',\n        date: '${date}',\n        showOnUpdate: false,\n        info: '${noNotes}'\n    },`
-    );
+    return content.replace(start, match => `${match}\n    {\n        version: '${version}',\n        date: '${date}'\n    },`);
 }
