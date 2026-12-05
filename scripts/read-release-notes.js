@@ -49,7 +49,7 @@ export function readReleaseNotes() {
 
 // What a release with no notes says, in place of notes, wherever they go: the What's new dialog, which it never opens by
 // itself, and the GitHub release
-export const noNotes = 'This update includes stability improvements and bug fixes.';
+export const noNotes = 'Stability improvements and bug fixes.';
 
 // The release notes `content` with an entry for `version`, dated `date`, at the top that says only `noNotes`: the entry
 // of a release of code with no notes. Written as every entry is, so Prettier keeps it
