@@ -20,7 +20,6 @@
 
 export interface MarkdownPointBannerText {
     heading: string;
-    credit: string;
     messages: readonly { headline: string; subtext: string }[];
 }
 
@@ -28,7 +27,6 @@ export interface MarkdownPointBannerText {
 export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBannerText>> = {
     ar: {
         heading: 'هل تصنع عروضًا تقديمية؟',
-        credit: 'من تطوير Johan Sanneblad',
         messages: [
             {
                 headline: 'اكتب شرائحك في Obsidian.',
@@ -118,7 +116,6 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
     },
     de: {
         heading: 'Erstellst du Präsentationen?',
-        credit: 'von Johan Sanneblad',
         messages: [
             {
                 headline: 'Schreib deine Folien in Obsidian.',
@@ -208,7 +205,6 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
     },
     en: {
         heading: 'Do you make presentations?',
-        credit: 'by Johan Sanneblad',
         messages: [
             {
                 headline: 'Write your slides in Obsidian.',
@@ -298,7 +294,6 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
     },
     es: {
         heading: '¿Creas presentaciones?',
-        credit: 'por Johan Sanneblad',
         messages: [
             {
                 headline: 'Escribe tus diapositivas en Obsidian.',
@@ -388,7 +383,6 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
     },
     fa: {
         heading: 'ارائه می‌سازید؟',
-        credit: 'ساختهٔ Johan Sanneblad',
         messages: [
             {
                 headline: 'اسلایدهایتان را در Obsidian بنویسید.',
@@ -478,7 +472,6 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
     },
     fr: {
         heading: 'Vous créez des présentations ?',
-        credit: 'par Johan Sanneblad',
         messages: [
             {
                 headline: 'Écrivez vos diapos dans Obsidian.',
@@ -568,7 +561,6 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
     },
     id: {
         heading: 'Apakah Anda membuat presentasi?',
-        credit: 'oleh Johan Sanneblad',
         messages: [
             {
                 headline: 'Tulis slide Anda di Obsidian.',
@@ -658,7 +650,6 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
     },
     it: {
         heading: 'Crei presentazioni?',
-        credit: 'di Johan Sanneblad',
         messages: [
             {
                 headline: 'Scrivi le tue slide in Obsidian.',
@@ -748,7 +739,6 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
     },
     ja: {
         heading: 'プレゼンを作っていますか？',
-        credit: '作者：Johan Sanneblad',
         messages: [
             {
                 headline: 'スライドは Obsidian で書けます。',
@@ -838,7 +828,6 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
     },
     ko: {
         heading: '프레젠테이션을 만드시나요?',
-        credit: '제작: Johan Sanneblad',
         messages: [
             {
                 headline: '슬라이드를 Obsidian에서 쓰세요.',
@@ -928,7 +917,6 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
     },
     nl: {
         heading: 'Maak je presentaties?',
-        credit: 'door Johan Sanneblad',
         messages: [
             {
                 headline: 'Schrijf je slides in Obsidian.',
@@ -1018,7 +1006,6 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
     },
     pl: {
         heading: 'Tworzysz prezentacje?',
-        credit: 'od Johana Sanneblada',
         messages: [
             {
                 headline: 'Pisz slajdy w Obsidian.',
@@ -1108,7 +1095,6 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
     },
     pt: {
         heading: 'Faz apresentações?',
-        credit: 'por Johan Sanneblad',
         messages: [
             {
                 headline: 'Escreva os diapositivos no Obsidian.',
@@ -1198,7 +1184,6 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
     },
     'pt-BR': {
         heading: 'Você cria apresentações?',
-        credit: 'por Johan Sanneblad',
         messages: [
             {
                 headline: 'Escreva seus slides no Obsidian.',
@@ -1288,7 +1273,6 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
     },
     ru: {
         heading: 'Делаете презентации?',
-        credit: 'от Johan Sanneblad',
         messages: [
             {
                 headline: 'Пишите слайды в Obsidian.',
@@ -1378,7 +1362,6 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
     },
     th: {
         heading: 'ทำงานนำเสนออยู่หรือเปล่า',
-        credit: 'โดย Johan Sanneblad',
         messages: [
             {
                 headline: 'เขียนสไลด์ใน Obsidian',
@@ -1468,7 +1451,6 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
     },
     tr: {
         heading: 'Sunum mu hazırlıyorsunuz?',
-        credit: "Johan Sanneblad'dan",
         messages: [
             {
                 headline: "Slaytlarınızı Obsidian'da yazın.",
@@ -1558,7 +1540,6 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
     },
     uk: {
         heading: 'Робите презентації?',
-        credit: 'від Johan Sanneblad',
         messages: [
             {
                 headline: 'Пишіть слайди в Obsidian.',
@@ -1648,7 +1629,6 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
     },
     vi: {
         heading: 'Bạn có làm bài thuyết trình không?',
-        credit: 'bởi Johan Sanneblad',
         messages: [
             {
                 headline: 'Viết slide trong Obsidian.',
@@ -1738,7 +1718,6 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
     },
     zh: {
         heading: '你做演示文稿吗？',
-        credit: '作者：Johan Sanneblad',
         messages: [
             {
                 headline: '在 Obsidian 中写幻灯片。',
@@ -1828,7 +1807,6 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
     },
     'zh-TW': {
         heading: '您在做簡報嗎？',
-        credit: '作者：Johan Sanneblad',
         messages: [
             {
                 headline: '在 Obsidian 裡寫投影片。',

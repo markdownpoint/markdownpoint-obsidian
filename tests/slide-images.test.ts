@@ -153,6 +153,39 @@ test("an override's null file clears the inherited picture, and a value that nam
     assert.deepEqual(paths({ slides: { one: { layout: 'title' } } }, cleared), []);
 });
 
+test("a picture, chart or table placeholder shows the picture a slide fills it with, and none it fills with a chart's or a table's words", () => {
+    const filled: ThemeDocuments = {
+        ...theme,
+        layouts: new Map([
+            [
+                'figures',
+                {
+                    path: 'figures.json',
+                    source: '{}',
+                    value: {
+                        objects: [
+                            { id: 'picture', type: 'image', placeholder: true, file: 'art/sample.svg' },
+                            { id: 'chart', type: 'chart', placeholder: true },
+                            { id: 'table', type: 'table', placeholder: true }
+                        ]
+                    }
+                }
+            ]
+        ])
+    };
+    const shown = (overrides: Record<string, unknown>) =>
+        assignedSlideImages(path, { slides: { one: { layout: 'figures', overrides: { logo: null, ...overrides } } } }, 'one', filled).map(
+            image => [image.path, image.category]
+        );
+    assert.deepEqual(shown({ picture: { file: 'media/picture.png' } }), [[root + 'media/picture.png', 'placeholder']]);
+    assert.deepEqual(shown({ picture: { type: 'chart' } }), []);
+    assert.deepEqual(shown({ chart: { file: 'media/chart.png' } }), [[root + 'media/chart.png', 'placeholder']]);
+    assert.deepEqual(shown({ table: { file: 'media/table.png' } }), [[root + 'media/table.png', 'placeholder']]);
+    assert.deepEqual(shown({ chart: { type: 'table' } }), []);
+    // A file that names no picture or video, or none, leaves the chart or the table as it is.
+    assert.deepEqual(shown({ chart: { file: 'media/notes.txt' }, table: { file: null } }), []);
+});
+
 test("a slide shows the scheme MarkdownPoint shows: its own, else its layout's, the first of these its theme has, else light", () => {
     const schemed: ThemeDocuments = {
         ...theme,

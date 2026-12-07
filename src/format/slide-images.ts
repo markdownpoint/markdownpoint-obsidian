@@ -78,13 +78,14 @@ export function assignedSlideImages(
                     // As MarkdownPoint applies an override: a picture's or a video's file takes the inherited one's place,
                     // null clears it, and anything else leaves it.
                     const file = override.file;
-                    const shown =
-                        file === null
-                            ? { file: undefined }
-                            : isAuthoredFilePath(file) && (imageExtension.test(file) || videoExtension.test(file))
-                              ? { file, scope }
-                              : {};
-                    objects.set(id, { ...current, raw: { ...current.raw, ...override, type: current.raw.type }, ...shown });
+                    const picture = isAuthoredFilePath(file) && (imageExtension.test(file) || videoExtension.test(file));
+                    const shown = file === null ? { file: undefined } : picture ? { file, scope } : {};
+                    // A picture fills a chart or a table placeholder as it fills a picture placeholder, which shows it.
+                    const type =
+                        picture && current.placeholder && (current.raw.type === 'chart' || current.raw.type === 'table')
+                            ? 'image'
+                            : current.raw.type;
+                    objects.set(id, { ...current, raw: { ...current.raw, ...override, type }, ...shown });
                 }
             }
         if (Array.isArray(level.objects))

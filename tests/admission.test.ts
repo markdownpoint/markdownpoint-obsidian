@@ -281,6 +281,145 @@ test('both files changed from outside open as the files have them, before Obsidi
     assert.equal(opens(reader, view), true);
 });
 
+test('an editor that shows its words from before a change from outside decides no record until Obsidian loads the new words, though the author types', async () => {
+    // Words typed into the last slide's notes, which keep the deck readable
+    const typed = (slides: readonly string[]) => `${markdown(slides)}
+<!-- notes -->
+Notes.
+`;
+
+    // A slide put back from outside, whose record this device keeps from deleting it: until the editor has it, its record stays
+    const added = vault({ [path]: markdown(['a']), [companionPath]: companion(['a']) });
+    const view = added.app.open(path);
+    await settle();
+    assert.ok(await added.data.remember(path, id, companion(['a', 'b']), ['b']));
+    added.app.vault.write(companionPath, companion(['a', 'b']));
+    added.app.vault.write(path, markdown(['a', 'b']));
+    await settle();
+    assert.deepEqual(added.records(), ['a', 'b'], 'read before Obsidian loads the new words');
+    added.app.type(view, typed(['a']));
+    await settle();
+    assert.ok(added.reader.snapshot(view.file as never, view.getViewData()), 'the typed words read');
+    assert.deepEqual(added.records(), ['a', 'b'], 'typed before Obsidian loads the new words');
+    added.app.reload(view);
+    await settle();
+    assert.deepEqual(added.records(), ['a', 'b']);
+
+    // A slide removed from outside: a record kept for it on this device stays out of the presentation file
+    const removed = vault({ [path]: markdown(['a', 'b']), [companionPath]: companion(['a', 'b']) });
+    const editor = removed.app.open(path);
+    await settle();
+    assert.ok(await removed.data.remember(path, id, companion(['a', 'b']), ['b']));
+    removed.app.vault.write(companionPath, companion(['a']));
+    removed.app.vault.write(path, markdown(['a']));
+    await settle();
+    removed.app.type(editor, typed(['a', 'b']));
+    await settle();
+    assert.ok(removed.reader.snapshot(editor.file as never, editor.getViewData()), 'the typed words read');
+    assert.deepEqual(removed.records(), ['a'], 'typed before Obsidian loads the new words');
+    removed.app.reload(editor);
+    await settle();
+    assert.deepEqual(removed.records(), ['a']);
+
+    // A sync that brings the words before the presentation file, so the pair is refused for a moment: the editor's words
+    // from before still decide nothing once the presentation file arrives
+    const staggered = vault({ [path]: markdown(['a', 'b']), [companionPath]: companion(['a', 'b']) });
+    const synced = staggered.app.open(path);
+    await settle();
+    assert.ok(await staggered.data.remember(path, id, companion(['a', 'b']), ['b']));
+    staggered.app.type(synced, markdown(['a']));
+    await settle();
+    staggered.app.save(synced);
+    await settle();
+    assert.deepEqual(staggered.records(), ['a']);
+    staggered.app.vault.write(path, markdown(['a', 'b', 'c']));
+    await settle();
+    assert.equal(opens(staggered.reader, synced), false, 'slide c has no record yet');
+    staggered.app.vault.write(companionPath, companion(['a', 'b', 'c']));
+    await settle();
+    await settle();
+    assert.deepEqual(staggered.records(), ['a', 'b', 'c'], 'read before Obsidian loads the new words');
+    staggered.app.reload(synced);
+    await settle();
+    assert.deepEqual(staggered.records(), ['a', 'b', 'c']);
+
+    // A pair that opens only with records this device keeps is written back from the slides Obsidian loads, not those before
+    const repaired = vault({ [path]: markdown(['a', 'b', 'c']), [companionPath]: companion(['a', 'b', 'c']) });
+    const draft = repaired.app.open(path);
+    await settle();
+    assert.ok(await repaired.data.remember(path, id, companion(['a', 'b', 'c']), ['b', 'c']));
+    repaired.app.type(draft, markdown(['a', 'c']));
+    await settle();
+    assert.deepEqual(repaired.records(), ['a', 'c']);
+    repaired.app.vault.write(path, markdown(['a', 'b']));
+    repaired.app.vault.write(companionPath, companion(['a', 'b', 'c']));
+    await settle();
+    await settle();
+    assert.deepEqual(repaired.records(), ['a', 'b', 'c'], 'read before Obsidian loads the new words');
+    repaired.app.reload(draft);
+    await settle();
+    assert.deepEqual(repaired.records(), ['a', 'b']);
+
+    // A write-back that waits for the editor's reload is made after it, though the reload changes neither the slides nor the
+    // presentation file the plugin last saw
+    const failed = vault({ [path]: markdown(['a', 'b']), [companionPath]: companion(['a', 'b']) });
+    const words = failed.app.open(path);
+    await settle();
+    assert.ok(await failed.data.remember(path, id, companion(['a', 'b']), ['b']));
+    failed.state.failing = true;
+    failed.app.type(words, markdown(['a']));
+    await settle();
+    failed.app.save(words);
+    await settle();
+    assert.deepEqual(failed.records(), ['a', 'b'], 'the deletion saved without its presentation file');
+    failed.state.failing = false;
+    failed.app.vault.write(path, typed(['a']));
+    await settle();
+    await settle();
+    failed.app.reload(words);
+    await settle();
+    await settle();
+    assert.deepEqual(failed.records(), ['a']);
+
+    // A sync that writes the words an editor already shows unsaved: Obsidian's reload then changes nothing and tells nothing,
+    // and the write-back waits for neither
+    const echoed = vault({ [path]: markdown(['a', 'b']), [companionPath]: companion(['a', 'b']) });
+    const unsaved = echoed.app.open(path);
+    await settle();
+    assert.ok(await echoed.data.remember(path, id, companion(['a', 'b']), ['b']));
+    echoed.state.failing = true;
+    echoed.app.type(unsaved, markdown(['a']));
+    await settle();
+    echoed.state.failing = false;
+    assert.deepEqual(echoed.records(), ['a', 'b'], 'the deletion saved nothing');
+    echoed.app.vault.write(path, markdown(['a']));
+    await settle();
+    await settle();
+    assert.deepEqual(echoed.records(), ['a']);
+
+    // Typing in an editor that holds what is on disk still writes the record of a slide it deletes at once
+    const steady = vault({ [path]: markdown(['a', 'b']), [companionPath]: companion(['a', 'b']) });
+    const deck = steady.app.open(path);
+    await settle();
+    assert.ok(await steady.data.remember(path, id, companion(['a', 'b']), ['b']));
+    steady.app.type(deck, markdown(['a']));
+    await settle();
+    assert.deepEqual(steady.records(), ['a']);
+    // and writes it back when the deletion is undone before Obsidian saves the words, which then has nothing to save
+    steady.app.type(deck, markdown(['a', 'b']));
+    await settle();
+    assert.deepEqual(steady.records(), ['a', 'b']);
+    // or while Obsidian's save of the deletion and an unsaved edit is under way, which records its words as loaded before it
+    // writes them and takes that back unannounced when the write fails
+    steady.app.type(deck, typed(['a']));
+    await settle();
+    assert.deepEqual(steady.records(), ['a']);
+    deck.lastSavedData = deck.getViewData();
+    steady.app.type(deck, typed(['a', 'b']));
+    await settle();
+    assert.deepEqual(steady.records(), ['a', 'b']);
+});
+
 test("a companion broken from outside is refused, though the plugin's own save of it failed", async () => {
     const { app, reader, data, state } = vault({ [path]: markdown(['a', 'b']), [companionPath]: companion(['a', 'b']) });
     const view = app.open(path);
@@ -513,6 +652,68 @@ test('a presentation turned back to keeps its slides as its theme made them whil
     assert.deepEqual(structured(view), [true, true], 'before the read');
     await settle();
     assert.deepEqual(structured(view), [true, true]);
+});
+
+test('a keystroke while the theme is read again after a change to its files, or a turn back to the presentation, keeps each slide its name', async () => {
+    const words = (title: string) =>
+        `---\nmarkdownpoint: "1.0"\nid: ${id}\n---\n\n<!-- slide: a -->\n<!-- text: title -->\n${title}\n\n<!-- slide: b -->\n`;
+    const { app, reader, state } = vault({
+        ...themed(false),
+        [path]: words('Opening'),
+        'Other/slides.md': markdown(['a']),
+        'Other/presentation.mdpoint': companion(['a'])
+    });
+    const titles = (view: MarkdownView) =>
+        reader.snapshot(view.file as never, view.getViewData())?.outline.slides.map(slide => slide.title);
+    const view = app.open(path);
+    await settle();
+    assert.equal(titles(view)?.[0], 'Opening');
+    // The theme's file changed: its read held back, as a large theme or a busy disk holds it
+    let release!: () => void;
+    state.gate = new Promise(resolve => (release = resolve));
+    app.vault.write('Talk/themes/basic/title.json', basic('title.json'));
+    app.type(view, words('Openings'));
+    assert.equal(titles(view)?.[0], 'Openings', 'typed while the theme is read again');
+    state.gate = null;
+    release();
+    await settle();
+    assert.equal(titles(view)?.[0], 'Openings');
+
+    // Turned back to after another presentation: the same while its files are read again
+    app.open('Other/slides.md');
+    await settle();
+    state.gate = new Promise(resolve => (release = resolve));
+    const again = app.open(path);
+    app.type(again, words('Opening line'));
+    assert.equal(titles(again)?.[0], 'Opening line', 'typed while the theme is read again');
+    state.gate = null;
+    release();
+    await settle();
+    assert.equal(titles(again)?.[0], 'Opening line');
+});
+
+test("a layout changed while a renamed presentation's theme is read again is read, at the folder's new name", async () => {
+    const { app, reader } = vault(themed(true));
+    const view = app.open(path);
+    await settle();
+    const structured = () => reader.snapshot(view.file as never, view.getViewData())!.outline.slides.map(slide => slide.structure != null);
+    assert.deepEqual(structured(), [true, false]);
+    // Theme reads take a file's bytes at once and land later, as a read under way does
+    let release!: () => void;
+    const held = new Promise<void>(resolve => (release = resolve));
+    const readBinary = app.vault.readBinary;
+    app.vault.readBinary = async file => {
+        const bytes = await readBinary(file);
+        if (file.path.includes('/themes/')) await held;
+        return bytes;
+    };
+    app.vault.rename('Talk', 'Renamed');
+    await settle();
+    app.vault.write('Renamed/themes/basic/content.json', basic('content.json'));
+    release();
+    await settle();
+    await settle();
+    assert.deepEqual(structured(), [true, true]);
 });
 
 test('New slide in a presentation whose every layout MarkdownPoint refuses, or whose theme has none, says so, and opens no picker', async () => {

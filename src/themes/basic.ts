@@ -32,7 +32,9 @@ import section from './basic/section.json?raw';
 import solidColor from './basic/solid-color.json?raw';
 import textImageWithHeader from './basic/text-image-with-header.json?raw';
 import textImage from './basic/text-image.json?raw';
+import threeImagesWithHeader from './basic/three-images-with-header.json?raw';
 import title from './basic/title.json?raw';
+import twoImagesWithHeader from './basic/two-images-with-header.json?raw';
 
 const layouts = {
     blank,
@@ -47,7 +49,9 @@ const layouts = {
     'solid-color': solidColor,
     'text-image-with-header': textImageWithHeader,
     'text-image': textImage,
-    title
+    'three-images-with-header': threeImagesWithHeader,
+    title,
+    'two-images-with-header': twoImagesWithHeader
 };
 
 // Each file as MarkdownPoint ships it, byte for byte, so a slide pasted between a presentation the app made and one the

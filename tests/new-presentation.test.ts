@@ -30,9 +30,9 @@ import { themeDocument, themeFilePaths } from '../src/format/embedded-theme.ts';
 const presentationId = '12345678-1234-4234-8234-123456789abc';
 
 test('the bundled licensed theme has a valid master, every ordered layout and the picture its image layouts hold', () => {
-    assert.equal(basicThemeFiles.size, 15);
+    assert.equal(basicThemeFiles.size, 17);
     assert.equal(themeDocument(basicThemeFiles.get('master.json') as string, 'master')?.id, basicTheme.id);
-    assert.equal(basicTheme.layouts.size, 13);
+    assert.equal(basicTheme.layouts.size, 15);
     for (const [key, layout] of basicTheme.layouts) {
         assert.ok(themeDocument(layout.source, 'layout'), key);
         assert.equal(basicThemeFiles.get(`${key}.json`), layout.source);

@@ -47,8 +47,19 @@ interface PresentationSource {
     readonly companionText: string;
     /** Its theme as read for the layouts its slides use, which holds those MarkdownPoint reads. */
     themeRead: { readonly theme: EmbeddedTheme; readonly layouts: ReadonlySet<string> } | null;
+    /**
+     * Whether the theme may have changed since it was read, as after a change to its files or a turn back to the
+     * presentation: the next read reads it again. Until then the slides keep the theme read before, so a keystroke meanwhile
+     * keeps each slide its name and structure, as a still picture is kept until its next one draws.
+     */
+    themeStale: boolean;
     markdown: string | null;
     snapshot: PresentationSnapshot | null;
+    /**
+     * The presentation whose kept records the plugin writes back once the change from outside is in the editor, for a pair
+     * that opens only with them; null while none waits.
+     */
+    repairs: string | null;
     /** Each slide's placement, by its id, as the last parse placed it. */
     placements: ReadonlyMap<string, Placement>;
 }
@@ -77,8 +88,22 @@ export interface PresentationSnapshot {
     readonly placeholders: ReadonlyMap<string, readonly string[]>;
 }
 
+/**
+ * A change from outside on its way into a presentation's editor, from a change Obsidian reports while the editor isn't
+ * saving the file, which Obsidian reloads the editor for, until the editor has the words on disk. Meanwhile it shows the
+ * words from before. Kept by the words file, whether its pair reads or not: a pair a change refuses for a moment keeps it.
+ */
+interface Awaited {
+    /**
+     * The words on disk as the latest read found them, without a byte order mark, as Obsidian loads them into an editor;
+     * null from a change Obsidian reports to the file until the read it starts lands.
+     */
+    disk: string | null;
+}
+
 export class PresentationReader extends Component {
     private sources = new WeakMap<TFile, PresentationSource>();
+    private awaited = new WeakMap<TFile, Awaited>();
     private reads = new WeakMap<TFile, { readonly view: MarkdownView | null }>();
     private followed: TFile | null = null;
     private requested: TFile | null = null;
@@ -135,6 +160,7 @@ export class PresentationReader extends Component {
     onunload(): void {
         this.running = false;
         this.sources = new WeakMap();
+        this.awaited = new WeakMap();
         this.reads = new WeakMap();
         this.followed = null;
         this.requested = null;
@@ -149,6 +175,13 @@ export class PresentationReader extends Component {
         // A change Obsidian reports to either file of a pair reads it anew, open or not, though a write left the file's time
         // and size as they were
         if (file instanceof TFile) changes.set(file, (changes.get(file) ?? 0) + 1);
+        if (file instanceof TFile && presentationCompanionPath(file.path)) {
+            const awaited = this.awaited.get(file);
+            // Obsidian reloads an editor for a change it didn't write itself, as TextFileView tells by its own save under way
+            const view = this.findView(file);
+            if (awaited) awaited.disk = null;
+            else if (view && lastSaved(view) !== undefined && Reflect.get(view, 'saving') !== true) this.awaited.set(file, { disk: null });
+        }
         for (const changed of [file.path, oldPath]) {
             if (changed === undefined || !presentationMember(changed.slice(changed.lastIndexOf('/') + 1))) continue;
             const slash = changed.lastIndexOf('/');
@@ -174,12 +207,15 @@ export class PresentationReader extends Component {
                     presentationMember(path.slice(path.lastIndexOf('/') + 1)) !== null &&
                     path.slice(0, path.lastIndexOf('/') + 1) === candidate.path.slice(0, candidate.path.lastIndexOf('/') + 1)
             );
-            const themeRoot = source?.themeRead?.theme.root ?? candidate.path.slice(0, candidate.path.lastIndexOf('/') + 1) + 'themes';
+            // A theme to read again, as after a rename of the folder around it, is watched where the presentation keeps it now
+            const themeRoot =
+                (source?.themeStale ? undefined : source?.themeRead?.theme.root) ??
+                candidate.path.slice(0, candidate.path.lastIndexOf('/') + 1) + 'themes';
             // The theme's folder, a file in it, or a folder around it, as a rename of its parent moves it
             const themeChange = [file.path, oldPath].some(
                 path => path !== undefined && (path === themeRoot || path.startsWith(themeRoot + '/') || themeRoot.startsWith(path + '/'))
             );
-            if (themeChange && source) source.themeRead = null;
+            if (themeChange && source) source.themeStale = true;
             const root = candidate.path.slice(0, candidate.path.lastIndexOf('/') + 1);
             const mediaChange = [file.path, oldPath].some(
                 path =>
@@ -217,7 +253,7 @@ export class PresentationReader extends Component {
         if (!view.file || !presentationCompanionPath(view.file.path)) return;
         if (this.requested !== view.file) {
             const source = this.sources.get(view.file);
-            if (source) source.themeRead = null;
+            if (source) source.themeStale = true;
         }
         this.requested = view.file;
         await this.read(view.file, view, opened);
@@ -274,6 +310,8 @@ export class PresentationReader extends Component {
             if (!current()) return;
             const companionText = companionRead.text;
             const markdown = fileText(markdownBytes);
+            const awaited = this.awaited.get(file);
+            if (awaited) awaited.disk = markdown.replace(/^\uFEFF/, '');
             const { reading, repairs } = await this.admit(
                 path,
                 stamp,
@@ -305,7 +343,7 @@ export class PresentationReader extends Component {
                       )
                     : [];
             // The theme read before, while nothing in it changed, for every layout the slides use, read or not
-            const previous = known?.themeRead;
+            const previous = known?.themeStale ? null : known?.themeRead;
             const themePaths = embeddedThemePaths(path, companion, new Set(layouts));
             const keptTheme =
                 previous &&
@@ -330,14 +368,19 @@ export class PresentationReader extends Component {
                 companion,
                 companionText,
                 themeRead,
+                themeStale: false,
                 markdown: parsed?.markdown ?? null,
                 snapshot: parsed?.snapshot ?? null,
+                repairs: null,
                 placements: known?.placements ?? new Map()
             };
             this.sources.set(file, source);
             this.update(source, view ? view.getViewData() : markdown, view);
-            // Opened for the records the plugin writes back: its save writes them, whatever it saved before
-            if (repairs) this.data?.retry(path, repairs);
+            // Opened for the records the plugin writes back: its save writes them, whatever it saved before. While a change from
+            // outside is on its way into the editor, the slides that save would follow are those from before, so it waits for
+            // the editor's reload
+            if (repairs && this.awaited.has(file)) source.repairs = repairs;
+            else if (repairs) this.data?.retry(path, repairs);
         } catch {
             if (this.running && this.reads.get(file) === request) this.forget(file);
         } finally {
@@ -394,8 +437,18 @@ export class PresentationReader extends Component {
         const snapshot = this.snapshot(source.file, markdown);
         if (snapshot && this.requested === source.file) this.followed = source.file;
         if (this.followed === source.file) this.publish(snapshot?.outline ?? null, view);
-        if (snapshot)
+        // Between a change from outside and Obsidian's reload, which its editor-change tells, an editor's words are those from
+        // before, and a save from them would write the presentation file for slides the words on disk no longer hold, or don't
+        // hold yet. The slides decide again once the editor has the words on disk, or Obsidian records them as loaded, which a
+        // reload of words the editor already shows does without an editor-change; with no editor, they come from the disk
+        const awaited = this.awaited.get(source.file);
+        if (awaited && (!view || (awaited.disk !== null && (markdown === awaited.disk || lastSaved(view) === awaited.disk))))
+            this.awaited.delete(source.file);
+        if (snapshot && !this.awaited.has(source.file)) {
             this.data?.observe(source.path, snapshot.id, source.companionText, new Set(snapshot.document.slides.map(slide => slide.id)));
+            if (source.repairs) this.data?.retry(source.path, source.repairs);
+            source.repairs = null;
+        }
         this.changed(source.file);
     }
 
@@ -574,6 +627,16 @@ function presentationHeader(markdown: string, companion: unknown): { id: string;
     const id = header && presentationIdentity(header.frontmatter, companion);
     if (!header || !id || !isRecord(companion) || !isRecord(companion.slides)) return null;
     return { id, bodyStart: header.bodyStart };
+}
+
+/**
+ * The words Obsidian last read from an editor's file or wrote to it, which its reload after a change from outside records
+ * before the editor shows them. TextFileView keeps them as `lastSavedData`; its public `data` follows each edit instead.
+ * Undefined where Obsidian keeps no such words, so no change from outside holds the editor's slides back.
+ */
+function lastSaved(view: MarkdownView): string | null | undefined {
+    const saved: unknown = Reflect.get(view, 'lastSavedData');
+    return typeof saved === 'string' || saved === null ? saved : undefined;
 }
 
 /** A file's text as Obsidian reads it: past nothing, a byte order mark kept, as MarkdownPoint's readers then read it. */

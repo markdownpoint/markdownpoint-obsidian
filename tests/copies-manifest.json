@@ -8,13 +8,15 @@
     "src/themes/basic/image-text.json": "038e8eca983ce66ee28fdf5564b2d1eac5472aea0867b2b3079cd4c054420333",
     "src/themes/basic/image-with-header.json": "4808de7744028d045c109614289b27cd6ca129c412127baff205e3a726de9710",
     "src/themes/basic/image.json": "f10370ff3a2f0d75965717d6105dac6e6fb97d808631fa0d2a49c219cfde9838",
-    "src/themes/basic/master.json": "22143c3274628666f3256365270026614684315642883f60bf6395704e6a356a",
+    "src/themes/basic/master.json": "e228bc9d76a27e25081c85f1de14a1a0f993e8b45d8f11e7a505c739511a01cd",
     "src/themes/basic/media/layout-preview.jpg": "900ce5c58eb172822164da55d32e47786437c5d24b8878438a4f95c978d14e0f",
     "src/themes/basic/one-liner.json": "87f0e5286d70097dfa055edc429b0cf7c52600be2b87f548b53f1901aa96a09b",
     "src/themes/basic/section.json": "6f315ec3e468e49854781b0964df71eb85e7f986c5098be50cac6604f91060ca",
     "src/themes/basic/solid-color.json": "f263ba638867828ad60e6b63bc924c2137b5ce880ba61c798b7524b8d714ccc2",
     "src/themes/basic/text-image-with-header.json": "1606ef6a922bf3171719bb46ae528cdb68e125bdfa637593b407a22f7a685a40",
     "src/themes/basic/text-image.json": "d62d52db287d1623036cc276979f040d1a6944b5b720a55814b3c900c95d48e6",
-    "src/themes/basic/title.json": "7f528649cf293de86e2d14ce7129d1fc8c98c90502913580f859a4c42d47424d"
+    "src/themes/basic/three-images-with-header.json": "df87bc4746b2892d012d925274b3c613ea7a7839f5cb12e8aca664f854fe28fb",
+    "src/themes/basic/title.json": "7f528649cf293de86e2d14ce7129d1fc8c98c90502913580f859a4c42d47424d",
+    "src/themes/basic/two-images-with-header.json": "cc529e97c28e4b7196e1163a92ee43244260e62b6135ca017030d85e8eff9b7d"
   }
 }

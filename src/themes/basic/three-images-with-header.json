@@ -1,0 +1,60 @@
+{
+  "markdownpoint": "1.0",
+  "type": "layout",
+  "objects": [
+    {
+      "id": "image",
+      "type": "image",
+      "file": "media/layout-preview.jpg",
+      "placeholder": true,
+      "frame": {
+        "x": 120,
+        "y": 320,
+        "width": 520,
+        "height": 620
+      }
+    },
+
+    {
+      "id": "image-2",
+      "type": "image",
+      "file": "media/layout-preview.jpg",
+      "placeholder": true,
+      "frame": {
+        "x": 700,
+        "y": 320,
+        "width": 520,
+        "height": 620
+      }
+    },
+
+    {
+      "id": "image-3",
+      "type": "image",
+      "file": "media/layout-preview.jpg",
+      "placeholder": true,
+      "frame": {
+        "x": 1280,
+        "y": 320,
+        "width": 520,
+        "height": 620
+      }
+    },
+
+    {
+      "id": "title",
+      "type": "text",
+      "placeholder": true,
+      "frame": {
+        "x": 120,
+        "y": 112,
+        "width": 1680,
+        "height": 176
+      },
+      "text-style": "title"
+    }
+  ],
+  "text": {
+    "title": "From every angle"
+  }
+}

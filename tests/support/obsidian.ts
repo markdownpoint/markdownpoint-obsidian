@@ -22,13 +22,30 @@ import { StateField } from '@codemirror/state';
 // no DOM or Obsidian app is created. Live checks use Obsidian's real implementation.
 
 export class Component {
+    private readonly cleanups: (() => void)[] = [];
     load(): void {
         (this as { onload?: () => void }).onload?.();
     }
+    /** Runs what `register` was given, then `onunload`, as Obsidian unloads a component. */
     unload(): void {
+        for (const cleanup of this.cleanups.splice(0)) cleanup();
         (this as { onunload?: () => void }).onunload?.();
     }
     registerEvent(): void {}
+    register(cleanup: () => void): void {
+        this.cleanups.push(cleanup);
+    }
+}
+
+/** A desktop vault's adapter, at an absolute path. */
+export class FileSystemAdapter {
+    constructor(private readonly basePath = '/vault') {}
+    getBasePath(): string {
+        return this.basePath;
+    }
+    exists(): Promise<boolean> {
+        return Promise.resolve(false);
+    }
 }
 
 /** Each notice's words, in the order they were shown. */
@@ -49,20 +66,31 @@ export class Modal {
     close(): void {}
 }
 
-/** An editor of one note: the words it holds, which Obsidian saves to the file a moment after each edit. */
+/**
+ * An editor of one note: the words it holds, which Obsidian saves to the file a moment after each edit; `data`, which
+ * follows them; and `lastSavedData`, the words as Obsidian last loaded them from the file or saved them to it, without a
+ * byte order mark, as its vault reads them.
+ */
 export class MarkdownView {
     readonly leaf: { view: MarkdownView } = { view: this };
     file: TFile | null;
+    data: string;
+    lastSavedData: string;
+    /** Whether Obsidian is writing the editor's words to its file, a change it then reloads the editor for none of. */
+    saving = false;
     private text: string;
     constructor(file: TFile | null = null, text = '') {
         this.file = file;
         this.text = text;
+        this.data = text.replace(/^\uFEFF/, '');
+        this.lastSavedData = this.data;
     }
     getViewData(): string {
         return this.text;
     }
     setViewData(text: string): void {
         this.text = text;
+        this.data = text;
     }
     getMode(): 'source' | 'preview' {
         return 'source';
@@ -180,6 +208,13 @@ export function memoryApp(files: Readonly<Record<string, string | Uint8Array>>, 
         read: (file: TFile) => Promise.resolve(new TextDecoder('utf-8', { ignoreBOM: true }).decode(file.bytes)),
         cachedRead: (file: TFile) => Promise.resolve(new TextDecoder('utf-8', { ignoreBOM: true }).decode(file.bytes)),
         on: (name: string, handler: Handler) => vaultEvents.on(name, handler),
+        /** A file's words changed at once, as Obsidian's process changes them, and written only when they change. */
+        process: (file: TFile, change: (text: string) => string): Promise<string> => {
+            const before = new TextDecoder('utf-8', { ignoreBOM: true }).decode(file.bytes);
+            const after = change(before);
+            if (after !== before) vault.write(file.path, after);
+            return Promise.resolve(after);
+        },
         /** A file made or replaced in place, as a save or a sync leaves it, or one that keeps its time and size. */
         write(path: string, contents: string | Uint8Array, keepStat = false): TFile {
             const bytes = typeof contents === 'string' ? encoder.encode(contents) : contents;
@@ -263,7 +298,21 @@ export function memoryApp(files: Readonly<Record<string, string | Uint8Array>>, 
         },
         /** An editor's words saved to its file, as Obsidian saves them a moment after an edit. */
         save(view: MarkdownView): void {
-            if (view.file) vault.write(view.file.path, view.getViewData());
+            if (!view.file) return;
+            view.lastSavedData = view.data = view.getViewData();
+            view.saving = true;
+            try {
+                vault.write(view.file.path, view.lastSavedData);
+            } finally {
+                view.saving = false;
+            }
+        },
+        /** An editor given its file's words anew after a change from outside, as Obsidian loads them, which its editor-change tells. */
+        reload(view: MarkdownView): void {
+            if (!view.file) return;
+            view.lastSavedData = new TextDecoder().decode(view.file.bytes);
+            view.setViewData(view.lastSavedData);
+            workspaceEvents.trigger('editor-change', {}, view);
         }
     };
 }
