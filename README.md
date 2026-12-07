@@ -11,7 +11,7 @@ Continuous draft. Drag-and-drop outline. Presenter notes. Layout shortcuts. 21 l
 ## 1 Installation
 
 1. **Install Obsidian 1.13 or newer** on your desktop from [obsidian.md](https://obsidian.md/).
-2. **Turn on community plugins** under **Settings → Community plugins**.
+2. **Allow community plugins**: in **Settings → Community plugins**, select **Exit Restricted mode**.
 3. **Install MarkdownPoint**: select **Browse**, search for **MarkdownPoint**, then select **Install** and **Enable**.
 4. **Get the desktop app** from [markdownpoint.com](https://markdownpoint.com) to design, present and export your slides.
 

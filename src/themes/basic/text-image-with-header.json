@@ -4,6 +4,19 @@
   "name": "Text & image with header",
   "objects": [
     {
+      "id": "image",
+      "type": "image",
+      "file": "media/layout-preview.jpg",
+      "placeholder": true,
+      "frame": {
+        "x": 1000,
+        "y": 320,
+        "width": 800,
+        "height": 620
+      }
+    },
+
+    {
       "id": "title",
       "type": "text",
       "placeholder": true,
@@ -28,19 +41,6 @@
       },
       "text-style": "body",
       "vertical-align": "center"
-    },
-
-    {
-      "id": "image",
-      "type": "image",
-      "file": "media/layout-preview.jpg",
-      "placeholder": true,
-      "frame": {
-        "x": 1000,
-        "y": 320,
-        "width": 800,
-        "height": 620
-      }
     }
   ],
   "text": {

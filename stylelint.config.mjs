@@ -20,6 +20,8 @@ const config = {
     plugins: ['stylelint-no-unsupported-browser-features'],
     rules: {
         'color-hex-length': 'long',
+        // Obsidian's community scanner flags every duplicate property, a fallback for an older WebKit included
+        'declaration-block-no-duplicate-properties': true,
         // A plugin must never out-shout a theme
         'declaration-no-important': true,
         'no-duplicate-selectors': true,
