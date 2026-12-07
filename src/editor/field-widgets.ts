@@ -59,17 +59,30 @@ export function insertWritingBlock(view: EditorView, insertion: { from: number; 
     view.focus();
 }
 
+/** Whether a press landed in a field's header, the space it keeps above the field's ghost while the field is empty. */
+function onHeader(press: MouseEvent): boolean {
+    const node = press.targetNode;
+    const element = node?.instanceOf(Element) ? node : node?.parentElement;
+    return !!element?.closest('.markdownpoint-field-header');
+}
+
+/** A press with the primary button alone, once, which a slide's boundary and an empty field's row take. */
+export function plainPress(event: MouseEvent): boolean {
+    return event.button === 0 && event.detail <= 1 && !event.shiftKey && !event.altKey && !event.ctrlKey && !event.metaKey;
+}
+
 class FieldHeader extends WidgetType {
     constructor(
         private readonly label: string,
         private readonly populated: boolean,
         private readonly reveal: boolean,
-        private readonly opening: boolean
+        private readonly opening: boolean,
+        private readonly key: string
     ) {
         super();
     }
     eq(other: FieldHeader): boolean {
-        return this.label === other.label && this.populated === other.populated && this.opening === other.opening;
+        return this.label === other.label && this.populated === other.populated && this.opening === other.opening && this.key === other.key;
     }
     toDOM(view: EditorView): HTMLElement {
         const element = view.dom.ownerDocument.defaultView!.createDiv({
@@ -81,7 +94,14 @@ class FieldHeader extends WidgetType {
             ]
         });
         element.createDiv({ cls: 'markdownpoint-field-label', text: this.label });
+        // The space an empty field's hidden header keeps above its ghost is the field's row too: a plain press released
+        // there enters the field, as a press on the ghost does
+        if (!this.populated) element.dataset.emptyField = this.key;
         return element;
+    }
+    // A plain press reaches CodeMirror, whose style for it enters an empty field; menus listen on the DOM
+    ignoreEvent(event: Event): boolean {
+        return !(!this.populated && event.type === 'mousedown' && plainPress(event as MouseEvent));
     }
 }
 
@@ -146,6 +166,8 @@ class MissingField extends WidgetType {
         const header = element.createDiv({
             cls: ['markdownpoint-field-header', 'is-empty', ...(this.placeholder.opening ? ['is-opening'] : [])]
         });
+        // The space the hidden header keeps above the ghost is the row's too: a plain press released there writes the block
+        header.dataset.placeholder = this.placeholder.key;
         header.createDiv({ cls: 'markdownpoint-field-label', text: this.placeholder.label });
         // A button, as the missing notes' is, so the keyboard reaches it too.
         const ghost = element.createEl('button', {
@@ -155,6 +177,11 @@ class MissingField extends WidgetType {
         });
         ghost.addEventListener('click', () => this.write(view, this.placeholder.key));
         return element;
+    }
+    // A plain press above the ghost reaches CodeMirror, whose style for it writes the block; the button takes its own
+    // presses, a tap's included, and menus listen on the DOM
+    ignoreEvent(event: Event): boolean {
+        return !(event.type === 'mousedown' && plainPress(event as MouseEvent) && onHeader(event as MouseEvent));
     }
 }
 
@@ -188,7 +215,7 @@ export function fieldDecorations(
             Decoration.replace({
                 block: true,
                 inclusiveStart: !entryPoints.has(field.from),
-                widget: new FieldHeader(field.label, field.populated, old?.populated === false && field.populated, field.opening)
+                widget: new FieldHeader(field.label, field.populated, old?.populated === false && field.populated, field.opening, field.key)
             }).range(field.from, state.doc.lineAt(field.from).to)
         );
         ranges.push(...writingAreaDecorations(state, field, focused, openBlanks));

@@ -214,8 +214,10 @@
     overflow: hidden;
 }
 
+/* The space an empty field's hidden header keeps above its ghost is the field's row, and a press there writes in it */
 .markdownpoint-field-header.is-empty {
     opacity: 0;
+    cursor: text;
 }
 
 .markdownpoint-field-header.is-revealing {
@@ -241,6 +243,8 @@
     display: block;
 }
 
+/* A button, so it looks like the ghost of a field with its block: the draft's own font, color and wrapping, in place of
+   Obsidian's button text */
 .markdownpoint-missing-field .markdownpoint-field-ghost {
     width: 100%;
     height: auto;
@@ -249,8 +253,10 @@
     border-radius: 0;
     background: transparent;
     box-shadow: none;
-    font-family: inherit;
+    color: var(--markdownpoint-faint);
+    font: inherit;
     text-align: start;
+    white-space: inherit;
 }
 
 .markdownpoint-missing-field .markdownpoint-field-ghost:focus-visible {

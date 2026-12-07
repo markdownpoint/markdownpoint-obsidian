@@ -42,7 +42,8 @@ import {
     endLineBreak,
     focusWritingField,
     insertWritingBlock,
-    missingFieldDecorations
+    missingFieldDecorations,
+    plainPress
 } from './field-widgets.ts';
 import { closedNotesEnd, hiddenStop, validatedNotesInsertion, slideNotes } from './notes.ts';
 import type { SlideNotes } from './notes.ts';
@@ -155,11 +156,6 @@ function insideFold(folds: DecorationSet, at: number): boolean {
 function compactEntries(fields: readonly WritingField[], folds: DecorationSet, carets: number): number[] {
     if (carets !== 1) return [];
     return fields.flatMap(field => (field.contentFrom === field.to && !insideFold(folds, field.contentFrom) ? [field.contentFrom] : []));
-}
-
-/** A press with the primary button alone, once, which a slide's boundary takes. */
-function plainPress(event: MouseEvent): boolean {
-    return event.button === 0 && event.detail <= 1 && !event.shiftKey && !event.altKey && !event.ctrlKey && !event.metaKey;
 }
 
 class SlideBoundary extends WidgetType {
@@ -385,7 +381,7 @@ export class PresentationEditor extends Component {
                     { key: 'ArrowRight', run: view => this.arrow(view, true) }
                 ])
             ),
-            EditorView.mouseSelectionStyle.of((view, event) => this.boundaryPress(view, event)),
+            EditorView.mouseSelectionStyle.of((view, event) => this.enteringPress(view, event)),
             EditorView.atomicRanges.of(view => view.state.field(field).decorations),
             EditorView.atomicRanges.of(view => view.state.field(field).hidden),
             EditorState.transactionFilter.of(transaction => {
@@ -551,20 +547,18 @@ export class PresentationEditor extends Component {
     }
 
     /**
-     * A plain press on a slide's boundary, decided by where it lands in the DOM rather than by the hit test of the
-     * CodeMirror the author's Obsidian ships. The boundary holds hidden source at both its edges, so a press on it
-     * selects nothing, as on any widget without words, and released within CodeMirror's drag threshold it enters the
-     * slide's first writing.
+     * A plain press on a slide's boundary or an empty field's row, decided by where it lands in the DOM rather than by the
+     * hit test of the CodeMirror the author's Obsidian ships. The boundary holds hidden source at both its edges, and the
+     * row's header and placeholder hold none, so a press on either selects nothing, as on any widget without words, and
+     * released within CodeMirror's drag threshold it enters the slide's first writing or the field.
      */
-    private boundaryPress(view: EditorView, press: MouseEvent): MouseSelectionStyle | null {
+    private enteringPress(view: EditorView, press: MouseEvent): MouseSelectionStyle | null {
         if (!this.running || !plainPress(press)) return null;
         const node = press.targetNode;
         const element = node?.instanceOf(Element) ? node : node?.parentElement;
-        const boundary = element?.closest<HTMLElement>('.markdownpoint-slide-boundary[data-slide]');
-        const slideId = boundary?.dataset.slide;
-        if (!boundary || !slideId || !view.contentDOM.contains(boundary)) return null;
-        const gap = aboveRule(boundary, press.clientY);
-        const pressed = view.state.doc;
+        const enter = this.pressEntry(view, element, press);
+        if (!enter) return null;
+        let pressed = view.state.doc;
         let moved = false;
         // Registered before CodeMirror's own listeners, these end with them
         const ownerDocument = view.dom.ownerDocument;
@@ -582,7 +576,7 @@ export class PresentationEditor extends Component {
             end();
             if (moved || event.button !== 0 || !click()) return;
             ownerDocument.defaultView?.setTimeout(() => {
-                if (click()) this.enterBoundary(view, slideId, gap ? press.clientX : null);
+                if (click()) enter();
             });
         };
         ownerDocument.addEventListener('mousemove', move);
@@ -593,8 +587,41 @@ export class PresentationEditor extends Component {
                 moved ||= Math.max(Math.abs(current.clientX - press.clientX), Math.abs(current.clientY - press.clientY)) >= 10;
                 return view.state.selection;
             },
-            update: () => false
+            // The caret the press itself sets, which CodeMirror sets again in an editor without focus, can take the line
+            // break the end of the file's empty writing ends with: no edit of the author's
+            update: update => {
+                if (
+                    update.docChanged &&
+                    update.transactions.every(transaction => !transaction.docChanged || transaction.isUserEvent('select'))
+                )
+                    pressed = update.state.doc;
+                return false;
+            }
         };
+    }
+
+    /** What a press on `element` enters once released: a slide's boundary its slide, an empty field's hidden header the field. */
+    private pressEntry(view: EditorView, element: Element | null | undefined, press: MouseEvent): (() => void) | null {
+        const boundary = element?.closest<HTMLElement>('.markdownpoint-slide-boundary[data-slide]');
+        const slideId = boundary?.dataset.slide;
+        if (boundary && slideId && view.contentDOM.contains(boundary)) {
+            const gap = aboveRule(boundary, press.clientY);
+            return () => this.enterBoundary(view, slideId, gap ? press.clientX : null);
+        }
+        const header = element?.closest<HTMLElement>('[data-empty-field], [data-placeholder]');
+        if (!header || !view.contentDOM.contains(header)) return null;
+        const { emptyField, placeholder } = header.dataset;
+        return () => this.enterRow(view, emptyField, placeholder);
+    }
+
+    /** An empty field's row, entered: an unwritten placeholder is written, and a field still empty takes the caret. */
+    private enterRow(view: EditorView, key: string | undefined, placeholder: string | undefined): void {
+        if (placeholder) this.writePlaceholder(view, placeholder);
+        else {
+            const field = view.state.field(this.field).fields.find(field => field.key === key);
+            if (field && !field.populated) focusWritingField(view, field);
+        }
+        view.dispatch({ scrollIntoView: true });
     }
 
     /**
