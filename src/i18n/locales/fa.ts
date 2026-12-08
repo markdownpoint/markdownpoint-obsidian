@@ -89,7 +89,7 @@ export const fa: Translations = {
         layoutShortcutLabel: ({ name, digit }: { name: string; digit: string | null }) => (digit ? `${name}، میانبر ${digit}` : name),
         layoutsUnavailable:
             'MarkdownPoint نتوانست طرح‌بندی‌های این ارائه را بخواند. ارائه را در برنامهٔ MarkdownPoint باز کنید تا ببینید چه چیزی را باید اصلاح کنید.',
-        noLayouts: 'طرح زمینهٔ این ارائه هیچ طرح‌بندی‌ای ندارد. با «Edit theme» در برنامهٔ MarkdownPoint یکی اضافه کنید.',
+        noLayouts: 'طرح زمینهٔ این ارائه هیچ طرح‌بندی‌ای ندارد. در برنامهٔ MarkdownPoint، طرح زمینه را ویرایش کنید و یک طرح‌بندی اضافه کنید.',
         layoutChanged: 'طرح‌بندی پیش از آنکه MarkdownPoint بتواند اسلاید را اضافه کند تغییر کرد. دوباره تلاش کنید.',
         newFailed: 'ارائه پیش از آنکه MarkdownPoint بتواند اسلاید را اضافه کند تغییر کرد. دوباره تلاش کنید.',
         actions: 'عملیات اسلاید',
@@ -100,9 +100,12 @@ export const fa: Translations = {
         cutFailed: 'برش اسلایدها انجام نشد. اسلایدها در کلیپ‌بورد هستند و هنوز در ارائه باقی‌اند.',
         paste: 'جاگذاری اسلاید',
         pasteEmpty: 'ابتدا یک اسلاید را در Obsidian کپی کنید.',
-        pasteDestination: 'این اسلایدها از طرح زمینهٔ دیگری استفاده می‌کنند. آن‌ها را در برنامهٔ MarkdownPoint کپی و جاگذاری کنید.',
+        pasteNoLayouts: ({ layouts }: { layouts: string }) =>
+            `MarkdownPoint نمی‌تواند اسلایدها را جاگذاری کند، چون طرح زمینهٔ این ارائه هیچ طرح‌بندی‌ای ندارد. اسلایدها از ${layouts} استفاده می‌کنند. در برنامهٔ MarkdownPoint، طرح زمینه را ویرایش کنید و یک طرح‌بندی اضافه کنید.`,
+        pasteLayoutName: ({ name }: { name: string }) => `«${name}»`,
+        pasteInApp:
+            'MarkdownPoint نمی‌تواند تغییراتی را که این اسلایدها برای این ارائه لازم دارند اعمال کند. آن‌ها را در برنامهٔ MarkdownPoint کپی و جاگذاری کنید.',
         pasteVault: 'این اسلایدها از خزانهٔ دیگری هستند. آن‌ها را در برنامهٔ MarkdownPoint کپی و جاگذاری کنید.',
-        pasteArtwork: 'طرح‌های زمینهٔ این دو ارائه گرافیک متفاوتی دارند. اسلایدها را در برنامهٔ MarkdownPoint کپی و جاگذاری کنید.',
         pasteChanged: 'ارائه پیش از آنکه MarkdownPoint بتواند اسلایدها را جاگذاری کند تغییر کرد. دوباره تلاش کنید.',
         pasteFailed: 'اسلایدها جاگذاری نشدند.',
         copyFailed: 'اسلایدها کپی نشدند.',

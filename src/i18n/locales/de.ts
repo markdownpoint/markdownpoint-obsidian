@@ -92,7 +92,7 @@ export const de: Translations = {
         layoutsUnavailable:
             'MarkdownPoint konnte die Layouts dieser Präsentation nicht lesen. Öffne die Präsentation in der MarkdownPoint-App, um zu sehen, was zu korrigieren ist.',
         noLayouts:
-            'Das Thema dieser Präsentation hat keine Layouts. Wähle „Thema bearbeiten“ in der MarkdownPoint-App, um ein Layout hinzuzufügen.',
+            'Das Thema dieser Präsentation hat keine Layouts. Bearbeite in der MarkdownPoint-App das Thema und füge ein Layout hinzu.',
         layoutChanged: 'Das Layout hat sich geändert, bevor MarkdownPoint die Folie hinzufügen konnte. Versuche es erneut.',
         newFailed: 'Die Präsentation hat sich geändert, bevor MarkdownPoint die Folie hinzufügen konnte. Versuche es erneut.',
         actions: 'Folienaktionen',
@@ -103,10 +103,12 @@ export const de: Translations = {
         cutFailed: 'Die Folien konnten nicht ausgeschnitten werden. Sie sind in der Zwischenablage und weiterhin in der Präsentation.',
         paste: 'Folie einfügen',
         pasteEmpty: 'Kopiere zuerst eine Folie in Obsidian.',
-        pasteDestination: 'Diese Folien verwenden ein anderes Thema. Kopiere sie in der MarkdownPoint-App und füge sie dort ein.',
+        pasteNoLayouts: ({ layouts }: { layouts: string }) =>
+            `MarkdownPoint kann die Folien nicht einfügen, weil das Thema dieser Präsentation keine Layouts hat. Die Folien verwenden ${layouts}. Bearbeite in der MarkdownPoint-App das Thema und füge ein Layout hinzu.`,
+        pasteLayoutName: ({ name }: { name: string }) => `„${name}“`,
+        pasteInApp:
+            'MarkdownPoint kann die Änderungen nicht vornehmen, die für diese Präsentation an diesen Folien nötig sind. Kopiere sie in der MarkdownPoint-App und füge sie dort ein.',
         pasteVault: 'Diese Folien stammen aus einem anderen Vault. Kopiere sie in der MarkdownPoint-App und füge sie dort ein.',
-        pasteArtwork:
-            'Die Themen der beiden Präsentationen haben unterschiedliche Grafiken. Kopiere die Folien in der MarkdownPoint-App und füge sie dort ein.',
         pasteChanged: 'Die Präsentation hat sich geändert, bevor MarkdownPoint die Folien einfügen konnte. Versuche es erneut.',
         pasteFailed: 'Die Folien konnten nicht eingefügt werden.',
         copyFailed: 'Die Folien konnten nicht kopiert werden.',

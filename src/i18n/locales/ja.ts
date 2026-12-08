@@ -92,7 +92,7 @@ export const ja: Translations = {
         layoutsUnavailable:
             'MarkdownPointはこのプレゼンテーションのレイアウトを読み込めませんでした。修正が必要な箇所を確認するには、MarkdownPointアプリで開いてください。',
         noLayouts:
-            'このプレゼンテーションのテーマにはレイアウトがありません。MarkdownPointアプリの“テーマを編集”でレイアウトを追加してください。',
+            'このプレゼンテーションのテーマにはレイアウトがありません。MarkdownPointアプリでテーマを編集して、レイアウトを追加してください。',
         layoutChanged: 'MarkdownPointがスライドを追加する前にレイアウトが変更されました。もう一度お試しください。',
         newFailed: 'MarkdownPointがスライドを追加する前にプレゼンテーションが変更されました。もう一度お試しください。',
         actions: 'スライドの操作',
@@ -103,10 +103,12 @@ export const ja: Translations = {
         cutFailed: 'スライドをカットできませんでした。スライドはクリップボードにあり、プレゼンテーションにも残っています。',
         paste: 'スライドをペースト',
         pasteEmpty: '先にObsidianでスライドをコピーしてください。',
-        pasteDestination: 'これらのスライドは別のテーマを使っています。MarkdownPointアプリでコピーしてペーストしてください。',
+        pasteNoLayouts: ({ layouts }: { layouts: string }) =>
+            `MarkdownPointは、このプレゼンテーションのテーマにレイアウトがないため、スライドをペーストできません。これらのスライドは${layouts}のレイアウトを使っています。MarkdownPointアプリでテーマを編集して、レイアウトを追加してください。`,
+        pasteLayoutName: ({ name }: { name: string }) => `“${name}”`,
+        pasteInApp:
+            'MarkdownPointはこれらのスライドをこのプレゼンテーションに合わせて変更できません。MarkdownPointアプリでコピーしてペーストしてください。',
         pasteVault: 'これらのスライドは別の保管庫のものです。MarkdownPointアプリでコピーしてペーストしてください。',
-        pasteArtwork:
-            '2つのプレゼンテーションのテーマはアートワークが異なります。MarkdownPointアプリでスライドをコピーしてペーストしてください。',
         pasteChanged: 'MarkdownPointがスライドをペーストする前にプレゼンテーションが変更されました。もう一度お試しください。',
         pasteFailed: 'スライドをペーストできませんでした。',
         copyFailed: 'スライドをコピーできませんでした。',

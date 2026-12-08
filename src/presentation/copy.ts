@@ -20,9 +20,22 @@ import { captureSlides } from '../format/capture.ts';
 import { encodeSlideClipboard } from '../format/clipboard.ts';
 import type { PresentationDocument } from '../format/document.ts';
 import type { ThemeDocuments } from '../format/embedded-theme.ts';
+import { isLayoutKey } from '../format/file-paths.ts';
 import { readJsonObject } from '../format/json.ts';
+import { isRecord } from '../format/recognition.ts';
 import { formatStanding, readsFormatFully } from '../format/format-version.ts';
 import { statedMarkdownVersion } from '../readers/markdownpoint-readers.js';
+
+/**
+ * The layouts a slide record's kept words show as: each override's `placeholder-layout`, the layout whose placeholder its
+ * words left, which a paste places those words by.
+ */
+function keptLayouts(record: Readonly<Record<string, unknown>>): string[] {
+    const overrides = isRecord(record.overrides) ? Object.values(record.overrides) : [];
+    return overrides.flatMap(override =>
+        isRecord(override) && isLayoutKey(override['placeholder-layout']) ? [override['placeholder-layout']] : []
+    );
+}
 
 export interface CopySource {
     readonly path: string;
@@ -82,12 +95,15 @@ export class SlideCopy<Context> {
             const captured = captureSlides(source.markdown, source.index, source.companion, selected);
             if (!captured) return { kind: 'unavailable' };
             const layouts = new Set<string>();
+            const kept = new Set<string>();
             for (const part of captured) {
                 const record = readJsonObject(part.record);
                 if (typeof record?.layout !== 'string') return { kind: 'unavailable' };
                 layouts.add(record.layout);
+                for (const key of keptLayouts(record)) kept.add(key);
             }
-            const theme = await this.host.theme(source, metadata, [...layouts]);
+            // The layouts the slides' kept words show as come too, as MarkdownPoint's copy carries them, where they read
+            const theme = await this.host.theme(source, metadata, [...layouts, ...[...kept].filter(key => !layouts.has(key))]);
             if (!current()) return { kind: 'canceled' };
             if (theme === 'changed') return { kind: 'changed' };
             if (!theme) return { kind: 'unavailable' };
@@ -96,7 +112,8 @@ export class SlideCopy<Context> {
                 token,
                 { vault: this.host.vaultId(), path: source.path, presentationId: source.id },
                 captured,
-                theme
+                theme,
+                typeof metadata.markdownpoint === 'string' ? metadata.markdownpoint : undefined
             );
             if (encoded === null) return { kind: 'unavailable' };
             const write = this.writes.then(async (): Promise<SlideCopyResult> => {

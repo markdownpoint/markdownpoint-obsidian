@@ -116,6 +116,26 @@ test("a chart's words read as a table, a theme's and a slide's alike", () => {
     );
 });
 
+test('a picture or table placeholder a slide fills with a chart or a table reads its words as a table', () => {
+    const placeholders = {
+        markdownpoint: '1.0',
+        type: 'layout',
+        objects: [
+            { id: 'photo', type: 'image', placeholder: true },
+            { id: 'title', type: 'text', placeholder: true }
+        ]
+    };
+    const filled = { master, layout: placeholders, layoutKey: 'pictures' };
+    for (const type of ['chart', 'table']) {
+        const result = copyTextSchemas(fields(['photo', 'title']), { layout: 'pictures', overrides: { photo: { type } } }, filled);
+        assert.equal(result?.get('text:photo'), 'table', type);
+        assert.equal(result?.get('text:title'), 'rich-text', type);
+    }
+    // A type the format doesn't take there, or on a text placeholder, still refuses
+    assert.equal(copyTextSchemas(fields(['photo']), { layout: 'pictures', overrides: { photo: { type: 'shape' } } }, filled), null);
+    assert.equal(copyTextSchemas(fields(['title']), { layout: 'pictures', overrides: { title: { type: 'table' } } }, filled), null);
+});
+
 test('missing or mismatched Theme data and malformed object structures refuse schema resolution', () => {
     const part = fields(['title']);
     const record = { layout: 'title' };

@@ -90,7 +90,7 @@ export const pl: Translations = {
         layoutShortcutLabel: ({ name, digit }: { name: string; digit: string | null }) => (digit ? `${name}, skrót ${digit}` : name),
         layoutsUnavailable:
             'MarkdownPoint nie mógł odczytać układów tej prezentacji. Otwórz ją w aplikacji MarkdownPoint, aby zobaczyć, co trzeba poprawić.',
-        noLayouts: 'Motyw tej prezentacji nie ma żadnych układów. Dodaj układ za pomocą „Edit theme” w aplikacji MarkdownPoint.',
+        noLayouts: 'Motyw tej prezentacji nie ma żadnych układów. W aplikacji MarkdownPoint edytuj motyw i dodaj układ.',
         layoutChanged: 'Układ zmienił się, zanim MarkdownPoint zdążył dodać slajd. Spróbuj ponownie.',
         newFailed: 'Prezentacja zmieniła się, zanim MarkdownPoint zdążył dodać slajd. Spróbuj ponownie.',
         actions: 'Opcje slajdu',
@@ -100,9 +100,12 @@ export const pl: Translations = {
         cutFailed: 'Nie udało się wyciąć slajdów. Są w schowku i nadal znajdują się w prezentacji.',
         paste: 'Wklej slajd',
         pasteEmpty: 'Najpierw skopiuj slajd w Obsidian.',
-        pasteDestination: 'Te slajdy używają innego motywu. Skopiuj je i wklej w aplikacji MarkdownPoint.',
+        pasteNoLayouts: ({ layouts }: { layouts: string }) =>
+            `MarkdownPoint nie może wkleić slajdów, ponieważ motyw tej prezentacji nie ma żadnych układów. Slajdy używają układów ${layouts}. W aplikacji MarkdownPoint edytuj motyw i dodaj układ.`,
+        pasteLayoutName: ({ name }: { name: string }) => `„${name}”`,
+        pasteInApp:
+            'MarkdownPoint nie może wprowadzić zmian, których te slajdy wymagają w tej prezentacji. Skopiuj je i wklej w aplikacji MarkdownPoint.',
         pasteVault: 'Te slajdy pochodzą z innego sejfu. Skopiuj je i wklej w aplikacji MarkdownPoint.',
-        pasteArtwork: 'Motywy tych dwóch prezentacji mają różne grafiki. Skopiuj i wklej slajdy w aplikacji MarkdownPoint.',
         pasteChanged: 'Prezentacja zmieniła się, zanim MarkdownPoint zdążył wkleić slajdy. Spróbuj ponownie.',
         pasteFailed: 'Nie udało się wkleić slajdów.',
         copyFailed: 'Nie udało się skopiować slajdów.',

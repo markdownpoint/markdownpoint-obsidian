@@ -89,7 +89,7 @@ export const uk: Translations = {
         layoutShortcutLabel: ({ name, digit }: { name: string; digit: string | null }) => (digit ? `${name}, клавіша ${digit}` : name),
         layoutsUnavailable:
             'MarkdownPoint не зміг прочитати макети цієї презентації. Відкрийте її в застосунку MarkdownPoint, щоб побачити, що виправити.',
-        noLayouts: 'Тема цієї презентації не має макетів. Додайте макет за допомогою «Edit theme» у застосунку MarkdownPoint.',
+        noLayouts: 'Тема цієї презентації не має макетів. У застосунку MarkdownPoint відредагуйте тему й додайте макет.',
         layoutChanged: 'Макет змінився, перш ніж MarkdownPoint встиг додати слайд. Спробуйте ще раз.',
         newFailed: 'Презентація змінилася, перш ніж MarkdownPoint встиг додати слайд. Спробуйте ще раз.',
         actions: 'Дії зі слайдом',
@@ -100,9 +100,12 @@ export const uk: Translations = {
         cutFailed: 'Не вдалося вирізати слайди. Вони є в буфері обміну й залишилися в презентації.',
         paste: 'Вставити слайд',
         pasteEmpty: 'Спершу скопіюйте слайд в Obsidian.',
-        pasteDestination: 'Ці слайди використовують іншу тему. Скопіюйте та вставте їх у застосунку MarkdownPoint.',
+        pasteNoLayouts: ({ layouts }: { layouts: string }) =>
+            `MarkdownPoint не може вставити слайди, бо тема цієї презентації не має макетів. Слайди використовують ${layouts}. У застосунку MarkdownPoint відредагуйте тему й додайте макет.`,
+        pasteLayoutName: ({ name }: { name: string }) => `«${name}»`,
+        pasteInApp:
+            'MarkdownPoint не може внести зміни, потрібні цим слайдам для цієї презентації. Скопіюйте та вставте їх у застосунку MarkdownPoint.',
         pasteVault: 'Ці слайди з іншого сховища. Скопіюйте та вставте їх у застосунку MarkdownPoint.',
-        pasteArtwork: 'Теми цих двох презентацій мають різну графіку. Скопіюйте та вставте слайди в застосунку MarkdownPoint.',
         pasteChanged: 'Презентація змінилася, перш ніж MarkdownPoint встиг вставити слайди. Спробуйте ще раз.',
         pasteFailed: 'Не вдалося вставити слайди.',
         copyFailed: 'Не вдалося скопіювати слайди.',

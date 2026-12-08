@@ -89,7 +89,7 @@ export const tr: Translations = {
         layoutShortcutLabel: ({ name, digit }: { name: string; digit: string | null }) => (digit ? `${name}, kısayol ${digit}` : name),
         layoutsUnavailable:
             'MarkdownPoint, bu sununun yerleşimlerini okuyamadı. Neyi düzeltmeniz gerektiğini görmek için sunuyu MarkdownPoint uygulamasında açın.',
-        noLayouts: 'Bu sununun temasında hiç yerleşim yok. MarkdownPoint uygulamasında “Edit theme” ile bir yerleşim ekleyin.',
+        noLayouts: 'Bu sununun temasında hiç yerleşim yok. MarkdownPoint uygulamasında temayı düzenleyip bir yerleşim ekleyin.',
         layoutChanged: 'Yerleşim, MarkdownPoint slaytı ekleyemeden değişti. Tekrar deneyin.',
         newFailed: 'Sunu, MarkdownPoint slaytı ekleyemeden değişti. Tekrar deneyin.',
         actions: 'Slayt eylemleri',
@@ -99,9 +99,12 @@ export const tr: Translations = {
         cutFailed: 'Slaytlar kesilemedi. Panoya kopyalandı ve hâlâ sunuda.',
         paste: 'Slaytı yapıştır',
         pasteEmpty: 'Önce Obsidian’da bir slayt kopyalayın.',
-        pasteDestination: 'Bu slaytlar başka bir tema kullanıyor. Slaytları MarkdownPoint uygulamasında kopyalayıp yapıştırın.',
+        pasteNoLayouts: ({ layouts }: { layouts: string }) =>
+            `MarkdownPoint, bu sununun temasında hiç yerleşim olmadığından slaytları yapıştıramaz. Slaytlarda ${layouts} kullanılıyor. MarkdownPoint uygulamasında temayı düzenleyip bir yerleşim ekleyin.`,
+        pasteLayoutName: ({ name }: { name: string }) => `“${name}”`,
+        pasteInApp:
+            'MarkdownPoint, bu slaytların bu sunu için gerektirdiği değişiklikleri yapamaz. Slaytları MarkdownPoint uygulamasında kopyalayıp yapıştırın.',
         pasteVault: 'Bu slaytlar başka bir kasaya ait. Slaytları MarkdownPoint uygulamasında kopyalayıp yapıştırın.',
-        pasteArtwork: 'İki sununun temalarında farklı görseller var. Slaytları MarkdownPoint uygulamasında kopyalayıp yapıştırın.',
         pasteChanged: 'Sunu, MarkdownPoint slaytları yapıştıramadan değişti. Tekrar deneyin.',
         pasteFailed: 'Slaytlar yapıştırılamadı.',
         copyFailed: 'Slaytlar kopyalanamadı.',

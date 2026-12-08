@@ -16,22 +16,54 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { Component, MarkdownView, Notice } from 'obsidian';
-import type { App, TFile } from 'obsidian';
+import { Component, MarkdownView, Notice, TFile } from 'obsidian';
+import type { App } from 'obsidian';
 import { decodeSlideClipboard, SLIDE_CLIPBOARD_MIME } from '../format/clipboard.ts';
 import { clipboardVaultId, clipboardDigest, ownsClipboardCut, CLIPBOARD_CUT_KEY } from '../settings/clipboard.ts';
-import { uiText } from '../ui-text.ts';
+import { uiList, uiText } from '../ui-text.ts';
 import { mintId } from '../format/id-allocation.ts';
 import { readJsonObject } from '../format/json.ts';
-import { prepareClipboardPaste, sameClipboardPresentation, sameClipboardTheme } from '../format/paste.ts';
+import { layoutName } from '../format/new-slide.ts';
+import { clipboardSlideIds, prepareClipboardPaste, sameClipboardPresentation, sameClipboardTheme } from '../format/paste.ts';
+import { planClipboardSlides, sameRecord } from '../format/paste-plan.ts';
+import type { SlideClipboard } from '../format/clipboard.ts';
+import type { PreparedPart } from '../format/insert.ts';
+import type { SlidePastePlan } from '../readers/markdownpoint-readers.js';
 import type { PresentationEditor } from '../editor/presentation-editor.ts';
 import type { SlideData } from './slide-data.ts';
 import { SlideCopy } from './copy.ts';
 import type { SlideCopyResult } from './copy.ts';
 import type { PresentationReader } from './reader.ts';
 import { readEmbeddedThemeOrChange } from './theme-reader.ts';
-import { ThemeArtworkMismatch, transferSlideFiles } from './transfer-files.ts';
+import { transferSlideFiles } from './transfer-files.ts';
 import type { TransferredSlides } from './transfer-files.ts';
+
+/** The copied slides' layouts by name, as a notice lists them. */
+function slideLayouts(packet: SlideClipboard): string {
+    const keys = new Set(
+        packet.captured.flatMap(part => {
+            const key = readJsonObject(part.record)?.layout;
+            return typeof key === 'string' ? [key] : [];
+        })
+    );
+    return uiList.format(
+        [...keys].map(key => uiText.slides.pasteLayoutName({ name: layoutName(key, packet.theme.layouts.get(key)?.value ?? {}) }))
+    );
+}
+
+/** Why a planned paste is refused, as a notice says it: none when the plugin pastes it as MarkdownPoint's paste does. */
+function pasteRefusal(plan: SlidePastePlan, packet: SlideClipboard): string | null {
+    if (!plan.pastes)
+        return plan.refusal === 'no-layouts' ? uiText.slides.pasteNoLayouts({ layouts: slideLayouts(packet) }) : uiText.slides.pasteFailed;
+    return plan.slides.some(slide => slide.appWork.length) ? uiText.slides.pasteInApp : null;
+}
+
+/** A plan's slides as the editor inserts them, or none when the plan no longer pastes as it did. */
+function plannedParts(plan: SlidePastePlan | null): readonly PreparedPart[] | null {
+    return plan?.pastes && !plan.slides.some(slide => slide.appWork.length)
+        ? plan.slides.map(({ id, markdown, record }) => ({ id, markdown, record }))
+        : null;
+}
 
 interface CopyContext {
     readonly view: MarkdownView | null;
@@ -151,19 +183,26 @@ export class PresentationClipboard extends Component {
                     new Notice(uiText.slides.pasteChanged);
                     return;
                 }
-                if (!theme || !sameClipboardTheme(packet, theme)) {
-                    new Notice(uiText.slides.pasteDestination);
+                if (!theme) {
+                    new Notice(uiText.slides.layoutsUnavailable);
                     return;
                 }
-                const documents = [theme.master, ...theme.layouts.values()].map(document => {
-                    const file = this.app.vault.getFileByPath(document.path);
-                    return { file, path: document.path, mtime: file?.stat.mtime, size: file?.stat.size };
+                // Every JSON file the theme was read from, all of which place the slides, and no file added since
+                const themeFiles = theme.files.map(({ name }) => {
+                    const path = `${theme.root}/${name}`;
+                    const file = this.app.vault.getFileByPath(path);
+                    return { file, path, mtime: file?.stat.mtime, size: file?.stat.size };
                 });
+                const themeJson = () =>
+                    (this.app.vault.getFolderByPath(theme.root)?.children ?? []).filter(
+                        file => file instanceof TFile && file.name.toLowerCase().endsWith('.json')
+                    ).length;
                 const current = () =>
                     this.current(context) &&
                     view.getViewData() === markdown &&
                     this.reader.companionFor(input.file, snapshot) === companion &&
-                    documents.every(
+                    themeJson() === themeFiles.length &&
+                    themeFiles.every(
                         document =>
                             document.file &&
                             this.app.vault.getFileByPath(document.path) === document.file &&
@@ -171,23 +210,61 @@ export class PresentationClipboard extends Component {
                             document.file.stat.size === document.size
                     );
                 const samePresentation = sameClipboardPresentation(packet, origin);
+                const digest = samePresentation ? await clipboardDigest(result.source!) : null;
+                const restoreCut = digest !== null && ownsClipboardCut(this.app, digest);
+                const remembered = this.data?.remembered(context.path, snapshot.id) ?? new Map<string, string>();
+                // A theme that differs from the copy's places the slides as MarkdownPoint's paste does, planned once and
+                // refused before a file is copied
+                const sameTheme = sameClipboardTheme(packet, theme);
+                const slideIds = sameTheme ? null : clipboardSlideIds(packet, snapshot.document, companion, remembered, mintId, restoreCut);
+                const planned = slideIds && planClipboardSlides(packet, packet.captured, theme.schematics, slideIds);
+                if (!sameTheme) {
+                    if (!planned || !this.current(context)) {
+                        if (this.current(context)) new Notice(uiText.slides.pasteChanged);
+                        return;
+                    }
+                    // A cut pasted back keeps its slides' ids, by which its undo restores their records: one the theme
+                    // since changed would land on another layout, under an id whose record the undo then gets wrong
+                    const restoring = slideIds.every((id, at) => id === packet.captured[at]!.id);
+                    if (
+                        restoring &&
+                        planned.pastes &&
+                        planned.slides.some((slide, at) => !sameRecord(slide.record, packet.captured[at]!.record))
+                    ) {
+                        new Notice(uiText.slides.pasteFailed);
+                        return;
+                    }
+                    const refusal = pasteRefusal(planned, packet);
+                    if (refusal) {
+                        new Notice(refusal);
+                        return;
+                    }
+                }
                 const controller = new context.window.document.defaultView!.AbortController();
                 this.transfer = controller;
                 let transferred: TransferredSlides | null = null;
                 let inserted = false;
                 try {
                     if (!samePresentation)
-                        transferred = await transferSlideFiles(this.app, packet, context.file, theme, current, controller.signal);
-                    const incoming = transferred ? { ...packet, captured: transferred.captured } : packet;
-                    const digest = samePresentation ? await clipboardDigest(result.source!) : null;
-                    const prepared = prepareClipboardPaste(
-                        incoming,
-                        snapshot.document,
-                        companion,
-                        this.data?.remembered(context.path, snapshot.id) ?? new Map(),
-                        mintId,
-                        digest !== null && ownsClipboardCut(this.app, digest)
-                    );
+                        transferred = await transferSlideFiles(
+                            this.app,
+                            // A planned paste brings the files its slides name as planned, and only those
+                            planned ? { ...packet, captured: plannedParts(planned)! } : packet,
+                            context.file,
+                            theme,
+                            current,
+                            controller.signal
+                        );
+                    const prepared = sameTheme
+                        ? prepareClipboardPaste(
+                              transferred ? { ...packet, captured: transferred.captured } : packet,
+                              snapshot.document,
+                              companion,
+                              remembered,
+                              mintId,
+                              restoreCut
+                          )
+                        : (transferred?.captured ?? plannedParts(planned));
                     const valid = () => current() && (!transferred || transferred.current());
                     if (!prepared || !valid()) {
                         if (this.current(context)) new Notice(uiText.slides.pasteChanged);
@@ -203,8 +280,7 @@ export class PresentationClipboard extends Component {
             })
             .catch((error: unknown) => {
                 console.error(error);
-                if (this.running && initial.canApply())
-                    new Notice(error instanceof ThemeArtworkMismatch ? uiText.slides.pasteArtwork : uiText.slides.pasteFailed);
+                if (this.running && initial.canApply()) new Notice(uiText.slides.pasteFailed);
             });
         this.pastes = action;
         return action;

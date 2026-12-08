@@ -46,6 +46,8 @@ export function slideThumbnails(readState: (view: EditorView) => SlideThumbnailS
             view.requestMeasure({
                 key: host,
                 read: () => {
+                    // A measure queued before the editor let go of this plugin reads nothing: its state is gone.
+                    if (!active) return null;
                     const available = readState(view);
                     const bounds = host.getBoundingClientRect();
                     const content = view.contentDOM.getBoundingClientRect();
@@ -84,8 +86,9 @@ export function slideThumbnails(readState: (view: EditorView) => SlideThumbnailS
                     }
                     return { items, presentationId: available.id, heights, document: view.state.doc };
                 },
-                write: ({ items, presentationId, heights, document }) => {
-                    if (!active) return;
+                write: measured => {
+                    if (!active || !measured) return;
+                    const { items, presentationId, heights, document } = measured;
                     let changed = false;
                     const keep = new Set(items.map(item => item.id));
                     for (const [id, column] of columns)

@@ -49,6 +49,16 @@ export interface ReleaseNote {
 /** Newest first. A new release goes at the top. */
 const RELEASE_NOTES: ReleaseNote[] = [
     {
+        version: '1.0.16',
+        date: '2026-12-08',
+        improved: [
+            'You can now paste slides between presentations with different themes or different versions of Basic. As in the MarkdownPoint app, each slide gets the closest layout its new theme has.'
+        ],
+        fixed: [
+            'A presentation with words before its first slide, such as the heading Obsidian Linter adds, no longer opens as an ordinary note. [#20](https://markdownpoint.com/feedback/20/)'
+        ]
+    },
+    {
         version: '1.0.15',
         date: '2026-12-07'
     },

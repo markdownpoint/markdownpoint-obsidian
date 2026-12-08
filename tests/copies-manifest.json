@@ -2,7 +2,7 @@
   "files": {
     "src/core/new-presentation-style.ts": "c8b2d7534086ce2191318fe1c30e83b7a20fa5c64a365c0f9af0042d2ffbf18f",
     "src/themes/basic/blank.json": "121a789a439fb12fb1543e22fbebd9b89d884c69aace6b85ee869529a24a1a4e",
-    "src/themes/basic/content-with-header.json": "bd5428c387995e0ae95045ccbd2c92dfd4301e7f55192ab7d7086fafcbd2599f",
+    "src/themes/basic/content-with-header.json": "b9b168b3618a879b2922649609e04b2466dd35cba6f7d11fee7c5989fff15251",
     "src/themes/basic/content.json": "3bc78ef8f8ef20aace2b6312be6e7295814659a70c352224859a1a7edb0a22fa",
     "src/themes/basic/image-text-with-header.json": "39efa5e6f90d0c55a0be5cda7c45e33e369d4882c0877ea5b4addea49e0e2136",
     "src/themes/basic/image-text.json": "038e8eca983ce66ee28fdf5564b2d1eac5472aea0867b2b3079cd4c054420333",

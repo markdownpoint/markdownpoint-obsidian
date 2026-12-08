@@ -91,7 +91,7 @@ export const ru: Translations = {
             digit ? `${name}, горячая клавиша ${digit}` : name,
         layoutsUnavailable:
             'MarkdownPoint не смог прочитать макеты этой презентации. Откройте её в приложении MarkdownPoint, чтобы увидеть, что исправить.',
-        noLayouts: 'В теме этой презентации нет макетов. Добавьте макет с помощью «Edit theme» в приложении MarkdownPoint.',
+        noLayouts: 'В теме этой презентации нет макетов. В приложении MarkdownPoint отредактируйте тему и добавьте макет.',
         layoutChanged: 'Макет изменился до того, как MarkdownPoint успел добавить слайд. Повторите попытку.',
         newFailed: 'Презентация изменилась до того, как MarkdownPoint успел добавить слайд. Повторите попытку.',
         actions: 'Действия со слайдом',
@@ -102,9 +102,12 @@ export const ru: Translations = {
         cutFailed: 'Не удалось вырезать слайды. Они находятся в буфере обмена и остались в презентации.',
         paste: 'Вставить слайд',
         pasteEmpty: 'Сначала скопируйте слайд в Obsidian.',
-        pasteDestination: 'В этих слайдах используется другая тема. Скопируйте и вставьте их в приложении MarkdownPoint.',
+        pasteNoLayouts: ({ layouts }: { layouts: string }) =>
+            `MarkdownPoint не может вставить слайды, так как в теме этой презентации нет макетов. Слайды используют ${layouts}. В приложении MarkdownPoint отредактируйте тему и добавьте макет.`,
+        pasteLayoutName: ({ name }: { name: string }) => `«${name}»`,
+        pasteInApp:
+            'MarkdownPoint не может внести изменения, которые нужны этим слайдам для этой презентации. Скопируйте и вставьте их в приложении MarkdownPoint.',
         pasteVault: 'Эти слайды из другого хранилища. Скопируйте и вставьте их в приложении MarkdownPoint.',
-        pasteArtwork: 'У тем этих двух презентаций разная графика. Скопируйте и вставьте слайды в приложении MarkdownPoint.',
         pasteChanged: 'Презентация изменилась до того, как MarkdownPoint успел вставить слайды. Повторите попытку.',
         pasteFailed: 'Не удалось вставить слайды.',
         copyFailed: 'Не удалось скопировать слайды.',

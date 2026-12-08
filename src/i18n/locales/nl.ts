@@ -91,7 +91,7 @@ export const nl: Translations = {
         layoutShortcutLabel: ({ name, digit }: { name: string; digit: string | null }) => (digit ? `${name}, sneltoets ${digit}` : name),
         layoutsUnavailable:
             'MarkdownPoint kon de lay-outs van deze presentatie niet lezen. Open de presentatie in de MarkdownPoint-app om te zien wat er hersteld moet worden.',
-        noLayouts: 'Het thema van deze presentatie heeft geen lay-outs. Voeg er een toe met “Edit theme” in de MarkdownPoint-app.',
+        noLayouts: 'Het thema van deze presentatie heeft geen lay-outs. Bewerk in de MarkdownPoint-app het thema en voeg een lay-out toe.',
         layoutChanged: 'De lay-out is gewijzigd voordat MarkdownPoint de dia kon toevoegen. Probeer het opnieuw.',
         newFailed: 'De presentatie is gewijzigd voordat MarkdownPoint de dia kon toevoegen. Probeer het opnieuw.',
         actions: 'Dia-acties',
@@ -102,10 +102,12 @@ export const nl: Translations = {
         cutFailed: 'Kon de dia’s niet knippen. Ze staan op het klembord en nog in de presentatie.',
         paste: 'Dia plakken',
         pasteEmpty: 'Kopieer eerst een dia in Obsidian.',
-        pasteDestination: 'Deze dia’s gebruiken een ander thema. Kopieer en plak ze in de MarkdownPoint-app.',
+        pasteNoLayouts: ({ layouts }: { layouts: string }) =>
+            `MarkdownPoint kan de dia’s niet plakken, omdat het thema van deze presentatie geen lay-outs heeft. De dia’s gebruiken ${layouts}. Bewerk in de MarkdownPoint-app het thema en voeg een lay-out toe.`,
+        pasteLayoutName: ({ name }: { name: string }) => `“${name}”`,
+        pasteInApp:
+            'MarkdownPoint kan de wijzigingen niet aanbrengen die deze dia’s voor deze presentatie nodig hebben. Kopieer en plak ze in de MarkdownPoint-app.',
         pasteVault: 'Deze dia’s komen uit een andere kluis. Kopieer en plak ze in de MarkdownPoint-app.',
-        pasteArtwork:
-            'De thema’s van de twee presentaties hebben verschillende afbeeldingen. Kopieer en plak de dia’s in de MarkdownPoint-app.',
         pasteChanged: 'De presentatie is gewijzigd voordat MarkdownPoint de dia’s kon plakken. Probeer het opnieuw.',
         pasteFailed: 'Kon de dia’s niet plakken.',
         copyFailed: 'Kon de dia’s niet kopiëren.',

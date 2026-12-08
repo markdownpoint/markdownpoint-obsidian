@@ -134,8 +134,15 @@ test('a presentation opens only as MarkdownPoint opens it, and its author learns
     assert.equal(opens(reader, view), true);
     assert.deepEqual(notices, []);
 
-    // Words before the first slide marker belong to no slide, which MarkdownPoint refuses in slides.md
-    const refused = vault({ 'Talk/slides.md': markdown(['a'], 'Stray words\n\n'), 'Talk/presentation.mdpoint': companion(['a']) });
+    // Words before the first slide marker are the author's own, on no slide, as a heading Obsidian Linter adds is
+    const headed = vault({ 'Talk/slides.md': markdown(['a'], '# Talk\n\n'), 'Talk/presentation.mdpoint': companion(['a']) });
+    const titled = headed.app.open('Talk/slides.md');
+    await settle();
+    assert.equal(opens(headed.reader, titled), true);
+    assert.deepEqual(notices, []);
+
+    // A comment one slip from a slide marker there is refused, as MarkdownPoint refuses it in slides.md
+    const refused = vault({ 'Talk/slides.md': markdown(['a'], '<!-- slid: intro -->\n\n'), 'Talk/presentation.mdpoint': companion(['a']) });
     const note = refused.app.open('Talk/slides.md');
     await settle();
     assert.equal(opens(refused.reader, note), false);
@@ -506,7 +513,7 @@ test("files unchanged since their last read aren't read as a pair again, by the 
     assert.equal(pairsRead.count, opened);
     // A change to either file reads the pair anew, once for the reader and the reading view together
     for (const [file, contents] of [
-        [path, markdown(['a'], 'Notes before the first slide.\n\n')],
+        [path, markdown(['a'], '<!-- Sectoin: a -->\n\n')],
         [companionPath, companion(['a', 'b'])]
     ] as const) {
         const before = pairsRead.count;

@@ -378,9 +378,9 @@ test('section heading ranges preserve source positions, including empty and trai
 test('caret lookup follows slide ranges without claiming section headings', () => {
     const markdown =
         'Frontmatter gap.\n<!-- section: opening -->\n# Opening\n<!-- slide: first -->\n<!-- text: title -->\nFirst.\n\n<!-- notes -->\nRemember.\n\n<!-- section: ending -->\n# Ending\n<!-- slide: last -->\n<!-- text: body -->\nLast.\n';
-    // Read from its start, the gap's words stand in no block before the first section
-    assert.equal(indexPresentation(markdown, 0), null);
-    const document = indexPresentation(markdown, 'Frontmatter gap.\n'.length)!;
+    // Read from its start, the gap's words are the author's own, on no slide and in no section
+    assert.deepEqual(indexPresentation(markdown, 0), indexPresentation(markdown, 'Frontmatter gap.\n'.length));
+    const document = indexPresentation(markdown, 0)!;
     const [first, last] = document.slides;
     assert.ok(first && last);
     for (const slide of document.slides) {

@@ -41,8 +41,11 @@ export interface SlideClipboard {
     readonly token: string;
     readonly origin: ClipboardOrigin;
     readonly captured: readonly CapturedPart[];
+    /** The slides' theme: its master, their layouts, and the layouts their kept words name, which it reads. */
     readonly theme: ThemeDocuments;
     readonly schemas: ReadonlyMap<string, PartTextSchemas>;
+    /** The version of the presentation file they were copied from, where it states one. */
+    readonly version?: string;
 }
 
 /** Only this plugin's versioned custom format carries whole slides. */
@@ -50,10 +53,12 @@ export function encodeSlideClipboard(
     token: string,
     origin: ClipboardOrigin,
     captured: readonly CapturedPart[],
-    theme: ThemeDocuments
+    theme: ThemeDocuments,
+    version?: string
 ): string | null {
     const source = JSON.stringify({
-        version: 5,
+        version: 6,
+        ...(version === undefined ? {} : { fileVersion: version }),
         token,
         origin: { vault: origin.vault, path: origin.path, presentationId: origin.presentationId },
         slides: captured.map(({ id, markdown, record }) => ({ id, markdown, record })),
@@ -72,7 +77,9 @@ export function decodeSlideClipboard(source: string): SlideClipboard | null {
     const value = readJsonObject(source);
     if (
         !value ||
-        value.version !== 5 ||
+        // A version 5 copy, as a cut taken before an update holds it, carries no file version or kept-words layouts
+        (value.version !== 5 && value.version !== 6) ||
+        (value.fileVersion !== undefined && (value.version !== 6 || typeof value.fileVersion !== 'string')) ||
         !isUuid(value.token) ||
         !isRecord(value.origin) ||
         !isUuid(value.origin.vault) ||
@@ -141,5 +148,12 @@ export function decodeSlideClipboard(source: string): SlideClipboard | null {
         schemas.set(part.id, resolved);
         slides.push({ id: part.id, markdown: part.markdown, record: part.record });
     }
-    return { token: value.token, origin, captured: slides, theme, schemas };
+    return {
+        token: value.token,
+        origin,
+        captured: slides,
+        theme,
+        schemas,
+        ...(typeof value.fileVersion === 'string' ? { version: value.fileVersion } : {})
+    };
 }

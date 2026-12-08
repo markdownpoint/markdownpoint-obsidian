@@ -45,3 +45,26 @@ export function loadLocalUi(host: LocalStorageHost): LocalUiState {
 export function saveLocalUi(host: LocalStorageHost, state: LocalUiState): void {
     host.saveLocalStorage(LOCAL_UI_KEY, { outlineSide: state.outlineSide });
 }
+
+// Kept apart from the sidebar choice, which saveLocalUi writes whole
+export const OUTLINE_REVEAL_KEY = 'markdownpoint:outline-reveal';
+
+/** Whether this device still brings the outline forward at the first presentation it opens. */
+export type OutlineReveal = 'pending' | 'done';
+
+/**
+ * Decided at the first load on this device and stored at once, so a first session that opens no
+ * presentation still reveals in a later one. A device that ran an earlier version has opened its
+ * presentations already and keeps the layout it has.
+ */
+export function loadOutlineReveal(host: LocalStorageHost, ranBefore: boolean): OutlineReveal {
+    const stored = host.loadLocalStorage(OUTLINE_REVEAL_KEY);
+    if (stored === 'pending' || stored === 'done') return stored;
+    const reveal = ranBefore ? 'done' : 'pending';
+    host.saveLocalStorage(OUTLINE_REVEAL_KEY, reveal);
+    return reveal;
+}
+
+export function finishOutlineReveal(host: LocalStorageHost): void {
+    host.saveLocalStorage(OUTLINE_REVEAL_KEY, 'done');
+}

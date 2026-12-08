@@ -90,7 +90,7 @@ export const es: Translations = {
         layoutShortcutLabel: ({ name, digit }: { name: string; digit: string | null }) => (digit ? `${name}, atajo ${digit}` : name),
         layoutsUnavailable:
             'MarkdownPoint no pudo leer las disposiciones de esta presentación. Ábrela en la app MarkdownPoint para ver qué hay que corregir.',
-        noLayouts: 'El tema de esta presentación no tiene disposiciones. Añade una con “Editar tema” en la app MarkdownPoint.',
+        noLayouts: 'El tema de esta presentación no tiene disposiciones. En la app MarkdownPoint, edita el tema y añade una disposición.',
         layoutChanged: 'La disposición cambió antes de que MarkdownPoint pudiera añadir la diapositiva. Inténtalo de nuevo.',
         newFailed: 'La presentación cambió antes de que MarkdownPoint pudiera añadir la diapositiva. Inténtalo de nuevo.',
         actions: 'Acciones de diapositiva',
@@ -101,10 +101,12 @@ export const es: Translations = {
         cutFailed: 'No se pudieron cortar las diapositivas. Están en el portapapeles y siguen en la presentación.',
         paste: 'Pegar diapositiva',
         pasteEmpty: 'Copia primero una diapositiva en Obsidian.',
-        pasteDestination: 'Estas diapositivas usan otro tema. Cópialas y pégalas en la app MarkdownPoint.',
+        pasteNoLayouts: ({ layouts }: { layouts: string }) =>
+            `MarkdownPoint no puede pegar las diapositivas porque el tema de esta presentación no tiene disposiciones. Las diapositivas usan ${layouts}. En la app MarkdownPoint, edita el tema y añade una disposición.`,
+        pasteLayoutName: ({ name }: { name: string }) => `“${name}”`,
+        pasteInApp:
+            'MarkdownPoint no puede hacer los cambios que estas diapositivas necesitan para esta presentación. Cópialas y pégalas en la app MarkdownPoint.',
         pasteVault: 'Estas diapositivas son de otra bóveda. Cópialas y pégalas en la app MarkdownPoint.',
-        pasteArtwork:
-            'Los temas de las dos presentaciones tienen ilustraciones distintas. Copia y pega las diapositivas en la app MarkdownPoint.',
         pasteChanged: 'La presentación cambió antes de que MarkdownPoint pudiera pegar las diapositivas. Inténtalo de nuevo.',
         pasteFailed: 'No se pudieron pegar las diapositivas.',
         copyFailed: 'No se pudieron copiar las diapositivas.',

@@ -91,7 +91,7 @@ export const pt: Translations = {
         layoutShortcutLabel: ({ name, digit }: { name: string; digit: string | null }) => (digit ? `${name}, atalho ${digit}` : name),
         layoutsUnavailable:
             'O MarkdownPoint não conseguiu ler as disposições desta apresentação. Abra-a na aplicação MarkdownPoint para ver o que corrigir.',
-        noLayouts: 'O tema desta apresentação não tem disposições. Adicione uma com “Edit theme” na aplicação MarkdownPoint.',
+        noLayouts: 'O tema desta apresentação não tem disposições. Na aplicação MarkdownPoint, edite o tema e adicione uma disposição.',
         layoutChanged: 'A disposição foi alterada antes de o MarkdownPoint conseguir adicionar o diapositivo. Tente novamente.',
         newFailed: 'A apresentação foi alterada antes de o MarkdownPoint conseguir adicionar o diapositivo. Tente novamente.',
         actions: 'Ações do diapositivo',
@@ -102,9 +102,12 @@ export const pt: Translations = {
         cutFailed: 'Não foi possível cortar os diapositivos. Estão na área de transferência e continuam na apresentação.',
         paste: 'Colar diapositivo',
         pasteEmpty: 'Copie primeiro um diapositivo no Obsidian.',
-        pasteDestination: 'Estes diapositivos usam outro tema. Copie-os e cole-os na aplicação MarkdownPoint.',
+        pasteNoLayouts: ({ layouts }: { layouts: string }) =>
+            `O MarkdownPoint não pode colar os diapositivos porque o tema desta apresentação não tem disposições. Os diapositivos usam ${layouts}. Na aplicação MarkdownPoint, edite o tema e adicione uma disposição.`,
+        pasteLayoutName: ({ name }: { name: string }) => `“${name}”`,
+        pasteInApp:
+            'O MarkdownPoint não consegue fazer as alterações de que estes diapositivos precisam para esta apresentação. Copie-os e cole-os na aplicação MarkdownPoint.',
         pasteVault: 'Estes diapositivos são de outro cofre. Copie-os e cole-os na aplicação MarkdownPoint.',
-        pasteArtwork: 'Os temas das duas apresentações têm grafismos diferentes. Copie e cole os diapositivos na aplicação MarkdownPoint.',
         pasteChanged: 'A apresentação foi alterada antes de o MarkdownPoint conseguir colar os diapositivos. Tente novamente.',
         pasteFailed: 'Não foi possível colar os diapositivos.',
         copyFailed: 'Não foi possível copiar os diapositivos.',

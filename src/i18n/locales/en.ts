@@ -86,7 +86,7 @@ export const en = {
         shortcutFailed: 'Couldn’t save the shortcut.',
         layoutShortcutLabel: ({ name, digit }: { name: string; digit: string | null }) => (digit ? `${name}, shortcut ${digit}` : name),
         layoutsUnavailable: 'MarkdownPoint couldn’t read this presentation’s layouts. Open it in the MarkdownPoint app to see what to fix.',
-        noLayouts: 'This presentation’s theme has no layouts. Add one with “Edit theme” in the MarkdownPoint app.',
+        noLayouts: 'This presentation’s theme has no layouts. In the MarkdownPoint app, edit the theme and add a layout.',
         layoutChanged: 'The layout changed before MarkdownPoint could add the slide. Try again.',
         newFailed: 'The presentation changed before MarkdownPoint could add the slide. Try again.',
         actions: 'Slide actions',
@@ -97,9 +97,12 @@ export const en = {
         cutFailed: 'Couldn’t cut the slides. They’re on the clipboard and still in the presentation.',
         paste: 'Paste slide',
         pasteEmpty: 'Copy a slide in Obsidian first.',
-        pasteDestination: 'These slides use another theme. Copy and paste them in the MarkdownPoint app.',
+        pasteNoLayouts: ({ layouts }: { layouts: string }) =>
+            `MarkdownPoint can’t paste the slides because this presentation’s theme has no layouts. The slides use ${layouts}. In the MarkdownPoint app, edit the theme and add a layout.`,
+        pasteLayoutName: ({ name }: { name: string }) => `“${name}”`,
+        pasteInApp:
+            'MarkdownPoint can’t make the changes these slides need for this presentation. Copy and paste them in the MarkdownPoint app.',
         pasteVault: 'These slides are from another vault. Copy and paste them in the MarkdownPoint app.',
-        pasteArtwork: 'The two presentations’ themes have different artwork. Copy and paste the slides in the MarkdownPoint app.',
         pasteChanged: 'The presentation changed before MarkdownPoint could paste the slides. Try again.',
         pasteFailed: 'Couldn’t paste the slides.',
         copyFailed: 'Couldn’t copy the slides.',

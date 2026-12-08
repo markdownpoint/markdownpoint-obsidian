@@ -88,7 +88,7 @@ export const ar: Translations = {
         shortcutFailed: 'تعذّر حفظ الاختصار.',
         layoutShortcutLabel: ({ name, digit }: { name: string; digit: string | null }) => (digit ? `${name}، الاختصار ${digit}` : name),
         layoutsUnavailable: 'تعذّر على MarkdownPoint قراءة تخطيطات هذا العرض التقديمي. افتحه في تطبيق MarkdownPoint لمعرفة ما يجب إصلاحه.',
-        noLayouts: 'لا تحتوي سمة هذا العرض التقديمي على أي تخطيطات. أضف تخطيطًا باستخدام «Edit theme» في تطبيق MarkdownPoint.',
+        noLayouts: 'لا تحتوي سمة هذا العرض التقديمي على أي تخطيطات. في تطبيق MarkdownPoint، عدّل السمة وأضف تخطيطًا.',
         layoutChanged: 'تغيّر التخطيط قبل أن يتمكن MarkdownPoint من إضافة الشريحة. حاول مرة أخرى.',
         newFailed: 'تغيّر العرض التقديمي قبل أن يتمكن MarkdownPoint من إضافة الشريحة. حاول مرة أخرى.',
         actions: 'إجراءات الشريحة',
@@ -98,9 +98,12 @@ export const ar: Translations = {
         cutFailed: 'تعذّر قص الشرائح. الشرائح في الحافظة وما زالت في العرض التقديمي.',
         paste: 'لصق الشريحة',
         pasteEmpty: 'انسخ شريحة في Obsidian أولًا.',
-        pasteDestination: 'تستخدم هذه الشرائح سمة أخرى. انسخها والصقها في تطبيق MarkdownPoint.',
+        pasteNoLayouts: ({ layouts }: { layouts: string }) =>
+            `يتعذّر على MarkdownPoint لصق الشرائح لأن سمة هذا العرض التقديمي لا تحتوي على أي تخطيطات. تستخدم الشرائح ${layouts}. في تطبيق MarkdownPoint، عدّل السمة وأضف تخطيطًا.`,
+        pasteLayoutName: ({ name }: { name: string }) => `«${name}»`,
+        pasteInApp:
+            'يتعذّر على MarkdownPoint إجراء التغييرات التي تحتاج إليها هذه الشرائح لهذا العرض التقديمي. انسخها والصقها في تطبيق MarkdownPoint.',
         pasteVault: 'هذه الشرائح من خزنة أخرى. انسخها والصقها في تطبيق MarkdownPoint.',
-        pasteArtwork: 'تختلف رسومات سمتَي العرضين التقديميين. انسخ الشرائح والصقها في تطبيق MarkdownPoint.',
         pasteChanged: 'تغيّر العرض التقديمي قبل أن يتمكن MarkdownPoint من لصق الشرائح. حاول مرة أخرى.',
         pasteFailed: 'تعذّر لصق الشرائح.',
         copyFailed: 'تعذّر نسخ الشرائح.',

@@ -89,7 +89,7 @@ export const ko: Translations = {
         layoutShortcutLabel: ({ name, digit }: { name: string; digit: string | null }) => (digit ? `${name}, 단축키 ${digit}` : name),
         layoutsUnavailable:
             'MarkdownPoint가 이 프레젠테이션의 레이아웃을 읽지 못했습니다. 수정할 부분을 확인하려면 MarkdownPoint 앱에서 여세요.',
-        noLayouts: '이 프레젠테이션의 테마에 레이아웃이 없습니다. MarkdownPoint 앱에서 ‘테마 편집’을 사용하여 레이아웃을 추가하세요.',
+        noLayouts: '이 프레젠테이션의 테마에 레이아웃이 없습니다. MarkdownPoint 앱에서 테마를 편집하여 레이아웃을 추가하세요.',
         layoutChanged: 'MarkdownPoint가 슬라이드를 추가하기 전에 레이아웃이 변경되었습니다. 다시 시도하세요.',
         newFailed: 'MarkdownPoint가 슬라이드를 추가하기 전에 프레젠테이션이 변경되었습니다. 다시 시도하세요.',
         actions: '슬라이드 동작',
@@ -100,9 +100,12 @@ export const ko: Translations = {
         cutFailed: '슬라이드를 잘라내지 못했습니다. 슬라이드는 클립보드에 있고 프레젠테이션에도 그대로 남아 있습니다.',
         paste: '슬라이드 붙여넣기',
         pasteEmpty: '먼저 Obsidian에서 슬라이드를 복사하세요.',
-        pasteDestination: '이 슬라이드는 다른 테마를 사용합니다. MarkdownPoint 앱에서 복사하여 붙여넣으세요.',
+        pasteNoLayouts: ({ layouts }: { layouts: string }) =>
+            `MarkdownPoint는 이 프레젠테이션의 테마에 레이아웃이 없어 슬라이드를 붙여넣을 수 없습니다. 슬라이드는 ${layouts} 레이아웃을 사용합니다. MarkdownPoint 앱에서 테마를 편집하여 레이아웃을 추가하세요.`,
+        pasteLayoutName: ({ name }: { name: string }) => `‘${name}’`,
+        pasteInApp:
+            'MarkdownPoint는 붙여넣을 슬라이드를 이 프레젠테이션에 맞게 변경할 수 없습니다. MarkdownPoint 앱에서 복사하여 붙여넣으세요.',
         pasteVault: '다른 보관함의 슬라이드입니다. MarkdownPoint 앱에서 복사하여 붙여넣으세요.',
-        pasteArtwork: '두 프레젠테이션의 테마 아트워크가 다릅니다. MarkdownPoint 앱에서 슬라이드를 복사하여 붙여넣으세요.',
         pasteChanged: 'MarkdownPoint가 슬라이드를 붙여넣기 전에 프레젠테이션이 변경되었습니다. 다시 시도하세요.',
         pasteFailed: '슬라이드를 붙여넣지 못했습니다.',
         copyFailed: '슬라이드를 복사하지 못했습니다.',

@@ -18,7 +18,14 @@
 
 import assert from 'node:assert/strict';
 import { test } from 'vitest';
-import { loadLocalUi, saveLocalUi, LOCAL_UI_KEY } from '../src/settings/local-ui.ts';
+import {
+    finishOutlineReveal,
+    loadLocalUi,
+    loadOutlineReveal,
+    saveLocalUi,
+    LOCAL_UI_KEY,
+    OUTLINE_REVEAL_KEY
+} from '../src/settings/local-ui.ts';
 import type { LocalStorageHost } from '../src/settings/local-ui.ts';
 
 function device(initial?: unknown): LocalStorageHost {
@@ -52,4 +59,33 @@ test('sidebar placement belongs to one device and vault storage host', () => {
     saveLocalUi(first, { outlineSide: 'left' });
     assert.equal(loadLocalUi(first).outlineSide, 'left');
     assert.equal(loadLocalUi(second).outlineSide, 'right');
+});
+
+test('a first run reveals the outline once, even when its first presentation opens in a later session', () => {
+    const host = device();
+    assert.equal(loadOutlineReveal(host, false), 'pending');
+    // The next session finds the first one's What's new marker; the stored state still decides
+    assert.equal(loadOutlineReveal(host, true), 'pending');
+    finishOutlineReveal(host);
+    assert.equal(loadOutlineReveal(host, false), 'done');
+    assert.equal(loadOutlineReveal(host, true), 'done');
+});
+
+test('a device that ran an earlier version keeps its layout', () => {
+    const host = device();
+    assert.equal(loadOutlineReveal(host, true), 'done');
+    assert.equal(loadOutlineReveal(host, false), 'done');
+});
+
+test('changing sides keeps the reveal state, and an invalid one is decided again', () => {
+    const host = device();
+    assert.equal(loadOutlineReveal(host, false), 'pending');
+    saveLocalUi(host, { outlineSide: 'left' });
+    assert.equal(loadOutlineReveal(host, true), 'pending');
+    for (const value of [null, false, true, 0, 'shown', {}]) {
+        const stored = device();
+        stored.saveLocalStorage(OUTLINE_REVEAL_KEY, value);
+        assert.equal(loadOutlineReveal(stored, false), 'pending');
+        assert.equal(loadOutlineReveal(stored, true), 'pending');
+    }
 });

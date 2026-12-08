@@ -50,7 +50,16 @@ function applyTypes(types: Map<string, string>, record: Record<string, unknown>,
             if (!isStableId(id) || (value !== null && !isRecord(value))) return null;
             if (value === null) {
                 if (types.get(id) !== 'camera' && types.get(id) !== 'world') types.delete(id);
-            } else if (Object.hasOwn(value, 'type')) return null;
+            } else if (Object.hasOwn(value, 'type')) {
+                // A slide fills a picture, video, chart or table placeholder with a chart or a table by its type, as
+                // MarkdownPoint's paste may: its words then read as a table
+                if (
+                    (value.type !== 'table' && value.type !== 'chart') ||
+                    !['image', 'video', 'chart', 'table'].includes(types.get(id) ?? '')
+                )
+                    return null;
+                types.set(id, value.type);
+            }
         }
     }
     if (record.objects === undefined) return own;

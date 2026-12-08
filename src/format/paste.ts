@@ -19,7 +19,7 @@
 import type { CapturedPart } from './capture.ts';
 import type { SlideClipboard, ClipboardOrigin } from './clipboard.ts';
 import { CompanionDocument } from './companion.ts';
-import { prepareSlideCopies } from './copy.ts';
+import { copiedSlideIds, prepareSlideCopies } from './copy.ts';
 import type { PresentationDocument } from './document.ts';
 import type { ThemeDocuments } from './embedded-theme.ts';
 import { readJsonObject } from './json.ts';
@@ -41,15 +41,14 @@ export function sameClipboardTheme(packet: SlideClipboard, theme: ThemeDocuments
     );
 }
 
-/** Gather every reserved identity of the destination. */
-export function prepareClipboardPaste(
+/** Every identity the destination reserves, and whether a cut being restored keeps its slides' own ids. */
+function clipboardOccupation(
     packet: SlideClipboard,
     document: PresentationDocument,
     companion: string,
     remembered: ReadonlyMap<string, string>,
-    mint: (used: ReadonlySet<string>) => string,
-    restoreCut = false
-): readonly CapturedPart[] | null {
+    restoreCut: boolean
+): { occupied: ReadonlySet<string>; preserve: boolean } | null {
     const slides = CompanionDocument.read(companion);
     if (!slides || !readJsonObject(companion)) return null;
     const occupied = new Set([...slides.records.keys(), ...remembered.keys(), ...document.slides.map(part => part.id)]);
@@ -63,5 +62,32 @@ export function prepareClipboardPaste(
                 (remembered.get(part.id) === undefined || remembered.get(part.id) === part.record)
         );
     if (preserve) for (const part of packet.captured) occupied.delete(part.id);
-    return prepareSlideCopies(packet.captured, occupied, packet.schemas, mint, preserve);
+    return { occupied, preserve };
+}
+
+/** Gather every reserved identity of the destination. */
+export function prepareClipboardPaste(
+    packet: SlideClipboard,
+    document: PresentationDocument,
+    companion: string,
+    remembered: ReadonlyMap<string, string>,
+    mint: (used: ReadonlySet<string>) => string,
+    restoreCut = false
+): readonly CapturedPart[] | null {
+    const occupation = clipboardOccupation(packet, document, companion, remembered, restoreCut);
+    return occupation && prepareSlideCopies(packet.captured, occupation.occupied, packet.schemas, mint, occupation.preserve);
+}
+
+/** The id each copied slide takes in the destination, in their order, as `prepareClipboardPaste` gives them. */
+export function clipboardSlideIds(
+    packet: SlideClipboard,
+    document: PresentationDocument,
+    companion: string,
+    remembered: ReadonlyMap<string, string>,
+    mint: (used: ReadonlySet<string>) => string,
+    restoreCut = false
+): readonly string[] | null {
+    const occupation = clipboardOccupation(packet, document, companion, remembered, restoreCut);
+    const ids = occupation && copiedSlideIds(packet.captured, occupation.occupied, mint, occupation.preserve);
+    return ids && packet.captured.map(part => ids.get(part.id)!);
 }

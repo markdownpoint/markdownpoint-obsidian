@@ -94,6 +94,32 @@ test('Copy captures a complete group in source order and leaves its source untou
     assert.equal(state.reads, 2);
 });
 
+test('Copy carries the layouts its slides’ kept words show as, after their own, and the file’s version', async () => {
+    const { state, host } = setup();
+    state.companion = JSON.stringify({
+        markdownpoint: '1.0',
+        type: 'presentation',
+        id: uuid,
+        theme: 'basic',
+        slides: {
+            one: { layout: 'title', overrides: { heading: { 'placeholder-layout': 'header' }, body: { 'placeholder-layout': 'title' } } },
+            two: { layout: 'title', overrides: { caption: { 'placeholder-layout': 'Not a key!' } } }
+        }
+    });
+    const asked: string[][] = [];
+    const copier = new SlideCopy<string>({
+        ...host,
+        theme: (_source, _metadata, layouts) => {
+            asked.push([...layouts]);
+            return Promise.resolve(theme);
+        }
+    });
+    const result = await copier.copy('view', ['one', 'two']);
+    assert.equal(result.kind, 'copied');
+    assert.deepEqual(asked, [['title', 'header']]);
+    assert.equal(decodeSlideClipboard(state.writes[0]!)!.version, '1.0');
+});
+
 test('newer words or companion edits during preparation leave the clipboard untouched', async () => {
     for (const edit of ['markdown', 'companion'] as const) {
         const { state, host, copier } = setup();

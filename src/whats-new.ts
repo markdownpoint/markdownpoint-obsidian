@@ -33,6 +33,11 @@ import { uiDate, uiText } from './ui-text.ts';
 const LAST_SHOWN_VERSION_KEY = 'markdownpoint-last-shown-version';
 const RELEASES_URL = 'https://github.com/markdownpoint/markdownpoint-obsidian/releases/tag/';
 
+/** Whether the plugin has run in this vault on this device before: its first run records the version here. */
+export function ranOnThisDevice(app: App): boolean {
+    return normalizeVersion(app.loadLocalStorage(LAST_SHOWN_VERSION_KEY)) !== '';
+}
+
 /** The lists under a version, in the order they are rendered. */
 const CATEGORIES = [
     { key: 'new', label: uiText.whatsNew.new },

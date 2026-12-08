@@ -21,8 +21,8 @@ import type { WorkspaceLeaf } from 'obsidian';
 import type { OutlinePresentation } from './outline/model.ts';
 import { OutlineSession } from './outline/session.ts';
 import { MarkdownPointOutlineView, OUTLINE_VIEW_TYPE } from './outline/view.ts';
-import { loadLocalUi, saveLocalUi } from './settings/local-ui.ts';
-import type { LocalUiState, OutlineSide } from './settings/local-ui.ts';
+import { finishOutlineReveal, loadLocalUi, loadOutlineReveal, saveLocalUi } from './settings/local-ui.ts';
+import type { LocalUiState, OutlineReveal, OutlineSide } from './settings/local-ui.ts';
 import { MarkdownPointSettingTab } from './settings/tab.ts';
 import { uiText } from './ui-text.ts';
 import { PresentationEditor } from './editor/presentation-editor.ts';
@@ -40,10 +40,11 @@ import { PresentationClipboard } from './presentation/clipboard.ts';
 import { PresentationCreation } from './presentation/create-presentation.ts';
 import { openPresentationInDesktop } from './presentation/handoff.ts';
 import { MARKDOWNPOINT_ICON_ID, MARKDOWNPOINT_ICON_SVG } from './markdownpoint-icon.ts';
-import { WhatsNew } from './whats-new.ts';
+import { ranOnThisDevice, WhatsNew } from './whats-new.ts';
 
 export default class MarkdownPointPlugin extends Plugin {
     localUi: LocalUiState = { outlineSide: 'right' };
+    private outlineReveal: OutlineReveal = 'done';
     private readonly outline = new OutlineSession();
     private editorLeaf: WorkspaceLeaf | null = null;
     private placingOutline: Promise<WorkspaceLeaf | null> | null = null;
@@ -68,6 +69,8 @@ export default class MarkdownPointPlugin extends Plugin {
         this.register(() => removeIcon(MARKDOWNPOINT_ICON_ID));
         this.running = true;
         this.sharedSettings = new SharedSettings(this);
+        // Read before What's new records a first run, which is what tells a new device from an updated one
+        this.outlineReveal = loadOutlineReveal(this.app, ranOnThisDevice(this.app));
         const whatsNew = this.addChild(new WhatsNew(this.app, this.manifest.version, this.sharedSettings));
         this.storage = this.addChild(new PresentationStorage(this.app));
         const creation = this.addChild(new PresentationCreation(this.app));
@@ -125,7 +128,7 @@ export default class MarkdownPointPlugin extends Plugin {
         this.addCommand({
             id: 'focus-outline',
             name: uiText.commands.focusOutline,
-            callback: () => this.run(() => this.showOutline(true))
+            callback: () => this.run(() => this.showOutline('focus'))
         });
         this.addCommand({
             id: 'focus-editor',
@@ -166,7 +169,7 @@ export default class MarkdownPointPlugin extends Plugin {
         );
         this.app.workspace.onLayoutReady(() => {
             if (!this.running) return;
-            this.run(() => this.showOutline(false));
+            this.run(() => this.showOutline('place'));
         });
         // Obsidian puts the outline of an updated or re-enabled plugin back after the plugin has placed one
         this.registerEvent(this.app.workspace.on('layout-change', () => this.keepOneOutline()));
@@ -240,17 +243,39 @@ export default class MarkdownPointPlugin extends Plugin {
     /** The format adapter must verify the presentation before publishing it through this handoff. */
     followPresentation(presentation: OutlinePresentation, editor: MarkdownView | null): void {
         if (!this.running || (editor && editor.file?.path !== presentation.path)) return;
+        const previous = this.presentation;
         const changed = this.outline.follow(presentation);
         this.editorLeaf = editor?.leaf ?? null;
         // Content updates do not reopen a tab the author closed. Placement belongs
         // to initialization, the side setting, and the explicit focus command.
         if (changed) this.refreshOutline();
+        const opened = previous?.path !== presentation.path || previous.id !== presentation.id;
+        if (opened && this.outlineReveal === 'pending' && editor) this.revealOutlineOnce(editor);
+    }
+
+    /**
+     * The first presentation the author opens while working in Obsidian's main window brings the outline
+     * forward once, without taking focus. The main window holds the sidebars, and a reveal raises its
+     * window, which would pull the author out of a pop-out or another app; such an opening leaves the
+     * reveal to the next presentation opened, never to an edit.
+     */
+    private revealOutlineOnce(editor: MarkdownView): void {
+        const workspace = this.app.workspace;
+        if (
+            workspace.getActiveViewOfType(MarkdownView) !== editor ||
+            editor.leaf.getRoot() !== workspace.rootSplit ||
+            !editor.containerEl.ownerDocument.hasFocus()
+        )
+            return;
+        this.outlineReveal = 'done';
+        finishOutlineReveal(this.app);
+        this.run(() => this.showOutline('reveal'));
     }
 
     async setOutlineSide(side: OutlineSide): Promise<void> {
         this.localUi.outlineSide = side;
         saveLocalUi(this.app, this.localUi);
-        if (this.outlineLeaves().length > 0) await this.showOutline(false);
+        if (this.outlineLeaves().length > 0) await this.showOutline('place');
     }
 
     private followCaret(editor: MarkdownView, slideId: string): void {
@@ -527,7 +552,8 @@ export default class MarkdownPointPlugin extends Plugin {
         return true;
     }
 
-    private async showOutline(focus: boolean): Promise<void> {
+    /** Places the outline in its sidebar; a reveal also brings its tab forward, and focus moves into it. */
+    private async showOutline(mode: 'place' | 'reveal' | 'focus'): Promise<void> {
         if (!this.running) return;
         this.placingOutline ??= this.placeOutline().finally(() => {
             this.placingOutline = null;
@@ -537,12 +563,12 @@ export default class MarkdownPointPlugin extends Plugin {
         await leaf.loadIfDeferred();
         if (!this.running) return;
         if (leaf.view instanceof MarkdownPointOutlineView) leaf.view.render();
-        if (focus) {
-            await this.app.workspace.revealLeaf(leaf);
-            if (!this.running) return;
-            this.app.workspace.setActiveLeaf(leaf, { focus: true });
-            if (leaf.view instanceof MarkdownPointOutlineView) leaf.view.focusSelection();
-        }
+        if (mode === 'place') return;
+        // Expands a collapsed sidebar and selects the tab, leaving the active leaf and its focus alone
+        await this.app.workspace.revealLeaf(leaf);
+        if (mode === 'reveal' || !this.running) return;
+        this.app.workspace.setActiveLeaf(leaf, { focus: true });
+        if (leaf.view instanceof MarkdownPointOutlineView) leaf.view.focusSelection();
     }
 
     private keepOneOutline(): void {

@@ -21,21 +21,19 @@ import type { App } from 'obsidian';
 import type { SlideClipboard } from '../format/clipboard.ts';
 import type { CapturedPart } from '../format/capture.ts';
 import type { EmbeddedTheme } from '../format/embedded-theme.ts';
-import { themeFilePaths } from '../format/embedded-theme.ts';
 import { planClipboardFiles } from '../format/clipboard-files.ts';
 import { readJsonObject } from '../format/json.ts';
 import { presentationIdentity } from '../format/recognition.ts';
 import { clipboardDigest } from '../settings/clipboard.ts';
 import { sameClipboardTheme } from '../format/paste.ts';
 import { presentationFiles } from './presentation-files.ts';
-import { readEmbeddedTheme, sameBytes } from './theme-reader.ts';
+import { readEmbeddedTheme, readsAlike, sameBytes } from './theme-reader.ts';
 
 export interface TransferredSlides {
     readonly captured: readonly CapturedPart[];
     current(): boolean;
     cleanup(): Promise<void>;
 }
-export class ThemeArtworkMismatch extends Error {}
 
 /**
  * The largest file the Vault API reads whole on the desktop: its adapter reads through Node's `readFile`, which refuses a
@@ -43,7 +41,10 @@ export class ThemeArtworkMismatch extends Error {}
  */
 const LARGEST_READ = 2 ** 31 - 1;
 
-/** Copy files before a slide edit. Successful imports remain available for native undo/redo. */
+/**
+ * Copy the slides' own files before a slide edit, as MarkdownPoint's paste brings them: never a theme's, so a paste writes
+ * nothing under the destination's theme. Successful imports remain available for native undo/redo.
+ */
 export async function transferSlideFiles(
     app: App,
     packet: SlideClipboard,
@@ -53,10 +54,9 @@ export async function transferSlideFiles(
     signal: AbortSignal
 ): Promise<TransferredSlides> {
     const plan = planClipboardFiles(packet.captured);
-    const themeFiles = themeFilePaths(packet.theme);
-    if (!plan || !themeFiles) throw new Error('Clipboard media references are unreadable');
+    if (!plan) throw new Error('Clipboard media references are unreadable');
     if (!current() || signal.aborted) throw new Error('Media transfer canceled');
-    if (!plan.files.length && !themeFiles.length)
+    if (!plan.files.length)
         return { captured: packet.captured, current: () => current() && !signal.aborted, cleanup: () => Promise.resolve() };
     const source = presentationFiles(app.vault, packet.origin.path);
     const target = presentationFiles(app.vault, destination.path);
@@ -165,20 +165,15 @@ export async function transferSlideFiles(
             packet.theme.layouts.keys()
         );
         if (!sourceTheme || !sameClipboardTheme(packet, sourceTheme)) throw new Error('The copied theme changed');
-        for (const document of [sourceTheme.master, ...sourceTheme.layouts.values(), theme.master, ...theme.layouts.values()]) {
-            const file = app.vault.getFileByPath(document.path);
+        // Every file the destination's theme was read from, which places the slides there
+        const paths = [
+            ...[sourceTheme.master, ...sourceTheme.layouts.values()].map(document => document.path),
+            ...theme.files.map(file => `${theme.root}/${file.name}`)
+        ];
+        for (const path of paths) {
+            const file = app.vault.getFileByPath(path);
             if (!file) throw new Error('A theme document disappeared');
             hold(file);
-        }
-        for (const relative of themeFiles) {
-            const original = app.vault.getFileByPath(`${packet.theme.root}/${relative}`);
-            const path = `${theme.root}/${relative}`;
-            if (!original) throw new Error('A theme file is missing');
-            hold(original);
-            const existing = app.vault.getFileByPath(path);
-            if (existing && !(await equal(original, existing)))
-                throw new ThemeArtworkMismatch('Theme artwork differs between presentations');
-            if (!existing) await copy(original, path);
         }
         const names = new Map<string, string>();
         for (const [relative, original] of files) {
@@ -201,11 +196,12 @@ export async function transferSlideFiles(
                 break;
             }
         }
-        const latest = await Promise.all([
+        const [latestSource, latestDestination] = await Promise.all([
             readEmbeddedTheme(app.vault, packet.origin.path, { theme: packet.theme.key }, packet.theme.layouts.keys()),
-            readEmbeddedTheme(app.vault, destination.path, { theme: theme.key }, packet.theme.layouts.keys())
+            readEmbeddedTheme(app.vault, destination.path, { theme: theme.key }, theme.layouts.keys())
         ]);
-        if (latest.some(theme => !theme || !sameClipboardTheme(packet, theme))) throw new Error('A theme changed during transfer');
+        if (!latestSource || !sameClipboardTheme(packet, latestSource) || !latestDestination || !readsAlike(theme, latestDestination))
+            throw new Error('A theme changed during transfer');
         check();
         const captured = plan.remap(names);
         if (!captured) throw new Error('Media transfer could not be applied');

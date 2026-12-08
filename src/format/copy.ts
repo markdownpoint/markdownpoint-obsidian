@@ -23,16 +23,15 @@ import { isStableId } from './recognition.ts';
 import type { PartTextSchemas } from './text-schemas.ts';
 
 /**
- * Prepare a copied group without touching the destination. Schemas describe the
- * source fields; occupied includes standing, orphaned and recoverable IDs.
+ * The id each copied slide takes in the destination, by its id where it was copied: a fresh one for each, or its own when
+ * `preserveSlideIds` restores a cut. Occupied includes standing, orphaned and recoverable IDs.
  */
-export function prepareSlideCopies(
+export function copiedSlideIds(
     captured: readonly CapturedPart[],
     occupied: ReadonlySet<string>,
-    schemas: ReadonlyMap<string, PartTextSchemas>,
     mint: (used: ReadonlySet<string>) => string,
     preserveSlideIds = false
-): readonly CapturedPart[] | null {
+): ReadonlyMap<string, string> | null {
     if (!captured.length || new Set(captured.map(part => part.id)).size !== captured.length) return null;
     const used = new Set([...occupied, ...captured.map(part => part.id)]);
     const fresh = (): string | null => {
@@ -48,6 +47,22 @@ export function prepareSlideCopies(
         if (id === null) return null;
         slideIds.set(part.id, id);
     }
+    return slideIds;
+}
+
+/**
+ * Prepare a copied group without touching the destination. Schemas describe the
+ * source fields; occupied includes standing, orphaned and recoverable IDs.
+ */
+export function prepareSlideCopies(
+    captured: readonly CapturedPart[],
+    occupied: ReadonlySet<string>,
+    schemas: ReadonlyMap<string, PartTextSchemas>,
+    mint: (used: ReadonlySet<string>) => string,
+    preserveSlideIds = false
+): readonly CapturedPart[] | null {
+    const slideIds = copiedSlideIds(captured, occupied, mint, preserveSlideIds);
+    if (!slideIds) return null;
     const slides: CapturedPart[] = [];
     for (const part of captured) {
         const fields = schemas.get(part.id);

@@ -89,7 +89,7 @@ export const ptBR: Translations = {
         layoutShortcutLabel: ({ name, digit }: { name: string; digit: string | null }) => (digit ? `${name}, atalho ${digit}` : name),
         layoutsUnavailable:
             'O MarkdownPoint não conseguiu ler os layouts desta apresentação. Abra-a no app MarkdownPoint para ver o que corrigir.',
-        noLayouts: 'O tema desta apresentação não tem layouts. Escolha “Editar tema” no app MarkdownPoint para adicionar um.',
+        noLayouts: 'O tema desta apresentação não tem layouts. No app MarkdownPoint, edite o tema e adicione um layout.',
         layoutChanged: 'O layout mudou antes que o MarkdownPoint pudesse adicionar o slide. Tente novamente.',
         newFailed: 'A apresentação mudou antes que o MarkdownPoint pudesse adicionar o slide. Tente novamente.',
         actions: 'Ações do slide',
@@ -100,9 +100,12 @@ export const ptBR: Translations = {
         cutFailed: 'Não foi possível cortar os slides. Eles estão na área de transferência e continuam na apresentação.',
         paste: 'Colar slide',
         pasteEmpty: 'Copie um slide no Obsidian primeiro.',
-        pasteDestination: 'Estes slides usam outro tema. Copie-os e cole-os no app MarkdownPoint.',
+        pasteNoLayouts: ({ layouts }: { layouts: string }) =>
+            `O MarkdownPoint não pode colar os slides porque o tema desta apresentação não tem layouts. Os slides usam ${layouts}. No app MarkdownPoint, edite o tema e adicione um layout.`,
+        pasteLayoutName: ({ name }: { name: string }) => `“${name}”`,
+        pasteInApp:
+            'O MarkdownPoint não consegue fazer as mudanças de que estes slides precisam para esta apresentação. Copie-os e cole-os no app MarkdownPoint.',
         pasteVault: 'Estes slides são de outro cofre. Copie-os e cole-os no app MarkdownPoint.',
-        pasteArtwork: 'Os temas das duas apresentações têm artes diferentes. Copie e cole os slides no app MarkdownPoint.',
         pasteChanged: 'A apresentação mudou antes que o MarkdownPoint pudesse colar os slides. Tente novamente.',
         pasteFailed: 'Não foi possível colar os slides.',
         copyFailed: 'Não foi possível copiar os slides.',

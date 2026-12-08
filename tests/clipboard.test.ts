@@ -53,7 +53,7 @@ const captured = [
 ];
 const encoded = () => encodeSlideClipboard(uuid, origin, captured, theme)!;
 const transport = () => ({
-    version: 5 as number,
+    version: 6 as number,
     token: uuid,
     origin: { ...origin },
     slides: captured.map(part => ({ ...part })),
@@ -64,6 +64,22 @@ const mutate = (change: (value: ReturnType<typeof transport> & { schemas?: unkno
     change(value);
     return JSON.stringify(value);
 };
+
+test('a version 5 copy, as a cut taken before an update holds it, still pastes', () => {
+    const packet = decodeSlideClipboard(
+        mutate(value => {
+            value.version = 5;
+        })
+    )!;
+    assert.ok(packet);
+    assert.equal(packet.version, undefined);
+    assert.deepEqual(packet.captured, captured);
+});
+
+test('a copy carries the version of the presentation file it was copied from, where it states one', () => {
+    assert.equal(decodeSlideClipboard(encoded())!.version, undefined);
+    assert.equal(decodeSlideClipboard(encodeSlideClipboard(uuid, origin, captured, theme, '1.0')!)!.version, '1.0');
+});
 
 test('whole-slide clipboard round trips keep complete raw fields, records, Theme documents and origin', () => {
     const result = decodeSlideClipboard(encoded())!;
@@ -96,7 +112,13 @@ test('text and incompatible, malformed or ambiguous transport data are never tre
             value.version = 4;
         }),
         mutate(value => {
-            value.version = 6;
+            value.version = 7;
+        }),
+        mutate(value => {
+            Object.assign(value, { version: 5, fileVersion: '1.0' });
+        }),
+        mutate(value => {
+            Object.assign(value, { fileVersion: 1 });
         }),
         mutate(value => {
             value.token = 'invalid';

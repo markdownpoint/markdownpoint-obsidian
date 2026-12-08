@@ -23,7 +23,7 @@ import type { App, TFile as ObsidianFile, Vault } from 'obsidian';
 import { TFile, TFolder } from './support/obsidian.ts';
 import { readEmbeddedTheme } from '../src/presentation/theme-reader.ts';
 import { decodeSlideClipboard, encodeSlideClipboard } from '../src/format/clipboard.ts';
-import { ThemeArtworkMismatch, transferSlideFiles } from '../src/presentation/transfer-files.ts';
+import { transferSlideFiles } from '../src/presentation/transfer-files.ts';
 
 const sourceId = '11111111-1111-4111-8111-111111111111';
 const targetId = '22222222-2222-4222-8222-222222222222';
@@ -31,7 +31,7 @@ const themeId = '33333333-3333-4333-8333-333333333333';
 const token = '44444444-4444-4444-8444-444444444444';
 const header = (id: string) => `---\nmarkdownpoint: "1.0"\nid: ${id}\n---\n\n`;
 
-async function fixture(media = ['media/photo.png'], artwork = false) {
+async function fixture(media = ['media/photo.png'], artwork = false, targetLayout?: string) {
     let clock = 0;
     const nodes = new Map<string, TFile | TFolder>([['', new TFolder('')]]);
     const copies: string[] = [];
@@ -116,7 +116,7 @@ async function fixture(media = ['media/photo.png'], artwork = false) {
             JSON.stringify({ markdownpoint: '1.0', type: 'presentation', id, theme: 'basic', slides: { one: { layout: 'title' } } })
         );
         add(root + '/themes/basic/master.json', master);
-        add(root + '/themes/basic/title.json', layout);
+        add(root + '/themes/basic/title.json', root === 'target' && targetLayout !== undefined ? targetLayout : layout);
         if (artwork) add(root + '/themes/basic/media/logo.svg', new Uint8Array([1, 2, 3]));
     }
     for (const path of media) add('source/' + path, new Uint8Array([4, 5, 6]));
@@ -217,14 +217,32 @@ test('successful imports can be rolled back before insertion while newer compani
     assert.ok(second.vault.getFileByPath(second.copies[0]!));
 });
 
-test('theme artwork with different bytes refuses the transfer without changing either presentation', async () => {
-    const f = await fixture([], true);
+test('a paste copies only the slides’ own files, never a theme’s, whatever artwork the destination’s theme holds', async () => {
+    const f = await fixture(['media/photo.png'], true);
     const logo = f.vault.getFileByPath('target/themes/basic/media/logo.svg')!;
     logo.bytes = new Uint8Array([9, 9, 9]);
     logo.stat.mtime++;
-    await assert.rejects(f.transfer(), ThemeArtworkMismatch);
-    assert.equal(f.copies.length, 0);
+    const receipt = await f.transfer();
+    assert.equal(receipt.current(), true);
+    assert.deepEqual(f.copies.length, 1);
+    assert.ok(
+        f.copies.every(path => path.startsWith('target/') && !path.startsWith('target/themes/')),
+        f.copies.join()
+    );
     assert.deepEqual(logo.bytes, new Uint8Array([9, 9, 9]));
+});
+
+test('a paste into a presentation of another theme copies the slides’ files and keeps that theme as it was read', async () => {
+    const f = await fixture(
+        ['media/photo.png'],
+        false,
+        '{"markdownpoint":"1.0","type":"layout","objects":[{"id":"body","type":"text","placeholder":true}]}'
+    );
+    const receipt = await f.transfer();
+    assert.equal(receipt.current(), true);
+    assert.equal(f.copies.length, 1);
+    f.vault.getFileByPath('target/themes/basic/title.json')!.stat.mtime++;
+    assert.equal(receipt.current(), false);
 });
 
 test('a later source or theme edit invalidates the returned insertion guard', async () => {

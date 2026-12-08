@@ -4,6 +4,8 @@ coverage
 LICENSE
 # The Basic theme files mirror the published MarkdownPoint format byte for byte
 src/themes/basic/*.json
+# Earlier Basic files, byte for byte as plugin 3aba423 shipped them
+tests/fixtures/
 # MarkdownPoint core's own files, byte for byte
 src/core/
 src/common/

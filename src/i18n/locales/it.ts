@@ -89,7 +89,7 @@ export const it: Translations = {
         layoutShortcutLabel: ({ name, digit }: { name: string; digit: string | null }) => (digit ? `${name}, scorciatoia ${digit}` : name),
         layoutsUnavailable:
             'MarkdownPoint non è riuscito a leggere i layout di questa presentazione. Aprila nell’app MarkdownPoint per vedere cosa correggere.',
-        noLayouts: 'Il tema di questa presentazione non ha layout. Aggiungine uno con “Edit theme” nell’app MarkdownPoint.',
+        noLayouts: 'Il tema di questa presentazione non ha layout. Nell’app MarkdownPoint, modifica il tema e aggiungi un layout.',
         layoutChanged: 'Il layout è stato modificato prima che MarkdownPoint potesse aggiungere la diapositiva. Riprova.',
         newFailed: 'La presentazione è stata modificata prima che MarkdownPoint potesse aggiungere la diapositiva. Riprova.',
         actions: 'Azioni diapositiva',
@@ -100,9 +100,12 @@ export const it: Translations = {
         cutFailed: 'Impossibile tagliare le diapositive. Sono negli appunti e restano nella presentazione.',
         paste: 'Incolla diapositiva',
         pasteEmpty: 'Copia prima una diapositiva in Obsidian.',
-        pasteDestination: 'Queste diapositive usano un altro tema. Copiale e incollale nell’app MarkdownPoint.',
+        pasteNoLayouts: ({ layouts }: { layouts: string }) =>
+            `MarkdownPoint non può incollare le diapositive perché il tema di questa presentazione non ha layout. Le diapositive usano ${layouts}. Nell’app MarkdownPoint, modifica il tema e aggiungi un layout.`,
+        pasteLayoutName: ({ name }: { name: string }) => `“${name}”`,
+        pasteInApp:
+            'MarkdownPoint non può apportare le modifiche di cui queste diapositive hanno bisogno per questa presentazione. Copiale e incollale nell’app MarkdownPoint.',
         pasteVault: 'Queste diapositive provengono da un altro vault. Copiale e incollale nell’app MarkdownPoint.',
-        pasteArtwork: 'I temi delle due presentazioni hanno una grafica diversa. Copia e incolla le diapositive nell’app MarkdownPoint.',
         pasteChanged: 'La presentazione è stata modificata prima che MarkdownPoint potesse incollare le diapositive. Riprova.',
         pasteFailed: 'Impossibile incollare le diapositive.',
         copyFailed: 'Impossibile copiare le diapositive.',

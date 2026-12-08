@@ -90,7 +90,7 @@ export const vi: Translations = {
         layoutsUnavailable:
             'MarkdownPoint không thể đọc bố cục của bài thuyết trình này. Hãy mở bài thuyết trình trong ứng dụng MarkdownPoint để xem cần sửa gì.',
         noLayouts:
-            'Chủ đề của bài thuyết trình này không có bố cục nào. Hãy thêm một bố cục bằng “Edit theme” trong ứng dụng MarkdownPoint.',
+            'Chủ đề của bài thuyết trình này không có bố cục nào. Trong ứng dụng MarkdownPoint, hãy chỉnh sửa chủ đề và thêm một bố cục.',
         layoutChanged: 'Bố cục đã thay đổi trước khi MarkdownPoint kịp thêm trang chiếu. Hãy thử lại.',
         newFailed: 'Bài thuyết trình đã thay đổi trước khi MarkdownPoint kịp thêm trang chiếu. Hãy thử lại.',
         actions: 'Thao tác trang chiếu',
@@ -101,9 +101,12 @@ export const vi: Translations = {
         cutFailed: 'Không thể cắt trang chiếu. Các trang chiếu đã ở trong bảng nhớ tạm và vẫn còn trong bài thuyết trình.',
         paste: 'Dán trang chiếu',
         pasteEmpty: 'Hãy sao chép một trang chiếu trong Obsidian trước.',
-        pasteDestination: 'Các trang chiếu này dùng một chủ đề khác. Hãy sao chép và dán chúng trong ứng dụng MarkdownPoint.',
+        pasteNoLayouts: ({ layouts }: { layouts: string }) =>
+            `MarkdownPoint không thể dán trang chiếu vì chủ đề của bài thuyết trình này không có bố cục nào. Các trang chiếu này dùng ${layouts}. Trong ứng dụng MarkdownPoint, hãy chỉnh sửa chủ đề và thêm một bố cục.`,
+        pasteLayoutName: ({ name }: { name: string }) => `“${name}”`,
+        pasteInApp:
+            'MarkdownPoint không thể thực hiện những thay đổi mà các trang chiếu này cần cho bài thuyết trình này. Hãy sao chép và dán chúng trong ứng dụng MarkdownPoint.',
         pasteVault: 'Các trang chiếu này đến từ một kho khác. Hãy sao chép và dán chúng trong ứng dụng MarkdownPoint.',
-        pasteArtwork: 'Chủ đề của hai bài thuyết trình có đồ họa khác nhau. Hãy sao chép và dán trang chiếu trong ứng dụng MarkdownPoint.',
         pasteChanged: 'Bài thuyết trình đã thay đổi trước khi MarkdownPoint kịp dán trang chiếu. Hãy thử lại.',
         pasteFailed: 'Không thể dán trang chiếu.',
         copyFailed: 'Không thể sao chép trang chiếu.',
