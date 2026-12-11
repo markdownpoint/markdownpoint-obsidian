@@ -128,7 +128,9 @@ export const id: Translations = {
         focusOutline: 'Fokus ke kerangka',
         focusEditor: 'Fokus ke pengubah',
         moveSlidesUp: 'Pindahkan slide ke atas',
-        moveSlidesDown: 'Pindahkan slide ke bawah'
+        moveSlidesDown: 'Pindahkan slide ke bawah',
+        foldAllNotes: 'Lipat semua catatan penyaji',
+        unfoldAllNotes: 'Bentangkan semua catatan penyaji'
     },
     whatsNew: {
         title: 'Yang baru di MarkdownPoint',

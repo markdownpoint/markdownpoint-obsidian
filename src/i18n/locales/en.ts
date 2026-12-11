@@ -124,7 +124,9 @@ export const en = {
         focusOutline: 'Focus outline',
         focusEditor: 'Focus editor',
         moveSlidesUp: 'Move slide up',
-        moveSlidesDown: 'Move slide down'
+        moveSlidesDown: 'Move slide down',
+        foldAllNotes: 'Fold all presenter notes',
+        unfoldAllNotes: 'Unfold all presenter notes'
     },
     whatsNew: {
         title: 'What’s new in MarkdownPoint',

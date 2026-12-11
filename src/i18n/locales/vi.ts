@@ -130,7 +130,9 @@ export const vi: Translations = {
         focusOutline: 'Chuyển tới đề cương',
         focusEditor: 'Chuyển tới trình soạn thảo',
         moveSlidesUp: 'Di chuyển trang chiếu lên',
-        moveSlidesDown: 'Di chuyển trang chiếu xuống'
+        moveSlidesDown: 'Di chuyển trang chiếu xuống',
+        foldAllNotes: 'Gấp tất cả ghi chú người thuyết trình',
+        unfoldAllNotes: 'Mở rộng tất cả ghi chú người thuyết trình'
     },
     whatsNew: {
         title: 'Có gì mới trong MarkdownPoint',

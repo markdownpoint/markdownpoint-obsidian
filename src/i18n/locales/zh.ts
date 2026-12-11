@@ -120,7 +120,9 @@ export const zh: Translations = {
         focusOutline: '聚焦大纲',
         focusEditor: '聚焦编辑器',
         moveSlidesUp: '向上移动幻灯片',
-        moveSlidesDown: '向下移动幻灯片'
+        moveSlidesDown: '向下移动幻灯片',
+        foldAllNotes: '折叠所有演讲者注释',
+        unfoldAllNotes: '展开所有演讲者注释'
     },
     whatsNew: {
         title: 'MarkdownPoint 的新功能',

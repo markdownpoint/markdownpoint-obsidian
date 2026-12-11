@@ -73,9 +73,46 @@ export function closedNotesEnd(
     entries: readonly number[]
 ): number | null {
     const last = notes.find(slot => slot.field?.to === doc.length && !opened.has(slot.slideId));
-    if (!last) return null;
-    const entry = Math.max(-1, ...entries.filter(at => at <= last.at));
-    let line = doc.lineAt(last.at - 1);
+    return last ? shownEndAbove(doc, last.at, hiding, bodyStart, entries) : null;
+}
+
+/**
+ * Where a caret goes out of notes from `from` to `to` that close around it: the end of the last line shown above their
+ * row, or where none shows there, below `bodyStart`, the start of the first line shown below them that no closed notes
+ * hold, as `held` says. Null where no line shows, as in a presentation of one slide of notes alone: there the caret
+ * stays in them, as the editor's keys leave it (`closedNotesEnd`), and the author's words or focus open them again.
+ * `hiding` are the ranges that hide source, the draft's and the editor's folds.
+ */
+export function besideClosedNotes(
+    doc: Text,
+    from: number,
+    to: number,
+    hiding: readonly RangeSet<RangeValue>[],
+    bodyStart: number,
+    held: (at: number) => boolean
+): number | null {
+    const above = shownEndAbove(doc, from, hiding, bodyStart, []);
+    if (above !== null) return above;
+    for (let line = doc.lineAt(to); ; line = doc.line(line.number + 1)) {
+        // The end of the file, an empty last line, is held by notes that run to it
+        if (hiddenFrom(line, hiding) === null && !held(line.from)) return line.from;
+        if (line.number === doc.lines) return null;
+    }
+}
+
+/**
+ * The end of the last line shown above `at`, a line's start, no higher than `bodyStart`, or the place in `entries` of a
+ * compact field below it; null where neither is.
+ */
+function shownEndAbove(
+    doc: Text,
+    at: number,
+    hiding: readonly RangeSet<RangeValue>[],
+    bodyStart: number,
+    entries: readonly number[]
+): number | null {
+    const entry = Math.max(-1, ...entries.filter(position => position <= at));
+    let line = doc.lineAt(at - 1);
     while (line.from >= bodyStart && line.to >= entry) {
         const from = hiddenFrom(line, hiding);
         if (from === null) return line.to;

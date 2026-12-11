@@ -132,7 +132,9 @@ export const de: Translations = {
         focusOutline: 'Gliederung fokussieren',
         focusEditor: 'Editor fokussieren',
         moveSlidesUp: 'Folie nach oben verschieben',
-        moveSlidesDown: 'Folie nach unten verschieben'
+        moveSlidesDown: 'Folie nach unten verschieben',
+        foldAllNotes: 'Alle Moderatornotizen einklappen',
+        unfoldAllNotes: 'Alle Moderatornotizen ausklappen'
     },
     whatsNew: {
         title: 'Neu in MarkdownPoint',

@@ -44,6 +44,12 @@ export class NotesUi {
         const next = new Set(this.opened(id));
         if (open) next.add(slideId);
         else next.delete(slideId);
+        this.setOpened(id, next);
+    }
+
+    /** Opens exactly `slideIds`' notes in presentation `id`, as Fold all and Unfold all leave them, in one save. */
+    setOpened(id: string, slideIds: Iterable<string>): void {
+        const next = new Set(slideIds);
         if (next.size) this.documents.set(id, next);
         else this.documents.delete(id);
         this.host.saveLocalStorage(NOTES_UI_KEY, Object.fromEntries([...this.documents].map(([id, slides]) => [id, [...slides]])));

@@ -49,6 +49,13 @@ export interface ReleaseNote {
 /** Newest first. A new release goes at the top. */
 const RELEASE_NOTES: ReleaseNote[] = [
     {
+        version: '1.0.17',
+        date: '2026-12-11',
+        new: [
+            '**Fold presenter notes.** You can now close every slide’s presenter notes at once to read your draft without them, or open them all to work on your notes. Find **Fold all presenter notes** and **Unfold all presenter notes** in the command palette, or give them hotkeys under **Settings → Hotkeys**.'
+        ]
+    },
+    {
         version: '1.0.16',
         date: '2026-12-08',
         improved: [

@@ -129,7 +129,9 @@ export const ptBR: Translations = {
         focusOutline: 'Focar no sumário',
         focusEditor: 'Focar no editor',
         moveSlidesUp: 'Mover slide para cima',
-        moveSlidesDown: 'Mover slide para baixo'
+        moveSlidesDown: 'Mover slide para baixo',
+        foldAllNotes: 'Esconder todas as notas da apresentação',
+        unfoldAllNotes: 'Expandir todas as notas da apresentação'
     },
     whatsNew: {
         title: 'Novidades do MarkdownPoint',

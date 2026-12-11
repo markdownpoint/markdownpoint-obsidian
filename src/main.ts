@@ -159,6 +159,16 @@ export default class MarkdownPointPlugin extends Plugin {
                 }
             });
         }
+        for (const open of [false, true]) {
+            this.addCommand({
+                id: open ? 'unfold-all-presenter-notes' : 'fold-all-presenter-notes',
+                name: open ? uiText.commands.unfoldAllNotes : uiText.commands.foldAllNotes,
+                checkCallback: checking => {
+                    const view = this.presentationEditingView();
+                    return view !== null && (this.presentationEditor?.setAllNotes(view.editor, open, !checking) ?? false);
+                }
+            });
+        }
 
         this.registerEvent(
             this.app.workspace.on('active-leaf-change', leaf => {
@@ -339,6 +349,16 @@ export default class MarkdownPointPlugin extends Plugin {
         if (!editor || leaf !== this.currentEditorLeaf()) return;
         this.app.workspace.setActiveLeaf(leaf, { focus: true });
         if (!this.presentationEditor?.focus(editor.editor)) editor.editor.focus();
+    }
+
+    /**
+     * The editor the notes commands act on, while it shows its file for editing, not reading: the active one, as Obsidian's
+     * own fold commands do, or while the outline is active, the presentation's it follows.
+     */
+    private presentationEditingView(): MarkdownView | null {
+        const outline = this.app.workspace.getActiveViewOfType(MarkdownPointOutlineView) !== null;
+        const view = outline ? this.currentEditorLeaf()?.view : this.app.workspace.getActiveViewOfType(MarkdownView);
+        return view instanceof MarkdownView && view.getMode() === 'source' ? view : null;
     }
 
     /** Enter Obsidian's editor without changing its Live Preview/Source preference. */

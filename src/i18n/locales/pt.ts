@@ -131,7 +131,9 @@ export const pt: Translations = {
         focusOutline: 'Focar no índice',
         focusEditor: 'Focar no editor',
         moveSlidesUp: 'Mover diapositivo para cima',
-        moveSlidesDown: 'Mover diapositivo para baixo'
+        moveSlidesDown: 'Mover diapositivo para baixo',
+        foldAllNotes: 'Recolher todas as notas do apresentador',
+        unfoldAllNotes: 'Expandir todas as notas do apresentador'
     },
     whatsNew: {
         title: 'Novidades do MarkdownPoint',

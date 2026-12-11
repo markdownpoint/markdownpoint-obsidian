@@ -507,7 +507,7 @@ test("in a newer minor's file a later minor's block ends the words and the headi
             last: document.slides[1]!.to
         };
     };
-    for (const version of ['"1.1"', "'1.1'", String.raw`"1.\x31"`, '"1.1" # a newer app']) {
+    for (const version of ['"1.2"', "'1.2'", String.raw`"1.\x32"`, '"1.2" # a newer app']) {
         const later = read(version);
         assert.deepEqual(later.blocks, [['Hello.\n\n', 'Say hi.\n\n'], ['B.\n\n']], version);
         assert.equal(later.heading, '# Intro\n\n', version);
@@ -534,7 +534,7 @@ test("in a newer minor's file a later minor's block ends the words and the headi
 });
 
 test("in a newer minor's file a paragraph id, an escaped note, a comment of words and code stay in the words", () => {
-    const front = '---\nmarkdownpoint: "1.1"\nid: 0f8c4d0e-6a1b-4c2d-9e3f-5a6b7c8d9e0f\n---\n\n';
+    const front = '---\nmarkdownpoint: "1.2"\nid: 0f8c4d0e-6a1b-4c2d-9e3f-5a6b7c8d9e0f\n---\n\n';
     const words =
         'One.\n<!-- id: p-one -->\n<!--\\ sticker: t -->\n<!-- Sticker -->\n<!-- sticker: two words -->\n```\n<!-- sticker: t -->\n```\nEnd.\n';
     const markdown = `${front}<!-- slide: a -->\n<!-- text: title -->\n${words}`;
@@ -546,7 +546,7 @@ test("in a newer minor's file a paragraph id, an escaped note, a comment of word
 });
 
 test("a long comment line shaped as a later minor's marker reads in time in line with its length", () => {
-    const front = '---\nmarkdownpoint: "1.1"\nid: 0f8c4d0e-6a1b-4c2d-9e3f-5a6b7c8d9e0f\n---\n\n';
+    const front = '---\nmarkdownpoint: "1.2"\nid: 0f8c4d0e-6a1b-4c2d-9e3f-5a6b7c8d9e0f\n---\n\n';
     assertLinear(
         "a later minor's padded marker",
         spaces => `${front}<!-- slide: a -->\n<!-- text: title -->\n<!-- sticker${' '.repeat(spaces)}x -->\n`,
@@ -612,7 +612,7 @@ test('a marker in words of code blocks, lists, quotes and HTML is one exactly wh
     let opened = 0;
     let refused = 0;
     // In a newer minor's file, the aside is a later minor's marker, which opens a block of its own and reads its code afresh
-    for (const version of ['1.0', '1.1'])
+    for (const version of ['1.0', '1.2'])
         for (let round = 0; round < 600; round++) {
             const front = `---\nmarkdownpoint: "${version}"\nid: ${id}\n---\n\n`;
             const words = Array.from(

@@ -131,7 +131,9 @@ export const ru: Translations = {
         focusOutline: 'Перейти к структуре',
         focusEditor: 'Вернуться в редактор',
         moveSlidesUp: 'Переместить слайд вверх',
-        moveSlidesDown: 'Переместить слайд вниз'
+        moveSlidesDown: 'Переместить слайд вниз',
+        foldAllNotes: 'Свернуть все заметки докладчика',
+        unfoldAllNotes: 'Развернуть все заметки докладчика'
     },
     whatsNew: {
         title: 'Что нового в MarkdownPoint',

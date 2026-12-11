@@ -120,7 +120,7 @@ test('the outline names each slide as MarkdownPoint does, from its words, its nu
 });
 
 test("in a newer minor's file a later minor's block names no slide or section in the outline", () => {
-    const front = '---\nmarkdownpoint: "1.1"\nid: 0f8c4d0e-6a1b-4c2d-9e3f-5a6b7c8d9e0f\n---\n\n';
+    const front = '---\nmarkdownpoint: "1.2"\nid: 0f8c4d0e-6a1b-4c2d-9e3f-5a6b7c8d9e0f\n---\n\n';
     const markdown =
         `${front}<!-- section: intro -->\n# Intro\n\n<!-- aside -->\n[intro]: /elsewhere\n\n` +
         '<!-- slide: first -->\n<!-- text: title -->\n\n<!-- sticker: t -->\nTilted words.\n\n<!-- text: body -->\nThe body.\n';

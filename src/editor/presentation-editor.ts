@@ -45,7 +45,7 @@ import {
     missingFieldDecorations,
     plainPress
 } from './field-widgets.ts';
-import { closedNotesEnd, hiddenStop, validatedNotesInsertion, slideNotes } from './notes.ts';
+import { besideClosedNotes, closedNotesEnd, hiddenStop, validatedNotesInsertion, slideNotes } from './notes.ts';
 import type { SlideNotes } from './notes.ts';
 import { notesDecorations } from './notes-widgets.ts';
 import type { NotesActions } from './notes-widgets.ts';
@@ -156,6 +156,15 @@ function insideFold(folds: DecorationSet, at: number): boolean {
 function compactEntries(fields: readonly WritingField[], folds: DecorationSet, carets: number): number[] {
     if (carets !== 1) return [];
     return fields.flatMap(field => (field.contentFrom === field.to && !insideFold(folds, field.contentFrom) ? [field.contentFrom] : []));
+}
+
+/**
+ * Whether `range` stands in notes `field`: reaches into them, as a caret at their row's start does and a selection that
+ * ends there doesn't, or as a caret at the end of the file, stands at the end of notes that run to it.
+ */
+function standsInNotes(field: WritingField, range: { readonly from: number; readonly to: number }, length: number): boolean {
+    const reaches = range.from === range.to ? range.to >= field.from : range.to > field.from;
+    return reaches && (range.from < field.to || (field.to === length && range.from === field.to));
 }
 
 class SlideBoundary extends WidgetType {
@@ -950,13 +959,62 @@ export class PresentationEditor extends Component {
     private selectedNotes(state: EditorState): string[] {
         const draft = state.field(this.field);
         return draft.notes.flatMap(({ slideId, field }) =>
-            field &&
-            !draft.openedNotes.has(slideId) &&
-            state.selection.ranges.some(
-                range => range.to >= field.from && (range.from < field.to || (field.to === state.doc.length && range.from === field.to))
-            )
+            field && !draft.openedNotes.has(slideId) && state.selection.ranges.some(range => standsInNotes(field, range, state.doc.length))
                 ? [slideId]
                 : []
+        );
+    }
+
+    /**
+     * Opens or closes every slide's presenter notes in the presentation `editor` shows in Live Preview, as Obsidian's
+     * Unfold all and Fold all do its headings and lists, when `apply`; whether it shows one there, which is all a check
+     * asks. Closing first takes each caret out of the notes it closes, in every editor of the file, since focus coming
+     * back to a caret in closed notes opens them again; a selection that reaches no notes it closes stays as it is.
+     */
+    setAllNotes(editor: Editor, open: boolean, apply = true): boolean {
+        const view = [...this.views].find(view => view.state.field(editorInfoField, false)?.editor === editor);
+        if (!this.running || !view || view.state.field(editorLivePreviewField, false) !== true) return false;
+        const draft = view.state.field(this.field);
+        const file = view.state.field(editorInfoField, false)?.file;
+        // While the presentation can't be read, as with a fence left open, its rows are the ones it last read
+        if (!draft.id || !draft.snapshot || !draft.notes.length || !file) return false;
+        if (!apply) return true;
+        const closing = open ? new Set<string>() : draft.openedNotes;
+        this.notesUi.setOpened(draft.id, open ? draft.notes.map(slot => slot.slideId) : []);
+        for (const shown of this.views) {
+            if (shown.state.field(editorInfoField, false)?.file !== file) continue;
+            shown.dispatch({ effects: refreshPresentation.of(shown.hasFocus) });
+            const selection = closing.size ? this.leaveClosedNotes(shown.state, closing) : null;
+            if (selection) shown.dispatch({ selection, userEvent: 'select.markdownpoint', scrollIntoView: shown === view });
+        }
+        return true;
+    }
+
+    /**
+     * The selection that leaves the notes of the slides `closing`, which `state` shows closed, or null where it stands in
+     * none of them, or the presentation can't be read. A range that reaches into them collapses to its head, and a head in
+     * closed notes stands beside them: at the end of the last line shown above their row, or the first shown below where
+     * none is above.
+     */
+    leaveClosedNotes(state: EditorState, closing: ReadonlySet<string>): EditorSelection | null {
+        const draft = state.field(this.field);
+        if (state.field(editorLivePreviewField, false) !== true || !draft.snapshot) return null;
+        const length = state.doc.length;
+        const closed = draft.notes.flatMap(({ slideId, field }) => (field && !draft.openedNotes.has(slideId) ? [{ slideId, field }] : []));
+        const inNotes = (range: { from: number; to: number }) =>
+            closed.some(slot => closing.has(slot.slideId) && standsInNotes(slot.field, range, length));
+        if (!state.selection.ranges.some(inNotes)) return null;
+        const hiding = [draft.decorations, draft.hidden, foldedRanges(state)];
+        const bodyStart = draft.snapshot.bodyStart;
+        const held = (at: number) => closed.some(slot => standsInNotes(slot.field, { from: at, to: at }, length));
+        return EditorSelection.create(
+            state.selection.ranges.map(range => {
+                if (!inNotes(range)) return range;
+                const holding = closed.find(slot => standsInNotes(slot.field, { from: range.head, to: range.head }, length))?.field;
+                const beside = holding && besideClosedNotes(state.doc, holding.from, holding.to, hiding, bodyStart, held);
+                return EditorSelection.cursor(beside ?? range.head);
+            }),
+            state.selection.mainIndex
         );
     }
 

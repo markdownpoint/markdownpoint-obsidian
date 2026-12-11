@@ -110,7 +110,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'مجاني للاستخدام الشخصي والتجاري.',
-                subtext: 'متاح لـ Mac أو Windows.'
+                subtext: 'متاح لـ Linux وMac وWindows.'
             }
         ]
     },
@@ -199,7 +199,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Privat und beruflich gratis.',
-                subtext: 'Verfügbar für Mac oder Windows.'
+                subtext: 'Verfügbar für Linux, Mac und Windows.'
             }
         ]
     },
@@ -288,7 +288,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Free for personal and commercial use.',
-                subtext: 'Available for Mac or Windows.'
+                subtext: 'Available for Linux, Mac and Windows.'
             }
         ]
     },
@@ -377,7 +377,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Gratis para uso personal y comercial.',
-                subtext: 'Disponible para Mac o Windows.'
+                subtext: 'Disponible para Linux, Mac y Windows.'
             }
         ]
     },
@@ -466,7 +466,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'رایگان برای استفادهٔ شخصی و تجاری.',
-                subtext: 'برای Mac یا Windows موجود است.'
+                subtext: 'برای Linux و Mac و Windows موجود است.'
             }
         ]
     },
@@ -555,7 +555,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Gratuit pour un usage perso et pro.',
-                subtext: 'Disponible pour Mac ou Windows.'
+                subtext: 'Disponible pour Linux, Mac et Windows.'
             }
         ]
     },
@@ -644,7 +644,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Gratis untuk pribadi dan komersial.',
-                subtext: 'Tersedia untuk Mac atau Windows.'
+                subtext: 'Tersedia untuk Linux, Mac, dan Windows.'
             }
         ]
     },
@@ -733,7 +733,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Gratis per uso personale e commerciale.',
-                subtext: 'Disponibile per Mac o Windows.'
+                subtext: 'Disponibile per Linux, Mac e Windows.'
             }
         ]
     },
@@ -822,7 +822,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: '個人でも商用でも無料です。',
-                subtext: 'Mac と Windows に対応。'
+                subtext: 'Linux、Mac、Windows に対応。'
             }
         ]
     },
@@ -911,7 +911,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: '개인용과 상업용 모두 무료입니다.',
-                subtext: 'Mac 또는 Windows에서 사용할 수 있습니다.'
+                subtext: 'Linux, Mac 및 Windows에서 사용할 수 있습니다.'
             }
         ]
     },
@@ -1000,7 +1000,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Gratis voor privé en zakelijk gebruik.',
-                subtext: 'Beschikbaar voor Mac of Windows.'
+                subtext: 'Beschikbaar voor Linux, Mac en Windows.'
             }
         ]
     },
@@ -1089,7 +1089,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Darmowy w domu i w pracy.',
-                subtext: 'Dostępny na Mac lub Windows.'
+                subtext: 'Dostępny na Linux, Mac i Windows.'
             }
         ]
     },
@@ -1178,7 +1178,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Gratuito para uso pessoal e comercial.',
-                subtext: 'Disponível para Mac ou Windows.'
+                subtext: 'Disponível para Linux, Mac e Windows.'
             }
         ]
     },
@@ -1267,7 +1267,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Grátis para uso pessoal e comercial.',
-                subtext: 'Disponível para Mac ou Windows.'
+                subtext: 'Disponível para Linux, Mac e Windows.'
             }
         ]
     },
@@ -1356,7 +1356,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Бесплатно для дома и работы.',
-                subtext: 'Доступно для Mac и Windows.'
+                subtext: 'Доступно для Linux, Mac и Windows.'
             }
         ]
     },
@@ -1445,7 +1445,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'ฟรีทั้งใช้ส่วนตัวและเชิงพาณิชย์',
-                subtext: 'มีให้ใช้บน Mac หรือ Windows'
+                subtext: 'มีให้ใช้บน Linux, Mac และ Windows'
             }
         ]
     },
@@ -1534,7 +1534,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Kişisel ve ticari kullanım için ücretsiz.',
-                subtext: 'Mac veya Windows için mevcut.'
+                subtext: 'Linux, Mac ve Windows için mevcut.'
             }
         ]
     },
@@ -1623,7 +1623,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Безкоштовно для дому й роботи.',
-                subtext: 'Доступно для Mac і Windows.'
+                subtext: 'Доступно для Linux, Mac і Windows.'
             }
         ]
     },
@@ -1712,7 +1712,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: 'Miễn phí cho cá nhân và thương mại.',
-                subtext: 'Có bản cho Mac và Windows.'
+                subtext: 'Có bản cho Linux, Mac và Windows.'
             }
         ]
     },
@@ -1801,7 +1801,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: '个人和商业用途都免费。',
-                subtext: '有 Mac 版和 Windows 版。'
+                subtext: '有 Linux、Mac 和 Windows 版。'
             }
         ]
     },
@@ -1890,7 +1890,7 @@ export const markdownPointBannerText: Readonly<Record<string, MarkdownPointBanne
             },
             {
                 headline: '個人和商業用途都免費。',
-                subtext: '提供 Mac 和 Windows 版。'
+                subtext: '提供 Linux、Mac 和 Windows 版。'
             }
         ]
     }

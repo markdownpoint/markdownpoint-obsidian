@@ -128,7 +128,9 @@ export const tr: Translations = {
         focusOutline: 'Anahata odaklan',
         focusEditor: 'Editöre odaklan',
         moveSlidesUp: 'Slaytı yukarı taşı',
-        moveSlidesDown: 'Slaytı aşağı taşı'
+        moveSlidesDown: 'Slaytı aşağı taşı',
+        foldAllNotes: 'Bütün sunucu notlarını katla',
+        unfoldAllNotes: 'Bütün sunucu notlarını aç'
     },
     whatsNew: {
         title: 'MarkdownPoint yenilikleri',

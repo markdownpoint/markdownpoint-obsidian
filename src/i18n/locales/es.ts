@@ -130,7 +130,9 @@ export const es: Translations = {
         focusOutline: 'Fijar el foco en el esquema',
         focusEditor: 'Fijar el foco en el editor',
         moveSlidesUp: 'Subir diapositiva',
-        moveSlidesDown: 'Bajar diapositiva'
+        moveSlidesDown: 'Bajar diapositiva',
+        foldAllNotes: 'Colapsar todas las notas del presentador',
+        unfoldAllNotes: 'Expandir todas las notas del presentador'
     },
     whatsNew: {
         title: 'Novedades de MarkdownPoint',

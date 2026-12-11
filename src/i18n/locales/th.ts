@@ -120,7 +120,9 @@ export const th: Translations = {
         focusOutline: 'โฟกัสที่โครงเรื่อง',
         focusEditor: 'โฟกัสที่เอดิเตอร์',
         moveSlidesUp: 'ย้ายสไลด์ขึ้น',
-        moveSlidesDown: 'ย้ายสไลด์ลง'
+        moveSlidesDown: 'ย้ายสไลด์ลง',
+        foldAllNotes: 'ยุบโน้ตผู้นำเสนอทั้งหมด',
+        unfoldAllNotes: 'ขยายโน้ตผู้นำเสนอทั้งหมด'
     },
     whatsNew: {
         title: 'มีอะไรใหม่ใน MarkdownPoint',

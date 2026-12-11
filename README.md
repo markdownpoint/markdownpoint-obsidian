@@ -100,15 +100,17 @@ For the command to reach the app, your computer has to open `.mdpoint` files wit
 
 The plugin sets no hotkeys, so assign your own under **Settings → Hotkeys**:
 
-| Command               | What it does                                       |
-| --------------------- | -------------------------------------------------- |
-| New presentation…     | Create a presentation in the vault.                |
-| Add slide…            | Open the layout picker.                            |
-| Focus outline         | Reveal and focus the slide outline.                |
-| Focus editor          | Return to the writing area.                        |
-| Move slide up         | Move the outline selection up.                     |
-| Move slide down       | Move the outline selection down.                   |
-| Open in MarkdownPoint | Save and open the presentation in the desktop app. |
+| Command                    | What it does                                       |
+| -------------------------- | -------------------------------------------------- |
+| New presentation…          | Create a presentation in the vault.                |
+| Add slide…                 | Open the layout picker.                            |
+| Focus outline              | Reveal and focus the slide outline.                |
+| Focus editor               | Return to the writing area.                        |
+| Move slide up              | Move the outline selection up.                     |
+| Move slide down            | Move the outline selection down.                   |
+| Open in MarkdownPoint      | Save and open the presentation in the desktop app. |
+| Fold all presenter notes   | Close every slide’s presenter notes.               |
+| Unfold all presenter notes | Open every slide’s presenter notes.                |
 
 The move commands work while the outline has focus.
 

@@ -130,7 +130,7 @@ test('words that would move or set free a marker are refused', () => {
 });
 
 test("in a newer minor's file a later minor's block ends a slide's opening, so its words stay its own", () => {
-    const front = '---\nmarkdownpoint: "1.1"\nid: 0f8c4d0e-6a1b-4c2d-9e3f-5a6b7c8d9e0f\n---\n\n';
+    const front = '---\nmarkdownpoint: "1.2"\nid: 0f8c4d0e-6a1b-4c2d-9e3f-5a6b7c8d9e0f\n---\n\n';
     const later = `${front}<!-- slide: glows -->\n\n<!-- glow -->\nShine.\n<!-- text: body -->\nWords.\n`;
     const document = indexPresentation(later, front.length)!;
     assert.equal(inOpening(document, front.length, later.length, later.indexOf('Shine.')), false);
@@ -168,7 +168,7 @@ test("a press on a slide's boundary enters its first writing: its line, an unwri
     assert.deepEqual(entry(deck, 'words', new Map()), { kind: 'field', key: 'words:text:body' });
     assert.deepEqual(entry(deck, 'noted'), { kind: 'field', key: 'noted:notes' });
     // A later minor's block first is shown as written, and takes no caret from the press
-    const front = '---\nmarkdownpoint: "1.1"\nid: 0f8c4d0e-6a1b-4c2d-9e3f-5a6b7c8d9e0f\n---\n\n';
+    const front = '---\nmarkdownpoint: "1.2"\nid: 0f8c4d0e-6a1b-4c2d-9e3f-5a6b7c8d9e0f\n---\n\n';
     const later = `${front}<!-- slide: glows -->\n\n<!-- glow -->\nShine.\n<!-- text: body -->\nWords.\n`;
     assert.equal(entry(later, 'glows', new Map(), front.length), null);
 });
@@ -392,7 +392,7 @@ test("a slide's boundary holds its opening of one blank line before its first bl
     assert.equal(held(deck.replace('<!-- slide: words -->\n\n', '<!-- slide: words -->\n\n\n')).words, undefined);
     assert.deepEqual(held('<!-- slide: one -->\n<!-- text: body -->\nB\n'), {});
     // Right under the frontmatter, as anywhere
-    const front = '---\nmarkdownpoint: "1.1"\nid: 0f8c4d0e-6a1b-4c2d-9e3f-5a6b7c8d9e0f\n---\n';
+    const front = '---\nmarkdownpoint: "1.2"\nid: 0f8c4d0e-6a1b-4c2d-9e3f-5a6b7c8d9e0f\n---\n';
     const top = `${front}<!-- slide: top -->\n\n<!-- text: body -->\nB\n`;
     assert.deepEqual(held(top, front.length), { top: line(top, 'top', front.length) });
     // A later minor's block that ends the opening is shown as written, so the line before it stays

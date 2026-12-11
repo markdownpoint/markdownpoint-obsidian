@@ -85,7 +85,7 @@ test("a slide MarkdownPoint refuses, or a theme it doesn't read, has no schemati
     assert.equal(structure({ layout: 'missing' }, basicTheme), null);
     assert.equal(structure({ layout: 'title' }, null), null);
     assert.equal(structure(slide({}, { 'no-such-key': 1 }), themeWith({ title: [field] })), null);
-    assert.ok(structure(slide({}, { 'no-such-key': 1 }), themeWith({ title: [field] }), '1.1'), "a newer minor's key is passed over");
+    assert.ok(structure(slide({}, { 'no-such-key': 1 }), themeWith({ title: [field] }), '1.2'), "a newer minor's key is passed over");
 });
 
 test("a layout's placeholders, a slide's own texts and pictures stand in a thumbnail, and its file names don't", () => {

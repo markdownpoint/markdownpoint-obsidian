@@ -31,16 +31,16 @@ import { planSlideInsertion } from '../src/format/insert.ts';
 import { readJsonObject } from '../src/format/json.ts';
 import { presentationIdentity } from '../src/format/recognition.ts';
 
-// A presentation a newer MarkdownPoint saved as format 1.1: a key, an object type, a step's channel and a word form the
+// A presentation a newer MarkdownPoint saved as format 1.2: a key, an object type, a step's channel and a word form the
 // plugin doesn't know, each kept as the file spells it.
 const ID = '0f8c4d0e-6a1b-4c2d-9e3f-5a6b7c8d9e0f';
-const header = `---\nmarkdownpoint: "1.1"\nid: ${ID}\n---\n\n`;
+const header = `---\nmarkdownpoint: "1.2"\nid: ${ID}\n---\n\n`;
 const block = (id: string, words: string) => `<!-- slide: ${id} -->\n<!-- text: title -->\n${words}\n<!-- notes -->\nRemember ${id}.\n\n`;
 const sticker = String.raw`{ "layout": "title", "mood": "calm", "objects": [ { "id": "sticker", "type": "sticker", "tilt": 0.5 } ] }`;
 const sparkle = String.raw`{ "layout": "content", "steps": [ { "id": "in", "duration": 1, "curves": { "title.sparkle": [ { "id": "k", "at": 0 } ] } } ] }`;
 const spanned = block('a', 'Made by a [newer]{glow=2} MarkdownPoint.');
 const markdown = header + spanned + block('b', 'Words for b.');
-const companion = `{\n  "markdownpoint": "1.1",\n  "type": "presentation",\n  "id": "${ID}",\n  "handout": { "columns": 2 },\n  "slides": { "a": ${sticker}, "b": ${sparkle} },\n  "comments": {}\n}\n`;
+const companion = `{\n  "markdownpoint": "1.2",\n  "type": "presentation",\n  "id": "${ID}",\n  "handout": { "columns": 2 },\n  "slides": { "a": ${sticker}, "b": ${sparkle} },\n  "comments": {}\n}\n`;
 const apply = (source: string, changes: readonly { from: number; to: number; insert: string }[]) =>
     [...changes].reverse().reduce((text, change) => text.slice(0, change.from) + change.insert + text.slice(change.to), source);
 const index = (source: string) => indexPresentation(source, header.length)!;
@@ -49,7 +49,7 @@ const outside = (source: string) => source.slice(0, source.indexOf('"slides"')) 
 const records = (source: string) => [...CompanionDocument.read(source)!.records];
 
 test("a presentation of a newer format minor opens, and what the plugin doesn't know stays as the file has it through an insertion, a deletion and its undo", () => {
-    assert.equal(presentationIdentity({ markdownpoint: '1.1', id: ID }, readJsonObject(companion)), ID);
+    assert.equal(presentationIdentity({ markdownpoint: '1.2', id: ID }, readJsonObject(companion)), ID);
     const added = { id: 'c', markdown: block('c', 'Words for c.'), record: '{"layout":"title"}' };
     const inserted = planSlideInsertion(markdown, index(markdown), companion, [added], 'a', header.length)!;
     assert.ok(inserted);

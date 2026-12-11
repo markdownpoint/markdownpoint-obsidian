@@ -129,7 +129,9 @@ export const pl: Translations = {
         focusOutline: 'Aktywuj konspekt',
         focusEditor: 'Aktywuj edytor',
         moveSlidesUp: 'Przesuń slajd w górę',
-        moveSlidesDown: 'Przesuń slajd w dół'
+        moveSlidesDown: 'Przesuń slajd w dół',
+        foldAllNotes: 'Zwiń wszystkie notatki prezentera',
+        unfoldAllNotes: 'Rozwiń wszystkie notatki prezentera'
     },
     whatsNew: {
         title: 'Co nowego w MarkdownPoint',

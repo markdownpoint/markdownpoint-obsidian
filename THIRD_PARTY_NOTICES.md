@@ -165,8 +165,8 @@ SPDX-License-Identifier: Unicode-3.0
 
 ## MarkdownPoint Basic theme
 
-The bundled Basic theme, its JSON and its layout preview picture, `media/layout-preview.jpg`, is MarkdownPoint's own, unchanged, as the public MarkdownPoint file-format examples hold it at revision `2e881d6325b329023e962a3ec6437da21206ca80`:
-https://github.com/markdownpoint/format/tree/2e881d6325b329023e962a3ec6437da21206ca80/examples/first-deck/themes/basic
+The bundled Basic theme, its JSON and its layout preview picture, `media/layout-preview.jpg`, is MarkdownPoint's own, unchanged, as the public MarkdownPoint file-format examples hold it at revision `522d04b495dd555c9b2488d9681ac1048c2cf4d9`:
+https://github.com/markdownpoint/format/tree/522d04b495dd555c9b2488d9681ac1048c2cf4d9/examples/first-deck/themes/basic
 
 The source's license follows.
 

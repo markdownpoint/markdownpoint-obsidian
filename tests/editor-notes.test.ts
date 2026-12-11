@@ -306,3 +306,94 @@ test('where no line shows the way a key goes, the caret stays, as at the end of 
     // Properties shown as source take it: Left reaches the end of their last line
     assert.equal(owner.passHiddenLines(start, false, charStep(start), 0)?.main.head, properties.indexOf('<!-- slide') - 1);
 });
+
+/**
+ * Where Fold all leaves the selection of `ranges` in `state`, as anchor and head pairs, when it closes the notes of
+ * `closing`, every slide's by default; null where it leaves the selection be.
+ */
+function leave(state: EditorState, owner: PresentationEditor, ...ranges: SelectionRange[]): [number, number][] | null {
+    return leaveClosing(state, owner, null, ...ranges);
+}
+
+function leaveClosing(
+    state: EditorState,
+    owner: PresentationEditor,
+    closing: string[] | null,
+    ...ranges: SelectionRange[]
+): [number, number][] | null {
+    const ids = closing ?? [...state.doc.toString().matchAll(/<!-- slide: ([^ ]+) -->/g)].map(match => match[1]!);
+    const selection = owner.leaveClosedNotes(state.update({ selection: EditorSelection.create(ranges) }).state, new Set(ids));
+    return selection?.ranges.map(range => [range.anchor, range.head]) ?? null;
+}
+
+test('Fold all takes each caret out of the notes it closes, to the end of the words shown above them', () => {
+    const source =
+        '<!-- slide: first -->\n<!-- text: title -->\nIdea.\n\n<!-- notes -->\nPause here.\n\n' +
+        '<!-- slide: last -->\n<!-- text: body -->\nLast words.\n\n<!-- notes -->\nThen go on.\n';
+    const { state, owner } = presentation(source, closedNotesUi());
+    const idea = source.indexOf('Idea.') + 'Idea.'.length;
+    const last = source.indexOf('Last words.') + 'Last words.'.length;
+    const at = (text: string) => source.indexOf(text);
+    // In a note's words, at its row, and at the end of the file in the last slide's notes, which run to it
+    assert.deepEqual(leave(state, owner, EditorSelection.cursor(at('here'))), [[idea, idea]]);
+    assert.deepEqual(leave(state, owner, EditorSelection.cursor(at('<!-- notes -->'))), [[idea, idea]]);
+    assert.deepEqual(leave(state, owner, EditorSelection.cursor(source.length)), [[last, last]]);
+    // A selection that reaches into notes collapses to its head, which stands beside them where it was in them
+    assert.deepEqual(leave(state, owner, EditorSelection.range(at('Idea.'), at('Pause'))), [[idea, idea]]);
+    assert.deepEqual(leave(state, owner, EditorSelection.range(at('Pause'), at('Last'))), [[at('Last'), at('Last')]]);
+    // Of two carets only the one in notes moves, and a selection in none of them stays as it is
+    assert.deepEqual(leave(state, owner, EditorSelection.cursor(at('Then')), EditorSelection.cursor(at('Idea.'))), [
+        [at('Idea.'), at('Idea.')],
+        [last, last]
+    ]);
+    assert.equal(leave(state, owner, EditorSelection.cursor(at('Last'))), null);
+    assert.equal(leave(state, owner, EditorSelection.range(at('Idea.'), idea)), null);
+    // A selection that ends where the notes start, as a triple click on the line above them selects, reaches none of them
+    assert.equal(leave(state, owner, EditorSelection.range(at('Idea.'), at('<!-- notes -->'))), null);
+});
+
+test('a caret in notes with no words shown above them goes to the first line shown below', () => {
+    const source = '<!-- slide: first -->\n<!-- notes -->\nPause.\n\n<!-- slide: second -->\n<!-- text: title -->\nNext.\n';
+    const { state, owner } = presentation(source, closedNotesUi());
+    const next = source.indexOf('Next.');
+    assert.deepEqual(leave(state, owner, EditorSelection.cursor(source.indexOf('Pause'))), [[next, next]]);
+});
+
+test('a selection that reaches no notes Fold all closes stays as it is, across notes already folded', () => {
+    const source =
+        '<!-- slide: first -->\n<!-- text: title -->\nIdea.\n\n<!-- notes -->\nPause here.\n\n' +
+        '<!-- slide: last -->\n<!-- text: body -->\nLast words.\n\n<!-- notes -->\nThen go on.\n';
+    const { state, owner } = presentation(source, closedNotesUi());
+    const across = EditorSelection.range(source.indexOf('Idea.'), source.indexOf('Last words.') + 4);
+    assert.equal(leaveClosing(state, owner, ['last'], across), null);
+    assert.equal(leaveClosing(state, owner, [], across), null);
+    // Reaching into notes it closes, it collapses to its head as before
+    assert.deepEqual(leaveClosing(state, owner, ['first'], across), [
+        [source.indexOf('Last words.') + 4, source.indexOf('Last words.') + 4]
+    ]);
+});
+
+test('in a presentation of one slide of notes alone, where no line shows, the caret stays in them', () => {
+    const source = '<!-- slide: only -->\n<!-- notes -->\nPause.\n';
+    const { state, owner } = presentation(source, closedNotesUi());
+    for (const at of [source.indexOf('Pause'), source.length])
+        assert.deepEqual(leave(state, owner, EditorSelection.cursor(at)), [[at, at]]);
+    // As the editor's own keys leave a caret there
+    assert.equal(state.update({ selection: { anchor: source.length }, userEvent: 'select' }).state.selection.main.head, source.length);
+});
+
+test('below notes with no words above them, a caret takes an empty field at the end of the file', () => {
+    const source = '<!-- slide: first -->\n<!-- notes -->\nPause.\n\n<!-- slide: second -->\n<!-- text: title -->\n';
+    const { state, owner } = presentation(source, closedNotesUi());
+    assert.deepEqual(leave(state, owner, EditorSelection.cursor(source.indexOf('Pause'))), [[source.length, source.length]]);
+});
+
+test('Fold all leaves the caret be while the presentation can’t be read, as with a fence left open in notes', () => {
+    const source =
+        '<!-- slide: first -->\n<!-- text: title -->\nIdea.\n\n<!-- notes -->\nPause here.\n\n' +
+        '<!-- slide: last -->\n<!-- text: body -->\nLast words.\n';
+    let { state, owner } = presentation(source, closedNotesUi());
+    state = state.update({ changes: { from: source.indexOf('Pause'), insert: '~~~js\n' } }).state;
+    assert.equal(indexPresentation(state.doc.toString(), 0), null);
+    assert.equal(leave(state, owner, EditorSelection.cursor(state.doc.toString().indexOf('Pause'))), null);
+});

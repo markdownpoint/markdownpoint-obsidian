@@ -129,7 +129,9 @@ export const fa: Translations = {
         focusOutline: 'تمرکز بر نمای کلی',
         focusEditor: 'تمرکز بر ویرایشگر',
         moveSlidesUp: 'بالا بردن اسلاید',
-        moveSlidesDown: 'پایین آوردن اسلاید'
+        moveSlidesDown: 'پایین آوردن اسلاید',
+        foldAllNotes: 'جمع کردن همهٔ یادداشت‌های ارائه‌دهنده',
+        unfoldAllNotes: 'گستردن همهٔ یادداشت‌های ارائه‌دهنده'
     },
     whatsNew: {
         title: 'تازه‌های MarkdownPoint',

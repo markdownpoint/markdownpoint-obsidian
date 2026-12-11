@@ -128,7 +128,9 @@ export const ko: Translations = {
         focusOutline: '개요에 포커스',
         focusEditor: '편집기에 포커스',
         moveSlidesUp: '슬라이드 위로 이동',
-        moveSlidesDown: '슬라이드 아래로 이동'
+        moveSlidesDown: '슬라이드 아래로 이동',
+        foldAllNotes: '모든 발표자 메모 접기',
+        unfoldAllNotes: '모든 발표자 메모 펼치기'
     },
     whatsNew: {
         title: 'MarkdownPoint의 새로운 기능',

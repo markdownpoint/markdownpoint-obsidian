@@ -129,7 +129,9 @@ export const uk: Translations = {
         focusOutline: 'Фокусуватися на вмісті',
         focusEditor: 'Фокусуватися на редакторі',
         moveSlidesUp: 'Перемістити слайд вгору',
-        moveSlidesDown: 'Перемістити слайд вниз'
+        moveSlidesDown: 'Перемістити слайд вниз',
+        foldAllNotes: 'Згорнути всі примітки доповідача',
+        unfoldAllNotes: 'Розгорнути всі примітки доповідача'
     },
     whatsNew: {
         title: 'Що нового в MarkdownPoint',

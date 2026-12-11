@@ -132,7 +132,9 @@ export const ja: Translations = {
         focusOutline: 'アウトラインにフォーカス',
         focusEditor: 'エディタにフォーカス',
         moveSlidesUp: 'スライドを上に移動',
-        moveSlidesDown: 'スライドを下に移動'
+        moveSlidesDown: 'スライドを下に移動',
+        foldAllNotes: 'すべての発表者ノートをフォールド',
+        unfoldAllNotes: 'すべての発表者ノートのフォールドを解除'
     },
     whatsNew: {
         title: 'MarkdownPointの新機能',

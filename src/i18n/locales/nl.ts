@@ -131,7 +131,9 @@ export const nl: Translations = {
         focusOutline: 'Focus op het overzicht',
         focusEditor: 'Focus op de editor',
         moveSlidesUp: 'Dia omhoog verplaatsen',
-        moveSlidesDown: 'Dia omlaag verplaatsen'
+        moveSlidesDown: 'Dia omlaag verplaatsen',
+        foldAllNotes: 'Alle presentatornotities invouwen',
+        unfoldAllNotes: 'Alle presentatornotities uitvouwen'
     },
     whatsNew: {
         title: 'Nieuw in MarkdownPoint',

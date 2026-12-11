@@ -125,7 +125,9 @@ export const ar: Translations = {
         focusOutline: 'التركيز على المخطط التفصيلي',
         focusEditor: 'التركيز على المحرر',
         moveSlidesUp: 'نقل الشريحة للأعلى',
-        moveSlidesDown: 'نقل الشريحة للأسفل'
+        moveSlidesDown: 'نقل الشريحة للأسفل',
+        foldAllNotes: 'طي جميع ملاحظات مقدم العرض',
+        unfoldAllNotes: 'فتح جميع ملاحظات مقدم العرض'
     },
     whatsNew: {
         title: 'الجديد في MarkdownPoint',

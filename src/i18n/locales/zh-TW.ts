@@ -120,7 +120,9 @@ export const zhTW: Translations = {
         focusOutline: '移至大綱',
         focusEditor: '移至編輯區',
         moveSlidesUp: '上移投影片',
-        moveSlidesDown: '下移投影片'
+        moveSlidesDown: '下移投影片',
+        foldAllNotes: '收合所有簡報者附註',
+        unfoldAllNotes: '展開所有簡報者附註'
     },
     whatsNew: {
         title: 'MarkdownPoint 的新功能',

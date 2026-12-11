@@ -258,7 +258,7 @@ test("the index finds a presentation's spans in text, notes and section headings
 });
 
 test("in a newer minor's file a later minor's block holds no span of the words or the heading before it", () => {
-    const front = '---\nmarkdownpoint: "1.1"\nid: 0f8c4d0e-6a1b-4c2d-9e3f-5a6b7c8d9e0f\n---\n\n';
+    const front = '---\nmarkdownpoint: "1.2"\nid: 0f8c4d0e-6a1b-4c2d-9e3f-5a6b7c8d9e0f\n---\n\n';
     const later =
         `${front}<!-- section: intro -->\n# [In]{color=accent}tro\n\n<!-- aside -->\n[Kept]{color=accent} as written.\n\n` +
         '<!-- slide: a -->\n<!-- text: title -->\n[He]{color=accent}llo\n\n<!-- sticker: t -->\n[Tilted]{color=accent}\n';

@@ -55,3 +55,27 @@ test('malformed persisted notes values are ignored', () => {
     for (const value of [undefined, null, 1, [], { a: 'first' }, { a: [1, null] }])
         assert.equal(new NotesUi(device(value)).opened('a').size, 0);
 });
+
+test('Fold all and Unfold all set a presentation’s open notes in one save, and leave the others', () => {
+    const values = new Map<string, unknown>();
+    let saves = 0;
+    const host: LocalStorageHost = {
+        loadLocalStorage: key => values.get(key),
+        saveLocalStorage: (key, value) => {
+            saves++;
+            values.set(key, value);
+        }
+    };
+    const notes = new NotesUi(host);
+    notes.setOpen('document-a', 'removed', true);
+    notes.setOpen('document-b', 'other', true);
+    saves = 0;
+    notes.setOpened('document-a', ['first', 'second', 'third']);
+    assert.equal(saves, 1);
+    assert.deepEqual([...notes.opened('document-a')], ['first', 'second', 'third']);
+    assert.deepEqual(host.loadLocalStorage(NOTES_UI_KEY), { 'document-a': ['first', 'second', 'third'], 'document-b': ['other'] });
+    notes.setOpened('document-a', []);
+    assert.equal(saves, 2);
+    assert.equal(notes.opened('document-a').size, 0);
+    assert.deepEqual(host.loadLocalStorage(NOTES_UI_KEY), { 'document-b': ['other'] });
+});
