@@ -20,6 +20,11 @@ import type { Translations } from '../index.ts';
 
 export const ar: Translations = {
     name: 'MarkdownPoint',
+    banner: {
+        notes: '{app} لملاحظاتك.',
+        slides: '{app} لشرائح عرضك.',
+        platforms: 'مجاني على Linux وMac وWindows.'
+    },
     outline: 'المخطط التفصيلي',
     sidebar: 'الشريط الجانبي',
     sidebarDescription: 'مكان عرض المخطط التفصيلي. عند استخدام Notebook Navigator، اختر «الأيمن».',

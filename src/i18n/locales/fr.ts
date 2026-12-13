@@ -20,6 +20,11 @@ import type { Translations } from '../index.ts';
 
 export const fr: Translations = {
     name: 'MarkdownPoint',
+    banner: {
+        notes: '{app} pour vos notes.',
+        slides: '{app} pour vos diapos.',
+        platforms: 'Gratuit sur Linux, Mac et Windows.'
+    },
     outline: 'Plan',
     sidebar: 'Barre latérale',
     sidebarDescription: 'Où afficher le plan. Si vous utilisez Notebook Navigator, choisissez «\u00a0Droite\u00a0».',

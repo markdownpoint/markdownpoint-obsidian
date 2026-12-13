@@ -20,6 +20,11 @@ import type { Translations } from '../index.ts';
 
 export const nl: Translations = {
     name: 'MarkdownPoint',
+    banner: {
+        notes: '{app} voor je notities.',
+        slides: '{app} voor je dia’s.',
+        platforms: 'Gratis voor Linux, Mac en Windows.'
+    },
     outline: 'Overzicht',
     sidebar: 'Zijbalk',
     sidebarDescription: 'Waar het overzicht wordt getoond. Kies “Rechts” als je Notebook Navigator gebruikt.',

@@ -20,6 +20,11 @@ import type { Translations } from '../index.ts';
 
 export const ko: Translations = {
     name: 'MarkdownPoint',
+    banner: {
+        notes: '노트에는 {app}.',
+        slides: '슬라이드에는 {app}.',
+        platforms: 'Linux, Mac, Windows에서 무료예요.'
+    },
     outline: '개요',
     sidebar: '사이드바',
     sidebarDescription: '개요를 표시할 위치입니다. Notebook Navigator를 사용하는 경우 ‘오른쪽’을 선택하세요.',

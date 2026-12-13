@@ -20,6 +20,11 @@ import type { Translations } from '../index.ts';
 
 export const fa: Translations = {
     name: 'MarkdownPoint',
+    banner: {
+        notes: '{app} برای یادداشت‌های شما.',
+        slides: '{app} برای اسلایدهای شما.',
+        platforms: 'رایگان برای لینوکس، مک و ویندوز.'
+    },
     outline: 'نمای کلی',
     sidebar: 'نوار کناری',
     sidebarDescription: 'محل نمایش نمای کلی. اگر از Notebook Navigator استفاده می‌کنید، «راست» را انتخاب کنید.',

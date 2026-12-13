@@ -20,6 +20,11 @@ import type { Translations } from '../index.ts';
 
 export const ptBR: Translations = {
     name: 'MarkdownPoint',
+    banner: {
+        notes: '{app} para suas notas.',
+        slides: '{app} para seus slides.',
+        platforms: 'Grátis para Linux, Mac e Windows.'
+    },
     outline: 'Sumário',
     sidebar: 'Barra lateral',
     sidebarDescription: 'Onde mostrar o sumário. Se você usa o Notebook Navigator, escolha “Direita”.',

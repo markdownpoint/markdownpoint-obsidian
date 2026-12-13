@@ -20,6 +20,11 @@ import type { Translations } from '../index.ts';
 
 export const id: Translations = {
     name: 'MarkdownPoint',
+    banner: {
+        notes: '{app} untuk catatan Anda.',
+        slides: '{app} untuk slide Anda.',
+        platforms: 'Gratis untuk Linux, Mac, dan Windows.'
+    },
     outline: 'Kerangka',
     sidebar: 'Bilah samping',
     sidebarDescription: 'Tempat kerangka ditampilkan. Jika menggunakan Notebook Navigator, pilih “Kanan”.',

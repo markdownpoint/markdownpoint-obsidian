@@ -20,6 +20,11 @@ import type { Translations } from '../index.ts';
 
 export const tr: Translations = {
     name: 'MarkdownPoint',
+    banner: {
+        notes: 'Notların için {app}.',
+        slides: 'Slaytların için {app}.',
+        platforms: 'Linux, Mac ve Windows için ücretsiz.'
+    },
     outline: 'Anahat',
     sidebar: 'Kenar çubuğu',
     sidebarDescription: 'Anahattın gösterileceği yer. Notebook Navigator kullanıyorsan “Sağ” seçeneğini seç.',

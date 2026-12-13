@@ -20,6 +20,11 @@ import type { Translations } from '../index.ts';
 
 export const ja: Translations = {
     name: 'MarkdownPoint',
+    banner: {
+        notes: 'ノートには {app}。',
+        slides: 'スライドには {app}。',
+        platforms: 'Linux、Mac、Windows で無料。'
+    },
     outline: 'アウトライン',
     sidebar: 'サイドバー',
     sidebarDescription: 'アウトラインを表示する位置です。Notebook Navigatorを使う場合は、“右”を選んでください。',

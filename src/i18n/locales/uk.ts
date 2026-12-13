@@ -20,6 +20,11 @@ import type { Translations } from '../index.ts';
 
 export const uk: Translations = {
     name: 'MarkdownPoint',
+    banner: {
+        notes: '{app} для ваших нотаток.',
+        slides: '{app} для ваших слайдів.',
+        platforms: 'Безплатно для Linux, Mac і Windows.'
+    },
     outline: 'Вміст',
     sidebar: 'Бічна панель',
     sidebarDescription: 'Де показувати вміст. Якщо ви використовуєте Notebook Navigator, виберіть «Права».',

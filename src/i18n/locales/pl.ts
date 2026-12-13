@@ -20,6 +20,11 @@ import type { Translations } from '../index.ts';
 
 export const pl: Translations = {
     name: 'MarkdownPoint',
+    banner: {
+        notes: '{app} do Twoich notatek.',
+        slides: '{app} do Twoich slajdów.',
+        platforms: 'Za darmo na Linuksie, Macu i Windowsie.'
+    },
     outline: 'Konspekt',
     sidebar: 'Pasek boczny',
     sidebarDescription: 'Gdzie wyświetlać konspekt. Jeśli używasz Notebook Navigator, wybierz „Prawy”.',

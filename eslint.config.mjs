@@ -21,7 +21,7 @@ import obsidianmd from 'eslint-plugin-obsidianmd';
 import globals from 'globals';
 
 const sentenceCase = {
-    brands: ['MarkdownPoint', 'Notebook Navigator', 'Obsidian'],
+    brands: ['Linux', 'Mac', 'MarkdownPoint', 'Notebook Navigator', 'Obsidian', 'Windows'],
     // "What’s new" is the name of a dialog, “Edit theme” a command of the MarkdownPoint app and “Right” the Sidebar
     // setting's choice, so a sentence naming one keeps its capital
     ignoreRegex: ['the What’s new dialog', '“Edit theme”', '“Right”'],

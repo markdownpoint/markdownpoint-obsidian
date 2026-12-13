@@ -20,6 +20,11 @@ import type { Translations } from '../index.ts';
 
 export const de: Translations = {
     name: 'MarkdownPoint',
+    banner: {
+        notes: '{app} für deine Notizen.',
+        slides: '{app} für deine Folien.',
+        platforms: 'Kostenlos für Linux, Mac und Windows.'
+    },
     outline: 'Gliederung',
     sidebar: 'Seitenleiste',
     sidebarDescription: 'Wo die Gliederung erscheint. Wenn du Notebook Navigator verwendest, wähle „Rechts“.',

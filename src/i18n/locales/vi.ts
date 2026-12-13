@@ -20,6 +20,11 @@ import type { Translations } from '../index.ts';
 
 export const vi: Translations = {
     name: 'MarkdownPoint',
+    banner: {
+        notes: '{app} cho ghi chú của bạn.',
+        slides: '{app} cho slide của bạn.',
+        platforms: 'Miễn phí trên Linux, Mac và Windows.'
+    },
     outline: 'Đề cương',
     sidebar: 'Thanh bên',
     sidebarDescription: 'Nơi hiển thị đề cương. Nếu dùng Notebook Navigator, hãy chọn “Phải”.',

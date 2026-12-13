@@ -20,6 +20,11 @@ import type { Translations } from '../index.ts';
 
 export const it: Translations = {
     name: 'MarkdownPoint',
+    banner: {
+        notes: '{app} per i tuoi appunti.',
+        slides: '{app} per le tue slide.',
+        platforms: 'Gratis per Linux, Mac e Windows.'
+    },
     outline: 'Struttura',
     sidebar: 'Barra laterale',
     sidebarDescription: 'Dove mostrare la struttura. Se usi Notebook Navigator, scegli “Destra”.',

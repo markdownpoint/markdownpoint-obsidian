@@ -18,6 +18,11 @@
 
 export const en = {
     name: 'MarkdownPoint',
+    banner: {
+        notes: '{app} for your notes.',
+        slides: '{app} for your slides.',
+        platforms: 'Free for Linux, Mac and Windows.'
+    },
     outline: 'Outline',
     sidebar: 'Sidebar',
     sidebarDescription: 'Where to show the outline. If you use Notebook Navigator, choose “Right”.',

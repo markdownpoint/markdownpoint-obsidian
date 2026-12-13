@@ -62,6 +62,8 @@ test('every translation writes each message and keeps the values it is given', (
     for (const language of languages) {
         const text = getTranslations(language);
         for (const message of strings(text)) assert.notEqual(message.trim(), '', language);
+        // Each banner line inserts its product name between the translated parts.
+        for (const line of [text.banner.notes, text.banner.slides]) assert.deepEqual(line.match(/\{[^{}]*\}/g), ['{app}'], language);
         const numbered = text.fields.numbered({ name: '⟨name⟩', number: '7' });
         assert.ok(numbered.includes('⟨name⟩') && numbered.includes('7'), language);
         const shortcut = text.slides.layoutShortcutLabel({ name: '⟨name⟩', digit: '7' });

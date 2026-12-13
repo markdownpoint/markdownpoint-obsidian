@@ -20,6 +20,11 @@ import type { Translations } from '../index.ts';
 
 export const zh: Translations = {
     name: 'MarkdownPoint',
+    banner: {
+        notes: '记笔记，用 {app}。',
+        slides: '做幻灯片，用 {app}。',
+        platforms: 'Linux、Mac 和 Windows 上均可免费使用。'
+    },
     outline: '大纲',
     sidebar: '侧边栏',
     sidebarDescription: '大纲的显示位置。使用 Notebook Navigator 时，请选择“右侧”。',
