@@ -2,7 +2,7 @@
 
 ## Marked 18.1.1
 
-MarkdownPoint's readers, in `src/readers/markdownpoint-readers.js`, use Marked to read Markdown as MarkdownPoint reads it. The following is its upstream license notice; the contribution language refers to Marked.
+MarkdownPoint’s readers, in `src/readers/markdownpoint-readers.js`, use Marked to read Markdown the way MarkdownPoint does. Marked’s license notice follows. Where it says “this project”, it means Marked.
 
 # License information
 
@@ -51,7 +51,7 @@ This software is provided by the copyright holders and contributors “as is” 
 
 ## Entities 8.1.0
 
-MarkdownPoint's readers, in `src/readers/markdownpoint-readers.js`, use it to read the character references Markdown holds.
+MarkdownPoint’s readers, in `src/readers/markdownpoint-readers.js`, use Entities to read the character references in Markdown.
 
 Copyright (c) Felix Böhm
 All rights reserved.
@@ -67,7 +67,7 @@ EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ## jsonc-parser 3.3.1
 
-Used to locate JSON records and preserve unrelated companion-file source when planning slide edits.
+The plugin uses jsonc-parser to find JSON records when it edits slides, and to leave the rest of `presentation.mdpoint` as written.
 
 The MIT License (MIT)
 
@@ -93,7 +93,7 @@ SOFTWARE.
 
 ## @noble/hashes 2.3.0
 
-MarkdownPoint's readers, in `src/readers/markdownpoint-readers.js`, use its SHA-256 for the digests MarkdownPoint's files hold.
+MarkdownPoint’s readers, in `src/readers/markdownpoint-readers.js`, use @noble/hashes to compute the SHA-256 digests in MarkdownPoint’s files.
 
 The MIT License (MIT)
 
@@ -119,7 +119,7 @@ THE SOFTWARE.
 
 ## Unicode CLDR 48.2.0
 
-The chart number rules a paste between presentations respells a chart's numbers by, in `src/core/chart-number-rules.ts`, are drawn from Unicode CLDR 48.2.0, its `cldr-numbers-full` and `cldr-core` data: how each language writes a number's decimal mark, group mark and digit groups. The data's license follows.
+When you paste slides into another presentation, the plugin uses the rules in `src/readers/markdownpoint-readers.js` to rewrite their charts’ numbers. Those rules say how each language writes a number’s decimal mark, group mark, and digit groups. They come from the `cldr-numbers-full` and `cldr-core` data of Unicode CLDR 48.2.0. The data’s license follows.
 
 UNICODE LICENSE V3
 
@@ -165,10 +165,10 @@ SPDX-License-Identifier: Unicode-3.0
 
 ## MarkdownPoint Basic theme
 
-The bundled Basic theme, its JSON and its layout preview picture, `media/layout-preview.jpg`, is MarkdownPoint's own, unchanged, as the public MarkdownPoint file-format examples hold it at revision `522d04b495dd555c9b2488d9681ac1048c2cf4d9`:
+The bundled Basic theme is MarkdownPoint’s own. Its JSON and its layout preview picture, `media/layout-preview.jpg`, are unchanged from the public examples of the MarkdownPoint file format at revision `522d04b495dd555c9b2488d9681ac1048c2cf4d9`:
 https://github.com/markdownpoint/format/tree/522d04b495dd555c9b2488d9681ac1048c2cf4d9/examples/first-deck/themes/basic
 
-The source's license follows.
+The examples’ license follows.
 
 MIT License
 

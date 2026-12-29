@@ -24,7 +24,13 @@ import { uiList, uiText } from '../ui-text.ts';
 import { mintId } from '../format/id-allocation.ts';
 import { readJsonObject } from '../format/json.ts';
 import { layoutName } from '../format/new-slide.ts';
-import { clipboardSlideIds, prepareClipboardPaste, sameClipboardPresentation, sameClipboardTheme } from '../format/paste.ts';
+import {
+    clipboardFormatVersion,
+    clipboardSlideIds,
+    prepareClipboardPaste,
+    sameClipboardPresentation,
+    sameClipboardTheme
+} from '../format/paste.ts';
 import { planClipboardSlides, sameRecord } from '../format/paste-plan.ts';
 import type { SlideClipboard } from '../format/clipboard.ts';
 import type { PreparedPart } from '../format/insert.ts';
@@ -270,7 +276,13 @@ export class PresentationClipboard extends Component {
                         if (this.current(context)) new Notice(uiText.slides.pasteChanged);
                         return;
                     }
-                    inserted = await this.editor.insertSlides(view.editor, prepared, after, valid);
+                    inserted = await this.editor.insertSlides(
+                        view.editor,
+                        prepared,
+                        after,
+                        valid,
+                        clipboardFormatVersion(packet, sameTheme)
+                    );
                     if (!inserted && this.current(context)) new Notice(uiText.slides.pasteChanged);
                 } finally {
                     controller.abort();

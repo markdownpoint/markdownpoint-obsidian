@@ -732,10 +732,25 @@ export class PresentationEditor extends Component {
         });
     }
 
-    insertSlides(editor: Editor, slides: readonly PreparedPart[], afterSlideId: string | null, canApply: () => boolean): Promise<boolean> {
+    /** `version` is the one the file the slides were copied from states. */
+    insertSlides(
+        editor: Editor,
+        slides: readonly PreparedPart[],
+        afterSlideId: string | null,
+        canApply: () => boolean,
+        version?: string
+    ): Promise<boolean> {
         const prepared = slides.map(slide => ({ ...slide }));
         return this.editSlideRecords(editor, canApply, (state, snapshot, companion) => {
-            const plan = planSlideInsertion(state.doc.toString(), snapshot.document, companion, prepared, afterSlideId, snapshot.bodyStart);
+            const plan = planSlideInsertion(
+                state.doc.toString(),
+                snapshot.document,
+                companion,
+                prepared,
+                afterSlideId,
+                snapshot.bodyStart,
+                version
+            );
             if (!plan) return null;
             return {
                 companion: plan.companion,

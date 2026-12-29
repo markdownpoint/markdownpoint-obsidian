@@ -18,6 +18,7 @@
 
 import { applyEdits, parseTree } from 'jsonc-parser';
 import type { Edit, Node, ParseError } from 'jsonc-parser';
+import { laterFormatVersion } from './format-version.ts';
 
 /**
  * A JSON object's tree, its nodes at their offsets in `source`. A companion may start with a byte order mark, which
@@ -71,9 +72,15 @@ export class CompanionDocument {
     private readonly map: Node;
     private readonly properties: readonly Node[];
     private readonly names: readonly string[];
+    /** The version the file states, where it states one. */
+    readonly version: string | undefined;
+    private readonly stated: Node | undefined;
 
-    private constructor(source: string, map: Node, properties: readonly Node[], names: readonly string[]) {
+    private constructor(source: string, stated: Node | undefined, map: Node, properties: readonly Node[], names: readonly string[]) {
         this.source = source;
+        const version: unknown = stated?.value;
+        this.version = typeof version === 'string' ? version : undefined;
+        this.stated = stated;
         this.map = map;
         this.properties = properties;
         this.names = names;
@@ -97,14 +104,21 @@ export class CompanionDocument {
             if (typeof name !== 'string' || property.children?.[1]?.type !== 'object') return null;
             names.push(name);
         }
-        return new Set(names).size === names.length ? new CompanionDocument(source, map, properties, names) : null;
+        const stated = root?.children?.filter(property => property.children?.[0]?.value === 'markdownpoint').at(-1)?.children?.[1];
+        return new Set(names).size === names.length ? new CompanionDocument(source, stated, map, properties, names) : null;
     }
 
-    /** Null removes a record. A string inserts/replaces its complete JSON object. */
-    change(updates: ReadonlyMap<string, string | null>): string | null {
+    /**
+     * Null removes a record. A string inserts/replaces its complete JSON object. The file then states no earlier version
+     * than `version`, that of the file the records came from: an earlier one would say that it holds nothing newer.
+     */
+    change(updates: ReadonlyMap<string, string | null>, version?: string): string | null {
         for (const value of updates.values()) if (value !== null && !objectTree(value)) return null;
         const edits: Edit[] = [];
-        const { properties, names, source } = this;
+        const { properties, names, source, stated } = this;
+        const latest = laterFormatVersion(this.version, version);
+        if (stated && latest !== this.version)
+            edits.push({ offset: stated.offset, length: stated.length, content: JSON.stringify(latest) });
         let remaining = properties.length;
         for (let index = 0; index < properties.length;) {
             const update = updates.get(names[index]!);
@@ -175,28 +189,49 @@ function applyInOnePass(source: string, edits: readonly Edit[]): string {
     return text + source.slice(at);
 }
 
+/** The latest of the versions `versions` gives the records `ids` name, each that of the file its record was in. */
+export function recordsVersion(versions: ReadonlyMap<string, string>, ids: Iterable<string>): string | undefined {
+    let latest: string | undefined;
+    for (const id of ids) latest = laterFormatVersion(latest, versions.get(id));
+    return latest;
+}
+
 export interface ReconciledSlideRecords {
     readonly companion: string;
     readonly remembered: ReadonlyMap<string, string>;
+    /** The version of the file each remembered record was in, by its slide, where it stated one. */
+    readonly versions: ReadonlyMap<string, string>;
 }
 
-/** Only explicitly managed records follow their slides' markers through native undo. */
+/**
+ * Only explicitly managed records follow their slides' markers through native undo. One that returns brings the version
+ * `versions` gives it, so the companion states no earlier one.
+ */
 export function reconcileSlideRecords(
     companion: string,
     remembered: ReadonlyMap<string, string>,
-    present: ReadonlySet<string>
+    present: ReadonlySet<string>,
+    versions: ReadonlyMap<string, string> = new Map()
 ): ReconciledSlideRecords | null {
     const document = CompanionDocument.read(companion);
     if (!document) return null;
     const next = new Map(remembered);
+    const stated = new Map(versions);
     const changes = new Map<string, string | null>();
+    const returning: string[] = [];
     for (const [id, saved] of remembered) {
         const current = document.records.get(id);
-        if (current !== undefined) next.set(id, current);
+        if (current !== undefined) {
+            next.set(id, current);
+            if (document.version !== undefined) stated.set(id, document.version);
+        }
         if (!present.has(id)) {
             if (current !== undefined) changes.set(id, null);
-        } else if (current === undefined) changes.set(id, saved);
+        } else if (current === undefined) {
+            changes.set(id, saved);
+            returning.push(id);
+        }
     }
-    const changed = changes.size ? document.change(changes) : companion;
-    return changed === null ? null : { companion: changed, remembered: next };
+    const changed = changes.size ? document.change(changes, recordsVersion(versions, returning)) : companion;
+    return changed === null ? null : { companion: changed, remembered: next, versions: stated };
 }

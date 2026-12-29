@@ -167,6 +167,58 @@ test('new slide records survive failed saving, recovery reopening and serialized
     }
 });
 
+test('a slide brings the version of the file it was in, at its paste, its redo and after a reload, and only that slide does', async () => {
+    const { state: disk, host } = device();
+    const part = (id: string) => ({ id, markdown: `<!-- slide: ${id} -->\n<!-- text: title -->\nNew\n`, record: '{"layout":"title"}' });
+    const markdown = '<!-- slide: a -->\n<!-- text: title -->\nFirst\n<!-- slide: b -->\n<!-- text: title -->\nSecond\n';
+    const added = (id: string, version?: string) =>
+        planSlideInsertion(markdown, indexPresentation(markdown, 0)!, disk.disk, [part(id)], 'b', 0, version)!.companion;
+    let data = new SlideData(host);
+    const saved = async (...slides: string[]) => {
+        data.observe(path, presentationId, disk.disk, new Set(slides));
+        await data.settled(path, presentationId);
+        return disk.disk;
+    };
+    const pasted = added('new', '1.1');
+    assert.match(pasted, /^{"markdownpoint":"1.1",/);
+    assert.ok(await data.remember(path, presentationId, pasted, ['new']));
+    assert.equal(await saved('a', 'b', 'new'), pasted);
+    // Its Undo, after which MarkdownPoint's own save states the lowest version the file needs again
+    await saved('a', 'b');
+    disk.disk = source();
+    // A slide the presentation adds of its own needs nothing of 1.1
+    assert.ok(await data.remember(path, presentationId, added('own'), ['own']));
+    assert.equal(await saved('a', 'b', 'own'), added('own'));
+    assert.match(disk.disk, /^{"markdownpoint":"1.0",/);
+    await saved('a', 'b');
+    data.stop();
+    data = new SlideData(host);
+    await data.ready;
+    assert.deepEqual([...data.versions(path, presentationId)].sort(), [
+        ['new', '1.1'],
+        ['own', '1.0']
+    ]);
+    assert.equal(await saved('a', 'b', 'new'), pasted);
+    assert.deepEqual(disk.errors, []);
+});
+
+test('a slide MarkdownPoint gave something of format 1.1 brings that version back with it', async () => {
+    const { state: disk, host } = device();
+    const data = new SlideData(host);
+    assert.ok(await data.remember(path, presentationId, disk.disk, ['a']));
+    data.observe(path, presentationId, disk.disk, new Set(['a', 'b']));
+    const page = '{"layout":"title","objects":[{"id":"site","type":"web-page"}]}';
+    const with1_1 = source(`"a":${page},"b":{"layout":"body"}`).replace('"1.0"', '"1.1"');
+    disk.disk = with1_1;
+    data.observe(path, presentationId, disk.disk, new Set(['b']));
+    await data.settled(path, presentationId);
+    disk.disk = source('"b":{"layout":"body"}');
+    data.observe(path, presentationId, disk.disk, new Set(['a', 'b']));
+    await data.settled(path, presentationId);
+    assert.deepEqual(JSON.parse(disk.disk), JSON.parse(with1_1));
+    assert.deepEqual(disk.errors, []);
+});
+
 test('undo while a deletion is saving follows with a restore even before a file event', async () => {
     const { state, host } = device();
     const initial = state.disk;

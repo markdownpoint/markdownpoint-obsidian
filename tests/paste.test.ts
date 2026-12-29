@@ -19,7 +19,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'vitest';
 import { decodeSlideClipboard, encodeSlideClipboard } from '../src/format/clipboard.ts';
-import { prepareClipboardPaste, sameClipboardPresentation, sameClipboardTheme } from '../src/format/paste.ts';
+import { clipboardFormatVersion, prepareClipboardPaste, sameClipboardPresentation, sameClipboardTheme } from '../src/format/paste.ts';
 import { indexPresentation } from '../src/format/document.ts';
 import { planSlideInsertion } from '../src/format/insert.ts';
 import { embeddedThemePaths, themeDocument } from '../src/format/embedded-theme.ts';
@@ -89,6 +89,21 @@ test('same-origin file references require the original vault, presentation, path
     assert.equal(sameClipboardTheme(packet, { ...theme, root: 'other/themes/basic' }), true);
     assert.equal(sameClipboardTheme(packet, { ...theme, master: { ...theme.master, source: master + ' ' } }), false);
     assert.equal(sameClipboardTheme(packet, { ...theme, layouts: new Map() }), false);
+});
+
+test("a copy brings its file's version, and its theme's files' too where another theme places its slides", () => {
+    const later = layout.replace('"1.0"', '"1.1"');
+    const placed = { ...theme, layouts: new Map([['title', { ...theme.layouts.get('title')!, source: later }]]) };
+    const copy = (version: string | undefined, from: typeof theme) =>
+        decodeSlideClipboard(encodeSlideClipboard(uuid, origin, [{ id: 'first', markdown, record }], from, version)!)!;
+    for (const [version, from, sameTheme, stated] of [
+        ['1.1', theme, true, '1.1'],
+        ['1.1', theme, false, '1.1'],
+        ['1.0', placed, true, '1.0'],
+        ['1.0', placed, false, '1.1'],
+        [undefined, theme, true, undefined]
+    ] as const)
+        assert.equal(clipboardFormatVersion(copy(version, from), sameTheme), stated);
 });
 
 test('a locally owned Cut restores identity once; repeated Paste and Undo Cut clone instead', () => {

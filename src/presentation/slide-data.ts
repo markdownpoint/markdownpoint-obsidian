@@ -17,7 +17,7 @@
  */
 
 import { CompanionDocument, isSlideRecordSource, reconcileSlideRecords } from '../format/companion.ts';
-import { FORMAT_VERSION } from '../format/format-version.ts';
+import { FORMAT_VERSION, opensFormatVersion } from '../format/format-version.ts';
 import { readJsonObject, withoutByteOrderMark } from '../format/json.ts';
 import { isRecord, isStableId, isUuid, presentationCompanionPath, presentationIdentity } from '../format/recognition.ts';
 export interface SlideDataHost {
@@ -32,6 +32,8 @@ interface SavedSlides {
     path: string;
     readonly presentationId: string;
     records: ReadonlyMap<string, string>;
+    /** The version of the file each record was in, by its slide: a file it returns to states no earlier one. */
+    versions: ReadonlyMap<string, string>;
     present: ReadonlySet<string> | null;
     source: string | null;
     dirty: boolean;
@@ -49,6 +51,16 @@ function recoveryRecords(value: unknown): ReadonlyMap<string, string> {
             if (isStableId(id) && typeof raw === 'string' && isSlideRecordSource(raw) && readJsonObject(raw)) records.set(id, raw);
         }
     return records;
+}
+
+/** The version kept for each of `records`: none in what an earlier plugin kept. */
+function recoveryVersions(value: unknown, records: ReadonlyMap<string, string>): ReadonlyMap<string, string> {
+    const versions = new Map<string, string>();
+    if (isRecord(value))
+        for (const [id, version] of Object.entries(value)) {
+            if (records.has(id) && typeof version === 'string' && opensFormatVersion(version)) versions.set(id, version);
+        }
+    return versions;
 }
 
 /** Local complete records make native text undo recoverable, including after a tab closes. */
@@ -84,6 +96,7 @@ export class SlideData {
                     path: value.path,
                     presentationId: value.presentationId,
                     records,
+                    versions: recoveryVersions(value.versions, records),
                     present: null,
                     source: null,
                     dirty: false,
@@ -100,6 +113,11 @@ export class SlideData {
         return this.entries.get(this.key(path, presentationId))?.records ?? empty;
     }
 
+    /** The version of the file each remembered record was in, by its slide. */
+    versions(path: string, presentationId: string): ReadonlyMap<string, string> {
+        return this.entries.get(this.key(path, presentationId))?.versions ?? empty;
+    }
+
     /** Save complete current records before any native transaction removes their text. */
     async remember(path: string, presentationId: string, companion: string, ids: Iterable<string>): Promise<boolean> {
         await this.ready;
@@ -112,12 +130,15 @@ export class SlideData {
             path,
             presentationId,
             records: empty,
+            versions: empty,
             present: null,
             source: null,
             dirty: false,
             saving: null
         };
         entry.records = new Map([...entry.records, ...[...selected].map(id => [id, data.records.get(id)!] as const)]);
+        const { version } = data;
+        if (version !== undefined) entry.versions = new Map([...entry.versions, ...[...selected].map(id => [id, version] as const)]);
         this.entries.set(key, entry);
         await this.persist();
         return true;
@@ -133,7 +154,7 @@ export class SlideData {
             !this.matches(companion, presentationId)
         )
             return;
-        const next = reconcileSlideRecords(companion, entry.records, slides);
+        const next = reconcileSlideRecords(companion, entry.records, slides, entry.versions);
         if (!next) return;
         entry.source = companion;
         const membershipChanged = !sameMembers(entry.present, slides);
@@ -164,7 +185,7 @@ export class SlideData {
     reconciled(path: string, presentationId: string, companion: string, slides: ReadonlySet<string>): string {
         const entry = this.entries.get(this.key(path, presentationId));
         if (!this.running || !entry || !this.matches(companion, presentationId)) return companion;
-        return reconcileSlideRecords(companion, entry.records, slides)?.companion ?? companion;
+        return reconcileSlideRecords(companion, entry.records, slides, entry.versions)?.companion ?? companion;
     }
 
     async settled(path: string, presentationId: string): Promise<boolean> {
@@ -203,10 +224,11 @@ export class SlideData {
                             if (!this.running || !entry.present) return source;
                             if (!this.matches(source, entry.presentationId))
                                 throw new Error('Presentation identity changed before saving slide data');
-                            const next = reconcileSlideRecords(source, entry.records, entry.present);
+                            const next = reconcileSlideRecords(source, entry.records, entry.present, entry.versions);
                             if (!next) throw new Error('Cannot update malformed presentation data');
                             // Capture newer external record contents before removing them from disk.
                             entry.records = next.remembered;
+                            entry.versions = next.versions;
                             // The backup transaction must complete before the companion is changed.
                             // This also retries a prior failure after updating the in-memory copy.
                             if (next.companion !== source) await this.persist();
@@ -233,7 +255,8 @@ export class SlideData {
             [...this.entries.values()].map(entry => ({
                 path: entry.path,
                 presentationId: entry.presentationId,
-                records: Object.fromEntries(entry.records)
+                records: Object.fromEntries(entry.records),
+                versions: Object.fromEntries(entry.versions)
             }))
         );
     }

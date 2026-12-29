@@ -7,9 +7,9 @@ assignees: ''
 ---
 
 **What are you trying to do?**
-A concrete example of the presentation and the step that is hard today.
+Describe the presentation you’re making and the step that’s hard today.
 
 **What would help?**
 
 **Does it belong in Obsidian or in the MarkdownPoint app?**
-The plugin is for writing and arranging. Design, images, animation and presenting live in the desktop app.
+The plugin is for writing and arranging presentations. In the MarkdownPoint app, you design slides, add images and animation, and present.

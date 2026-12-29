@@ -1,5 +1,5 @@
 # Contributions
 
-Outside code contributions and pull requests are not accepted. Bug reports and feature requests are welcome through GitHub issues.
+This project doesn’t accept code or pull requests from outside contributors. You’re welcome to report bugs and suggest features in GitHub issues.
 
-This is a project-maintenance policy. It does not limit the rights granted by [GPLv3](LICENSE), including modification and redistribution under that license.
+Turning down outside code is only about how the project is maintained. It doesn’t limit your rights under [GPLv3](LICENSE). You can still modify the code and redistribute it under that license.

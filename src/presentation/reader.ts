@@ -34,7 +34,7 @@ import { readSlideImages } from './image-reader.ts';
 import type { SlideImagePreview } from './image-reader.ts';
 import { placeRecord, slideStructure } from '../format/structure.ts';
 import type { SlideStructure } from '../format/structure.ts';
-import { CompanionDocument } from '../format/companion.ts';
+import { CompanionDocument, recordsVersion } from '../format/companion.ts';
 import { readJsonObject } from '../format/json.ts';
 import { readPresentationFile, readPresentationMarkdown } from '../readers/markdownpoint-readers.js';
 import type { PairProblem, PairReading, PlacedSlide, PresentationFileReading } from '../readers/markdownpoint-readers.js';
@@ -474,7 +474,9 @@ export class PresentationReader extends Component {
             if (remembered === undefined) return null;
             missing.set(slide.id, remembered);
         }
-        return missing.size ? data.change(missing) : companion;
+        if (!missing.size) return companion;
+        const versions = this.data?.versions(source.path, snapshot.id) ?? new Map<string, string>();
+        return data.change(missing, recordsVersion(versions, missing.keys()));
     }
 
     /** One current source index is shared by outline projection and editor consumers. */

@@ -16,13 +16,16 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// The format version the plugin writes and reads in full, as the MarkdownPoint app's format-version.ts states it.
-// Change it here when the format moves, in the release that writes the new version.
+// The latest format version the plugin reads in full, as the MarkdownPoint app's format-version.ts states its own.
+// Change it here when the format moves, in the release that reads the new version.
 const FORMAT_MAJOR = 1;
-const FORMAT_MINOR = 0;
+const READ_MINOR = 1;
 
-/** The version every file states as `markdownpoint`: a major and a minor, always a string, since 1.10 and 1.1 are one number. */
-export const FORMAT_VERSION = `${FORMAT_MAJOR}.${FORMAT_MINOR}`;
+/**
+ * The version a file the plugin makes states as `markdownpoint`: the first, since it writes nothing a later minor added.
+ * A major and a minor, always a string, since 1.10 and 1.1 are one number.
+ */
+export const FORMAT_VERSION = `${FORMAT_MAJOR}.0`;
 
 /** A stated version's major and minor: whole numbers without leading zeros, as the MarkdownPoint app reads them. */
 function versionParts(value: unknown): { major: number; minor: number } | null {
@@ -39,7 +42,7 @@ export function formatStanding(value: unknown): 'readable' | 'newer-minor' | 'ne
     const parts = versionParts(value);
     if (!parts || parts.major < FORMAT_MAJOR) return 'invalid';
     if (parts.major > FORMAT_MAJOR) return 'newer';
-    return parts.minor > FORMAT_MINOR ? 'newer-minor' : 'readable';
+    return parts.minor > READ_MINOR ? 'newer-minor' : 'readable';
 }
 
 /** Whether a stated format version opens: any minor of the plugin's major. */
@@ -54,4 +57,11 @@ export function opensFormatVersion(value: unknown): boolean {
  */
 export function readsFormatFully(value: unknown): boolean {
     return formatStanding(value) === 'readable';
+}
+
+/** The later of two stated versions, a text that is no version before any that is one: `first` where neither is later. */
+export function laterFormatVersion<T extends string | undefined>(first: T, second: string | undefined): T | string {
+    const [a, b] = [versionParts(first), versionParts(second)];
+    if (second === undefined || !b) return first;
+    return !a || b.major > a.major || (b.major === a.major && b.minor > a.minor) ? second : first;
 }

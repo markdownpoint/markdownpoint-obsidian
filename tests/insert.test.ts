@@ -57,6 +57,19 @@ test('insertion preserves independent source/JSON order and every surviving reco
     assert.equal(records.get('new'), added.record);
 });
 
+test('a companion states no earlier version than the file its new slide comes from, and keeps every other byte', () => {
+    const source = block('a');
+    const stating = (version: string, slides = '"a": {}') =>
+        `\uFEFF{ "id": "kept", "markdownpoint" : ${JSON.stringify(version)}, "slides": { ${slides} } }`;
+    const pasted = (own: string, from?: string) =>
+        planSlideInsertion(source, indexPresentation(source, 0)!, stating(own), [prepared('b')], 'a', 0, from)!.companion;
+    const both = `"a": {}, "b": ${prepared('b').record}`;
+    assert.equal(pasted('1.0', '1.1'), stating('1.1', both));
+    assert.equal(pasted('1.1', '1.0'), stating('1.1', both));
+    assert.equal(pasted('1.2', '1.1'), stating('1.2', both));
+    assert.equal(pasted('1.0'), stating('1.0', both));
+});
+
 test('a companion that starts with a byte order mark takes a new slide, as MarkdownPoint reads past the mark', () => {
     const source = block('a');
     const bom = String.fromCharCode(0xfeff);

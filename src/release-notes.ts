@@ -49,6 +49,11 @@ export interface ReleaseNote {
 /** Newest first. A new release goes at the top. */
 const RELEASE_NOTES: ReleaseNote[] = [
     {
+        version: '1.0.21',
+        date: '2026-12-29',
+        improved: ['You can now copy and cut slides in presentations with web pages or other new features from MarkdownPoint 1.1.']
+    },
+    {
         version: '1.0.20',
         date: '2026-12-13'
     },

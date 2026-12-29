@@ -56,14 +56,15 @@ function sourceInsertion(markdown: string, at: number, parts: readonly PreparedP
     return { from, to: at, insert };
 }
 
-/** Insert slides below the target, as one operation. */
+/** Insert slides below the target, as one operation. `version` is the one the file their records come from states. */
 export function planSlideInsertion(
     markdown: string,
     document: PresentationDocument,
     companion: string,
     slides: readonly PreparedPart[],
     afterSlideId: string | null,
-    bodyStart: number
+    bodyStart: number,
+    version?: string
 ): SlideInsertion | null {
     if (!slides.length || new Set(slides.map(part => part.id)).size !== slides.length) return null;
     const after = afterSlideId === null ? null : document.slides.find(slide => slide.id === afterSlideId);
@@ -87,7 +88,7 @@ export function planSlideInsertion(
         const current = data.records.get(part.id);
         if (current !== undefined && current !== part.record) return null;
     }
-    const nextCompanion = data.change(new Map(slides.map(slide => [slide.id, slide.record])));
+    const nextCompanion = data.change(new Map(slides.map(slide => [slide.id, slide.record])), version);
     if (nextCompanion === null) return null;
     const at = after?.to ?? document.sections.at(-1)?.to ?? markdown.length;
     const newline = fileLineEnd(markdown);

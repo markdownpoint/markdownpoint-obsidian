@@ -301,16 +301,23 @@ test('local Cut authority survives reload but cannot authorize an altered packet
     assert.equal(ownsClipboardCut(host, await clipboardDigest(copied.encoded.replace('First', 'Altered'))), false);
 });
 
-test('slides are not copied out of a presentation of a newer format minor', async () => {
+test('slides are copied out of a presentation of format 1.1, whose version the copy carries', async () => {
     const { state, copier } = setup();
     state.companion = state.companion.replace('"markdownpoint":"1.0"', '"markdownpoint":"1.1"');
+    assert.equal((await copier.copy('view', ['one'])).kind, 'copied');
+    assert.equal(decodeSlideClipboard(state.writes[0]!)!.version, '1.1');
+});
+
+test('slides are not copied out of a presentation of a newer format minor', async () => {
+    const { state, copier } = setup();
+    state.companion = state.companion.replace('"markdownpoint":"1.0"', '"markdownpoint":"1.2"');
     assert.equal((await copier.copy('view', ['one'])).kind, 'newer');
     assert.deepEqual(state.writes, []);
 });
 
 test('slides are not copied out of a presentation whose .md file states a newer format minor beside a companion of this one', async () => {
     const { state, copier } = setup();
-    state.markdown = `---\nmarkdownpoint: "1.1"\nid: ${uuid}\n---\n${markdown}`;
+    state.markdown = `---\nmarkdownpoint: "1.2"\nid: ${uuid}\n---\n${markdown}`;
     assert.equal((await copier.copy('view', ['one'])).kind, 'newer');
     assert.deepEqual(state.writes, []);
 });

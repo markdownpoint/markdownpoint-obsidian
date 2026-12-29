@@ -22,6 +22,7 @@ import { CompanionDocument } from './companion.ts';
 import { copiedSlideIds, prepareSlideCopies } from './copy.ts';
 import type { PresentationDocument } from './document.ts';
 import type { ThemeDocuments } from './embedded-theme.ts';
+import { laterFormatVersion } from './format-version.ts';
 import { readJsonObject } from './json.ts';
 import { presentationCompanionPath } from './recognition.ts';
 
@@ -39,6 +40,18 @@ export function sameClipboardTheme(packet: SlideClipboard, theme: ThemeDocuments
         packet.theme.master.source === theme.master.source &&
         [...packet.theme.layouts].every(([key, layout]) => theme.layouts.get(key)?.source === layout.source)
     );
+}
+
+/**
+ * The version a presentation that takes the copied slides states at least: the one the file they come from states. Where
+ * another theme places them, what their own theme gave them can become theirs, so its files' versions count too.
+ */
+export function clipboardFormatVersion(packet: SlideClipboard, sameTheme: boolean): string | undefined {
+    let latest = packet.version;
+    if (!sameTheme)
+        for (const { value } of [packet.theme.master, ...packet.theme.layouts.values()])
+            if (typeof value.markdownpoint === 'string') latest = laterFormatVersion(latest, value.markdownpoint);
+    return latest;
 }
 
 /** Every identity the destination reserves, and whether a cut being restored keeps its slides' own ids. */

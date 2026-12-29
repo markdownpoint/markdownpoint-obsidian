@@ -18,18 +18,18 @@
 
 import assert from 'node:assert/strict';
 import { test } from 'vitest';
-import { FORMAT_VERSION, formatStanding, opensFormatVersion, readsFormatFully } from '../src/format/format-version.ts';
+import { FORMAT_VERSION, formatStanding, laterFormatVersion, opensFormatVersion, readsFormatFully } from '../src/format/format-version.ts';
 import { statedMarkdownVersion } from '../src/readers/markdownpoint-readers.js';
 
-test('the plugin writes format 1.0', () => {
+test('a file the plugin makes states format 1.0', () => {
     assert.equal(FORMAT_VERSION, '1.0');
     assert.equal(formatStanding(FORMAT_VERSION), 'readable');
 });
 
 test('a stated version stands as the MarkdownPoint app ranks it', () => {
     const standings = {
-        readable: ['1.0'],
-        'newer-minor': ['1.1', '1.10', '1.999999999'],
+        readable: ['1.0', '1.1'],
+        'newer-minor': ['1.2', '1.10', '1.999999999'],
         newer: ['2.0', '10.0', '2.5'],
         invalid: [undefined, 1, 1.0, '1', '01.0', '1.01', ' 1.0', '1.0.0', '0.9', '0.0', '-1.0']
     };
@@ -38,16 +38,31 @@ test('a stated version stands as the MarkdownPoint app ranks it', () => {
     }
 });
 
-test('any minor of major 1 opens, and only the written minor or an earlier one reads fully', () => {
+test('any minor of major 1 opens, and only the latest the plugin reads or an earlier one reads fully', () => {
     assert.deepEqual(
-        ['1.0', '1.1', '2.0', '0.9'].map(value => [opensFormatVersion(value), readsFormatFully(value)]),
+        ['1.0', '1.1', '1.2', '2.0', '0.9'].map(value => [opensFormatVersion(value), readsFormatFully(value)]),
         [
+            [true, true],
             [true, true],
             [true, false],
             [false, false],
             [false, false]
         ]
     );
+});
+
+test('the later of two versions is by its numbers, and no version is earlier than any', () => {
+    for (const [first, second, later] of [
+        ['1.0', '1.1', '1.1'],
+        ['1.1', '1.0', '1.1'],
+        ['1.9', '1.10', '1.10'],
+        ['1.10', '2.0', '2.0'],
+        ['1.1', '1.1', '1.1'],
+        ['1.1', undefined, '1.1'],
+        ['1.1', '1.01', '1.1'],
+        [undefined, '1.0', '1.0']
+    ])
+        assert.equal(laterFormatVersion(first, second), later, `${first} and ${second}`);
 });
 
 test("a .md file states its version in its frontmatter's markdownpoint line, quoted, as MarkdownPoint reads it ahead of the file", () => {

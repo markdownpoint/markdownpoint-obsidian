@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Something in the draft, the outline or a slide action went wrong
+about: Something in the draft, the outline, or a slide action went wrong
 title: ''
 labels: bug
 assignees: ''
@@ -12,7 +12,7 @@ The steps that lead to the problem, as precisely as you can.
 **What did you expect?**
 
 **The presentation**
-If you can, attach a small presentation folder (`slides.md`, `presentation.mdpoint` and `themes/`) that shows the problem. Remove anything private first.
+If you can, attach a small presentation folder that shows the problem. Include its `slides.md`, `presentation.mdpoint`, and `themes/` folder. Remove anything private first.
 
 **Versions**
 
